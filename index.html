@@ -33,11 +33,11 @@
     --surface: #ffffff;
     --surface-2: #f6f8fd;
     --line: #dde2ec;
-    --line-strong: #b9c1d4;
+    --line-strong: #7d879f;
     --ink: #131b36;
     --muted: #5a6482;
 
-    --ok: #12804a;
+    --ok: #0f7a45;
     --ok-soft: #e7f6ee;
     --ok-line: #2fb36d;
     --bad: #c81e32;
@@ -70,7 +70,7 @@
       --surface: #121a3a;
       --surface-2: #18224a;
       --line: #27335f;
-      --line-strong: #46527e;
+      --line-strong: #6c79a8;
       --ink: #eef1fb;
       --muted: #a6b0cf;
       --ok: #4ade80;
@@ -90,7 +90,7 @@
   }
 
   * { box-sizing: border-box; min-width: 0; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding: 84px 0 96px; }
   body {
     margin: 0;
     background: var(--bg);
@@ -177,6 +177,8 @@
     transition: border-color .15s, background .15s, color .15s;
   }
   .choice-btn:hover { border-color: var(--line-strong); }
+  .choice-btn:active, .topic-chip:active, .filter-pill:active, .mini-seg button:active { background: var(--surface-2); }
+  .link-btn:active { opacity: .7; }
   .choice-btn small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
 
   /* mode: radio rows */
@@ -216,7 +218,7 @@
   .topic-chip::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--line-strong); background: var(--surface) center / 12px no-repeat; }
   .topic-chip[aria-pressed="true"]::before { border-color: var(--navy); background-color: var(--navy); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
   .chip-count { margin-left: auto; font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .link-btn { border: 0; background: none; color: var(--navy-ink); font-weight: 600; font-size: 14px; padding: 8px 0; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  .link-btn { border: 0; background: none; color: var(--navy-ink); font-weight: 600; font-size: 14px; min-height: 44px; padding: 0; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
   .link-btn:hover { text-decoration-color: currentColor; }
   .error-inline { margin-top: 10px; color: var(--bad); font-weight: 600; font-size: 14px; }
 
@@ -237,11 +239,11 @@
   .btn:active { transform: scale(.98); }
   .btn-primary { background: var(--navy); color: #fff; }
   .btn-primary:hover { background: #1a3590; }
-  .btn-accent { background: var(--red); color: #fff; }
-  .btn-accent:hover { background: var(--red-dark); }
+  .btn-accent { background: #d3202f; color: #fff; }
+  .btn-accent:hover { background: #b0182a; }
   .btn-ghost { background: var(--surface); color: var(--navy-ink); border-color: var(--line); }
   .btn-ghost:hover { border-color: var(--line-strong); }
-  .btn-danger { background: var(--bad); color: #fff; }
+  .btn-danger { background: #c81e32; color: #fff; }
   .btn-danger-outline { background: transparent; color: var(--bad); border-color: var(--bad-line); }
   .btn-sm { min-height: 44px; padding: 8px 14px; font-size: 15px; }
   .badge-pill { font-size: 13px; padding: 1px 9px; border-radius: 99px; background: rgba(255, 255, 255, .25); }
@@ -274,8 +276,9 @@
   .topbar-row { display: flex; align-items: center; gap: 10px; }
   #btn-quit, #btn-prog-back, #btn-submit-exam { white-space: nowrap; }
   .exam-mode .quit-txt { display: none; }
+  @media (max-width: 400px) { .quit-txt { display: none; } }
+  .ico { width: 18px; height: 18px; flex: none; }
   #btn-quit { padding: 6px 12px; }
-  @media (max-width: 420px) { #quiz-timer:not(.exam-clock) { display: none; } .metric-chip { font-size: 13px; padding: 5px 9px; } }
   .quiz-metrics { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
   .metric-chip {
     font-size: 14px;
@@ -286,6 +289,12 @@
     border: 1px solid var(--line);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 420px) {
+    #quiz-timer:not(.exam-clock) { display: none; }
+    .topbar-row { gap: 6px; }
+    .quiz-metrics { gap: 4px; flex-wrap: nowrap; }
+    .metric-chip { font-size: 13px; padding: 5px 7px; }
   }
   .metric-chip.ok { color: var(--ok); }
   .metric-chip.streak { color: var(--navy-ink); }
@@ -453,7 +462,7 @@
 
   .match-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
   .mini-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface-2); }
-  .mini-seg button { min-height: 38px; padding: 4px 12px; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; font-weight: 600; font-size: 14px; color: var(--muted); }
+  .mini-seg button { min-height: 44px; padding: 4px 12px; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; font-weight: 600; font-size: 14px; color: var(--muted); }
   .mini-seg button[aria-pressed="true"] { background: var(--surface); border-color: var(--line); color: var(--navy-ink); }
   .match-board { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px; }
   .match-board.long { grid-template-columns: minmax(0, 1fr); }
@@ -482,7 +491,7 @@
   .match-status.ok { color: var(--ok); }
   .match-status.bad { color: var(--bad); }
 
-  .prog-search { flex: 1 1 220px; min-height: 40px; padding: 6px 12px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
+  .prog-search { flex: 1 1 220px; min-height: 44px; padding: 6px 12px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
   .prog-search:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px var(--navy-soft); }
   .tile-vi { font-size: 13px; color: var(--muted); line-height: 1.35; }
 
@@ -521,9 +530,9 @@
   .summary-row .stat-tile .k { font-size: 12px; }
   .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-bottom: 14px; }
   .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-  .filter-pill { min-height: 40px; padding: 6px 12px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: 14px; }
+  .filter-pill { min-height: 44px; padding: 6px 12px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: 14px; }
   .filter-pill[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
-  .topic-select { min-height: 40px; padding: 6px 10px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); font-size: 16px; }
+  .topic-select { min-height: 44px; padding: 6px 10px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); font-size: 16px; }
   .mastery-grid { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 560px) { .mastery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .term-tile {
@@ -674,7 +683,7 @@
     <section id="view-quiz" class="view hidden">
       <div class="quiz-topbar">
         <div class="topbar-row">
-          <button type="button" id="btn-quit" class="btn btn-ghost btn-sm" aria-label="Thoát bài">✕<span class="quit-txt"> Thoát</span></button>
+          <button type="button" id="btn-quit" class="btn btn-ghost btn-sm" aria-label="Thoát bài"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="quit-txt"> Thoát</span></button>
           <button type="button" id="btn-submit-exam" class="btn btn-accent btn-sm hidden">Nộp bài</button>
           <div class="quiz-metrics">
             <span class="metric-chip" id="quiz-pos">Câu 1/20</span>
@@ -841,7 +850,7 @@
     <section id="view-match" class="view hidden">
       <div class="quiz-topbar">
         <div class="topbar-row">
-          <button type="button" id="btn-match-quit" class="btn btn-ghost btn-sm" aria-label="Thoát">✕<span class="quit-txt"> Thoát</span></button>
+          <button type="button" id="btn-match-quit" class="btn btn-ghost btn-sm" aria-label="Thoát"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="quit-txt"> Thoát</span></button>
           <div class="quiz-metrics">
             <span class="metric-chip" id="match-round">Lượt 1/1</span>
             <span class="metric-chip" id="match-miss">Sai 0</span>
@@ -2042,7 +2051,7 @@ function renderResults() {
 
     const left = document.createElement("span");
     left.className = "slow-term";
-    left.textContent = (r.isCorrect ? "✓ " : "✗ ") + r.item.t;
+    left.textContent = (r.isCorrect ? "✓ " : "✕ ") + r.item.t;
 
     const right = document.createElement("span");
     right.className = "slow-time";
