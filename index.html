@@ -2239,11 +2239,13 @@ function renderCharts(run) {
         data: topicRows.map(r => r.pct),
         backgroundColor: topicRows.map(r => r.pct < 60 ? c.warn : (r.pct >= 85 ? c.ok : c.primary)),
         borderRadius: 8,
-        barThickness: 22
+        barThickness: 22,
+        minBarLength: 6
       }]
     },
     options: {
       indexAxis: "y",
+      layout: { padding: { left: 8 } },
       responsive: true,
       maintainAspectRatio: false,
       animation: isReducedMotion() ? false : undefined,
