@@ -6,12 +6,13 @@
 
 ## Tính năng chính
 
-- **Bộ cơ bản:** Định nghĩa → Từ, Từ → Định nghĩa, Trộn cả hai.
-- **Bộ mở rộng:** Nghĩa Việt → Từ, Điền vào câu (56 câu ví dụ theo ngữ cảnh Logistics), Gõ từ (tự nhớ, chấp nhận viết tắt và sai 1 lỗi chính tả, có nút Gợi ý), và Thi thử trộn đủ 5 dạng.
+- **Bộ gốc:** đúng 56 thuật ngữ và định nghĩa tiếng Anh trong file Nganh gửi (`Logistics_Glossary_Book_Format.docx`), không sửa chữ nào. Ba dạng: Định nghĩa → Từ, Từ → Định nghĩa, Trộn cả hai.
+- **Bộ học thêm** (soạn dựa trên file gốc; nghĩa tiếng Việt và câu ví dụ là phần thêm, không có trong file gốc): Nghĩa Việt → Từ, Điền vào câu (56 câu ví dụ theo ngữ cảnh Logistics), Gõ từ (tự nhớ, chấp nhận viết tắt và sai 1 lỗi chính tả, có nút Gợi ý), và Thi thử trộn đủ 5 dạng.
 - **Lọc linh hoạt:** Chọn 10 / 20 / 30 / Tất cả câu hỏi và chọn theo 7 nhóm chủ đề (*Đàm phán & Hợp đồng*, *Incoterms*, *Loại hàng & Tải trọng*, *Phương tiện đường bộ*, *Vận tải đường biển*, *Vận tải đường sắt*, *Hàng không & Đa phương thức*).
 - **Trộn thông minh:** Trộn thứ tự câu hỏi và vị trí đáp án A/B/C/D bằng thuật toán Fisher–Yates; ưu tiên lấy đáp án nhiễu cùng chủ đề để luyện phân biệt chính xác.
 - **Giải thích chi tiết sau khi chọn:** Hiện nghĩa tiếng Việt (chỉ hiện sau khi trả lời), định nghĩa đầy đủ, và đối chiếu với từ vừa chọn nhầm.
-- **Thống kê & Biểu đồ:** Điểm số tổng quan (biểu đồ tròn), tỷ lệ đúng theo chủ đề (xếp yếu nhất lên đầu), lịch sử các lần làm bài, thời gian trung bình & 5 từ suy nghĩ lâu nhất, danh sách từ sai cần ôn.
+- **Phát âm:** nút loa đọc thuật ngữ và câu ví dụ bằng giọng tiếng Anh có sẵn trong trình duyệt (phím tắt P trên laptop).
+- **Thống kê & Biểu đồ:** Điểm số tổng quan (biểu đồ tròn), tỷ lệ đúng theo chủ đề và theo dạng câu (xếp yếu nhất lên đầu, có nút luyện riêng dạng yếu nhất), lịch sử các lần làm bài, thời gian trung bình & 5 từ suy nghĩ lâu nhất, danh sách từ sai cần ôn.
 - **Học thông minh:** Lưu tiến độ trên `localStorage`. **Ôn hôm nay** dùng lặp lại ngắt quãng (hộp Leitner): trả lời đúng thì từ được hẹn ôn lại sau 1, 2, 4, 7, 15 ngày; sai thì quay về ôn ngay. Có thêm **Ôn lại câu sai** và trang **Tiến độ** theo dõi 56 từ.
 
 ## Cách mở và sử dụng

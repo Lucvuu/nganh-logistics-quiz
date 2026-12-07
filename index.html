@@ -428,6 +428,44 @@
   .explain-ex strong { font-style: normal; color: var(--navy-ink); background: var(--navy-soft); padding: 0 4px; border-radius: 4px; }
   .typed-line { margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--bad); }
 
+  .q-row, .term-row { display: flex; align-items: flex-start; gap: 10px; }
+  .q-row .q-text, .term-row > p { flex: 1; }
+  .q-row .speak-btn { margin-top: 0; }
+  .speak-btn {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -8px -6px -8px 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--navy-ink);
+    transition: background .15s, color .15s;
+  }
+  .speak-btn svg { width: 22px; height: 22px; }
+  .speak-btn:hover { background: var(--navy-soft); }
+  .speak-btn.is-speaking { color: var(--red); background: var(--red-soft); }
+  .no-speech .speak-btn { display: none; }
+  .ex-row { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .ex-row .explain-ex { margin: 0; padding: 0; border: 0; }
+  .review-head .explain-term { flex: 1; }
+  .btn-practice { width: 100%; margin-top: 12px; }
+
+  .set-label { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+  .set-label b { display: inline-block; margin-right: 6px; padding: 2px 10px; border-radius: 99px; font-size: 13px; background: var(--navy); color: #fff; }
+  .set-label.extra { margin-top: 18px; }
+  .set-label.extra b { background: var(--red); }
+  .howto { margin-top: 16px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); }
+  .howto summary { cursor: pointer; padding: 12px 14px; min-height: 44px; font-weight: 700; color: var(--navy-ink); list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+  .howto summary::-webkit-details-marker { display: none; }
+  .howto summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--red); }
+  .howto[open] summary::after { content: "−"; }
+  .howto-body { padding: 0 14px 14px; display: grid; gap: 8px; font-size: 15px; }
+  .howto-body ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+  .explain-label { margin: 8px 0 2px; font-size: 12px; font-weight: 700; color: var(--muted); }
+
   /* ---------- Results ---------- */
   .score-hero { display: grid; gap: 18px; align-items: center; grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 560px) { .score-hero { grid-template-columns: minmax(0, 1fr) 190px; } }
@@ -512,7 +550,7 @@
           <div>
             <span class="brand-badge">SFL TNU · Logistics Vocabulary</span>
             <h1 class="brand-title">Nganh's Logistics Quiz</h1>
-            <p class="brand-sub">56 thuật ngữ trọng tâm. Đọc định nghĩa, tô đúng đáp án, nhớ chắc trước ngày thi.</p>
+            <p class="brand-sub">56 thuật ngữ trong file Nganh gửi anh, kèm các bộ đề anh soạn thêm để ôn cho chắc.</p>
             <button type="button" id="btn-start-progress" class="mastery-pill" aria-label="Xem tiến độ">
               <span id="start-mastery-text">Đã thuộc 0/56 từ</span>
               <span class="mastery-meter"><i id="start-mastery-fill"></i></span>
@@ -549,19 +587,38 @@
       </div>
 
       <div class="card">
-        <p class="section-label"><span><span class="step">1</span>Kiểu câu hỏi</span></p>
-        <div class="seg-grid cols-3" role="group" aria-label="Kiểu câu hỏi">
-          <button type="button" class="choice-btn mode-btn" data-mode="d2t" aria-pressed="true">Định nghĩa → Từ<small>Học keyword</small></button>
-          <button type="button" class="choice-btn mode-btn" data-mode="t2d" aria-pressed="false">Từ → Định nghĩa<small>Hiểu nghĩa</small></button>
-          <button type="button" class="choice-btn mode-btn" data-mode="mix" aria-pressed="false">Trộn cả hai<small>Hai dạng trên</small></button>
+        <p class="section-label"><span><span class="step">1</span>Chọn bộ đề</span></p>
+
+        <p class="set-label"><b>Bộ gốc</b> Đúng 56 từ và định nghĩa trong file Nganh gửi</p>
+        <div class="seg-grid cols-3" role="group" aria-label="Bộ gốc">
+          <button type="button" class="choice-btn mode-btn" data-mode="d2t" aria-pressed="true">Định nghĩa → Từ<small>Đọc định nghĩa, chọn từ đúng</small></button>
+          <button type="button" class="choice-btn mode-btn" data-mode="t2d" aria-pressed="false">Từ → Định nghĩa<small>Cho từ, chọn định nghĩa đúng</small></button>
+          <button type="button" class="choice-btn mode-btn" data-mode="mix" aria-pressed="false">Trộn cả hai<small>Xen kẽ hai dạng bên cạnh</small></button>
         </div>
-        <p class="sub-label">Bộ mở rộng <span>khó hơn, nhớ lâu hơn</span></p>
-        <div class="seg-grid cols-4" role="group" aria-label="Dạng câu hỏi mở rộng">
-          <button type="button" class="choice-btn mode-btn" data-mode="vi2t" aria-pressed="false">Nghĩa Việt → Từ<small>Từ tiếng Việt</small></button>
-          <button type="button" class="choice-btn mode-btn" data-mode="cloze" aria-pressed="false">Điền vào câu<small>Ngữ cảnh thật</small></button>
-          <button type="button" class="choice-btn mode-btn" data-mode="type" aria-pressed="false">Gõ từ<small>Nhớ chủ động</small></button>
-          <button type="button" class="choice-btn mode-btn" data-mode="all" aria-pressed="false">Thi thử<small>Trộn đủ 5 dạng</small></button>
+
+        <p class="set-label extra"><b>Bộ học thêm</b> Anh soạn dựa trên file gốc, để học kỹ hơn</p>
+        <div class="seg-grid cols-4" role="group" aria-label="Bộ học thêm">
+          <button type="button" class="choice-btn mode-btn" data-mode="vi2t" aria-pressed="false">Nghĩa Việt → Từ<small>Cho nghĩa tiếng Việt, chọn từ</small></button>
+          <button type="button" class="choice-btn mode-btn" data-mode="cloze" aria-pressed="false">Điền vào câu<small>Chọn từ hợp với câu ví dụ</small></button>
+          <button type="button" class="choice-btn mode-btn" data-mode="type" aria-pressed="false">Gõ từ<small>Tự gõ lại từ tiếng Anh</small></button>
+          <button type="button" class="choice-btn mode-btn" data-mode="all" aria-pressed="false">Thi thử<small>Trộn đủ 5 dạng như đi thi</small></button>
         </div>
+
+        <details class="howto">
+          <summary>Các bộ đề này khác nhau thế nào? Nên học theo thứ tự nào?</summary>
+          <div class="howto-body">
+            <p><b>Bộ gốc</b> lấy nguyên 56 thuật ngữ và định nghĩa tiếng Anh trong file Nganh gửi, không sửa chữ nào. Học bộ này trước để thuộc keyword.</p>
+            <p><b>Bộ học thêm</b> do anh soạn thêm, dựa trên chính 56 từ đó:</p>
+            <ul>
+              <li><b>Nghĩa Việt → Từ</b>: nhìn nghĩa tiếng Việt, nhớ ra từ tiếng Anh.</li>
+              <li><b>Điền vào câu</b>: mỗi từ có một câu ví dụ trong tình huống Logistics, chọn từ điền vào chỗ trống để biết từ đó dùng thế nào.</li>
+              <li><b>Gõ từ</b>: tự gõ lại từ, không có đáp án để chọn. Khó nhất nhưng nhớ lâu nhất. Gõ viết tắt (CIF, ULD) cũng được, sai một chữ cái vẫn tính đúng.</li>
+              <li><b>Thi thử</b>: trộn cả 5 dạng, giống lúc đi thi.</li>
+            </ul>
+            <p><b>Gợi ý lộ trình:</b> Định nghĩa → Từ cho đến khi được trên 80% → Điền vào câu → Gõ từ → Thi thử. Mỗi ngày bấm <b>Ôn hôm nay</b> ở đầu trang: app tự chọn những từ đến hạn ôn, từ nào nhớ rồi thì giãn ra vài ngày mới hỏi lại.</p>
+            <p class="muted-note">Nghĩa tiếng Việt và câu ví dụ là phần anh thêm vào để dễ hiểu, không có trong file gốc. Đi thi thì bám theo định nghĩa gốc nhé.</p>
+          </div>
+        </details>
       </div>
 
       <div class="card">
@@ -611,7 +668,10 @@
           <span class="muted-note" id="quiz-mode-badge"></span>
         </div>
         <p class="q-prompt-label" id="quiz-label"></p>
-        <p class="q-text" id="quiz-question"></p>
+        <div class="q-row">
+          <p class="q-text" id="quiz-question"></p>
+          <button type="button" class="speak-btn" id="speak-q" aria-label="Nghe phát âm" title="Nghe phát âm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.6 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
 
         <div class="opts-list" id="quiz-options"></div>
 
@@ -629,21 +689,32 @@
 
         <div class="explain-panel hidden" id="explain-panel">
           <p class="explain-status" id="explain-status"></p>
-          <p class="explain-term" id="explain-term"></p>
+          <div class="term-row">
+            <p class="explain-term" id="explain-term"></p>
+            <button type="button" class="speak-btn" id="speak-term" aria-label="Nghe phát âm" title="Nghe phát âm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.6 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          </div>
           <p class="explain-vi" id="explain-vi"></p>
+          <p class="explain-label">Định nghĩa gốc</p>
           <p class="explain-def" id="explain-def"></p>
-          <p class="explain-ex" id="explain-ex"></p>
+          <div class="term-row ex-row">
+            <p class="explain-ex" id="explain-ex"></p>
+            <button type="button" class="speak-btn" id="speak-ex" aria-label="Nghe câu ví dụ" title="Nghe câu ví dụ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.6 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          </div>
           <div class="confused-box hidden" id="confused-box">
             <p class="confused-title">Từ Nganh vừa chọn nhầm:</p>
-            <p class="explain-term" id="confused-term"></p>
+            <div class="term-row">
+              <p class="explain-term" id="confused-term"></p>
+              <button type="button" class="speak-btn" id="speak-confused" aria-label="Nghe phát âm" title="Nghe phát âm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.6 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            </div>
             <p class="explain-vi" id="confused-vi"></p>
+            <p class="explain-label">Định nghĩa gốc</p>
             <p class="explain-def" id="confused-def"></p>
           </div>
         </div>
 
         <div class="next-row">
           <button type="button" id="btn-next" class="btn btn-primary hidden">Câu tiếp →</button>
-          <p class="kbd-hint">Phím tắt laptop: nhấn A / B / C / D (hoặc 1 / 2 / 3 / 4) để chọn, Enter để sang câu tiếp.</p>
+          <p class="kbd-hint">Phím tắt laptop: A / B / C / D (hoặc 1 / 2 / 3 / 4) để chọn, Enter để sang câu tiếp, P để nghe phát âm.</p>
         </div>
       </div>
     </section>
@@ -675,6 +746,17 @@
           <canvas id="chart-topics" aria-label="Biểu đồ kết quả theo chủ đề"></canvas>
         </div>
         <p class="chart-legend"><span style="--c:var(--bad)">Dưới 60%: cần ôn</span><span style="--c:var(--warn)">60–84%: khá</span><span style="--c:var(--ok)">Từ 85%: vững</span></p>
+      </div>
+
+      <div class="card hidden" id="kind-card">
+        <p class="section-label">
+          <span>Tỷ lệ đúng theo dạng câu</span>
+          <span class="muted-note">Xếp yếu nhất lên đầu</span>
+        </p>
+        <div class="chart-box" id="kind-chart-box">
+          <canvas id="chart-kinds" aria-label="Biểu đồ kết quả theo dạng câu"></canvas>
+        </div>
+        <button type="button" class="btn btn-ghost btn-practice hidden" id="btn-practice-kind"></button>
       </div>
 
       <div class="card">
@@ -881,7 +963,7 @@ const state = {
   lastRun: null,
   progressFilter: "all",
   progressTopic: "all",
-  charts: { donut: null, topics: null, history: null },
+  charts: { donut: null, topics: null, kinds: null, history: null },
   timerId: null
 };
 
@@ -910,6 +992,48 @@ function saveStore() {
   } catch (e) {
     // Graceful no-op when storage is unavailable
   }
+}
+
+// Pronunciation with the browser's built-in English voice (Web Speech API).
+const SPEAK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.6 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const canSpeak = "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
+let enVoice = null;
+
+function pickVoice() {
+  const voices = window.speechSynthesis.getVoices();
+  const en = voices.filter(v => /^en[-_]/i.test(v.lang));
+  enVoice =
+    en.find(v => /^en[-_]US/i.test(v.lang) && /natural|google|samantha|aria|jenny|ava/i.test(v.name)) ||
+    en.find(v => /^en[-_](US|GB)/i.test(v.lang)) ||
+    en[0] || null;
+}
+
+function speakText(text, btn) {
+  if (!canSpeak || !text) return;
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  document.querySelectorAll(".speak-btn.is-speaking").forEach(b => b.classList.remove("is-speaking"));
+  // "CIF (Cost, Insurance and Freight)" reads better as "CIF, Cost, Insurance and Freight"
+  const u = new SpeechSynthesisUtterance(text.replace(/[{}]/g, "").replace(/\s*[()/]\s*/g, ", ").replace(/,\s*$/, ""));
+  u.lang = enVoice ? enVoice.lang : "en-US";
+  if (enVoice) u.voice = enVoice;
+  u.rate = 0.9;
+  if (btn) {
+    btn.classList.add("is-speaking");
+    u.onend = u.onerror = () => btn.classList.remove("is-speaking");
+  }
+  synth.speak(u);
+}
+
+function speakButton(text, label) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "speak-btn";
+  b.setAttribute("aria-label", label || "Nghe phát âm");
+  b.title = label || "Nghe phát âm";
+  b.innerHTML = SPEAK_SVG;
+  b.onclick = e => { e.stopPropagation(); speakText(text, b); };
+  return b;
 }
 
 // Spaced repetition (Leitner): each correct answer moves a word up one box and
@@ -1318,7 +1442,7 @@ function fillExample(el, item) {
   const m = item.ex.match(/^(.*)\{([^}]+)\}(.*)$/);
   const label = document.createElement("span");
   label.className = "ex-label";
-  label.textContent = "Ví dụ: ";
+  label.textContent = "Ví dụ (anh thêm): ";
   const strong = document.createElement("strong");
   strong.textContent = m[2];
   el.append(label, m[1], strong, m[3]);
@@ -1353,6 +1477,7 @@ function renderQuestion() {
   qEl.textContent = questionText(item, kind);
   qEl.classList.toggle("is-term", kind === "t2d");
   qEl.classList.toggle("is-vi", kind === "vi2t");
+  $("speak-q").classList.toggle("hidden", kind !== "t2d");
 
   const optsWrap = $("quiz-options");
   optsWrap.replaceChildren();
@@ -1600,7 +1725,7 @@ function getThemeColors() {
 }
 
 function destroyCharts() {
-  ["donut", "topics", "history"].forEach(k => {
+  ["donut", "topics", "kinds", "history"].forEach(k => {
     if (state.charts[k]) {
       state.charts[k].destroy();
       state.charts[k] = null;
@@ -1666,6 +1791,7 @@ function renderResults() {
     termEl.className = "explain-term";
     termEl.textContent = r.item.t;
     head.appendChild(termEl);
+    head.appendChild(speakButton(r.item.t));
 
     if (stat.wrong >= 2) {
       const badge = document.createElement("span");
@@ -1759,85 +1885,89 @@ function renderCharts(run) {
     }
   });
 
-  // 2. Horizontal Bar Chart by Topic Group (weakest first, < 60% warning color)
-  const groupStats = new Map();
-  run.results.forEach(r => {
-    const gId = r.item.g;
-    if (!groupStats.has(gId)) {
-      groupStats.set(gId, { gId, total: 0, correct: 0 });
-    }
-    const entry = groupStats.get(gId);
-    entry.total += 1;
-    if (r.isCorrect) entry.correct += 1;
-  });
+  // 2. Horizontal bar charts: by topic and by question type (weakest first)
+  const tally = keyOf => {
+    const m = new Map();
+    run.results.forEach(r => {
+      const k = keyOf(r);
+      if (!m.has(k)) m.set(k, { key: k, total: 0, correct: 0 });
+      const e = m.get(k);
+      e.total += 1;
+      if (r.isCorrect) e.correct += 1;
+    });
+    return Array.from(m.values())
+      .map(e => ({ ...e, pct: Math.round((e.correct / e.total) * 100) }))
+      .sort((a, b) => a.pct - b.pct || b.total - a.total);
+  };
 
-  const topicRows = Array.from(groupStats.values())
-    .map(e => ({
-      ...e,
-      pct: Math.round((e.correct / e.total) * 100),
-      short: GROUP_MAP[e.gId].short,
-      name: GROUP_MAP[e.gId].name
-    }))
-    .sort((a, b) => a.pct - b.pct || b.total - a.total);
-
-  const barHeight = Math.max(190, topicRows.length * 46 + 44);
-  $("topic-chart-box").style.height = barHeight + "px";
-
-  state.charts.topics = new window.Chart($("chart-topics").getContext("2d"), {
-    type: "bar",
-    data: {
-      labels: topicRows.map(r => r.short),
-      datasets: [{
-        label: "% đúng",
-        data: topicRows.map(r => r.pct),
-        backgroundColor: topicRows.map(r => r.pct < 60 ? c.bad : (r.pct >= 85 ? c.ok : c.warn)),
-        borderRadius: 8,
-        barThickness: 22,
-        minBarLength: 6
-      }]
-    },
-    options: {
-      indexAxis: "y",
-      layout: { padding: { left: 14 } },
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: isReducedMotion() ? false : undefined,
-      scales: {
-        x: {
-          min: 0,
-          max: 100,
-          grid: { color: c.line },
-          ticks: {
-            color: c.muted,
-            font: { family: fontFamily, size: 11 },
-            stepSize: 25,
-            callback: v => v + "%"
+  const barChart = (canvasId, boxId, rows) => {
+    $(boxId).style.height = Math.max(150, rows.length * 46 + 44) + "px";
+    return new window.Chart($(canvasId).getContext("2d"), {
+      type: "bar",
+      data: {
+        labels: rows.map(r => r.short),
+        datasets: [{
+          label: "% đúng",
+          data: rows.map(r => r.pct),
+          backgroundColor: rows.map(r => r.pct < 60 ? c.bad : (r.pct >= 85 ? c.ok : c.warn)),
+          borderRadius: 8,
+          barThickness: 22,
+          minBarLength: 6
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        layout: { padding: { left: 14 } },
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: isReducedMotion() ? false : undefined,
+        scales: {
+          x: {
+            min: 0,
+            max: 100,
+            grid: { color: c.line },
+            ticks: { color: c.muted, font: { family: fontFamily, size: 11 }, stepSize: 25, callback: v => v + "%" }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { color: c.ink, font: { family: fontFamily, size: 12, weight: "600" } }
           }
         },
-        y: {
-          grid: { display: false },
-          ticks: {
-            color: c.ink,
-            font: { family: fontFamily, size: 12, weight: "600" }
-          }
-        }
-      },
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          titleFont: { family: fontFamily, weight: "700" },
-          bodyFont: { family: fontFamily },
-          callbacks: {
-            title: items => topicRows[items[0].dataIndex].name,
-            label: ctx => {
-              const row = topicRows[ctx.dataIndex];
-              return "Đúng " + row.correct + "/" + row.total + " câu (" + row.pct + "%)";
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            titleFont: { family: fontFamily, weight: "700" },
+            bodyFont: { family: fontFamily },
+            callbacks: {
+              title: items => rows[items[0].dataIndex].name,
+              label: ctx => {
+                const row = rows[ctx.dataIndex];
+                return "Đúng " + row.correct + "/" + row.total + " câu (" + row.pct + "%)";
+              }
             }
           }
         }
       }
+    });
+  };
+
+  const topicRows = tally(r => r.item.g).map(r => ({ ...r, short: GROUP_MAP[r.key].short, name: GROUP_MAP[r.key].name }));
+  state.charts.topics = barChart("chart-topics", "topic-chart-box", topicRows);
+
+  // Only meaningful when the run mixed question types (Trộn, Thi thử)
+  const kindRows = tally(r => r.kind).map(r => ({ ...r, short: KIND_LABEL[r.key], name: KIND_LABEL[r.key] }));
+  $("kind-card").classList.toggle("hidden", kindRows.length < 2);
+  const practiceBtn = $("btn-practice-kind");
+  practiceBtn.classList.add("hidden");
+  if (kindRows.length >= 2) {
+    state.charts.kinds = barChart("chart-kinds", "kind-chart-box", kindRows);
+    const weakest = kindRows[0];
+    if (weakest.pct < 100) {
+      practiceBtn.dataset.kind = weakest.key;
+      practiceBtn.textContent = "Luyện riêng dạng yếu nhất: " + KIND_LABEL[weakest.key];
+      practiceBtn.classList.remove("hidden");
     }
-  });
+  }
 
   // 3. History Line Chart
   const hist = state.store.history;
@@ -2028,9 +2158,17 @@ function showTermDetailModal(item) {
     " • Chuỗi đúng: " + stat.streak + "/3" +
     " • Ôn lại: " + nextReviewText(stat);
 
+  const listen = document.createElement("div");
+  listen.className = "term-row";
+  listen.style.marginBottom = "8px";
+  const listenLabel = document.createElement("p");
+  listenLabel.className = "muted-note";
+  listenLabel.textContent = "Nghe phát âm";
+  listen.append(listenLabel, speakButton(item.t));
+
   openModal({
     title: item.t,
-    bodyNodes: [viP, defP, metaP],
+    bodyNodes: canSpeak ? [listen, viP, defP, metaP] : [viP, defP, metaP],
     actions: [{ label: "Đóng", className: "btn btn-primary btn-sm" }]
   });
 }
@@ -2081,6 +2219,20 @@ function bindEvents() {
   $("btn-next").onclick = advanceQuestion;
   $("type-form").onsubmit = e => { e.preventDefault(); submitTyped(false); };
   $("btn-type-hint").onclick = showTypeHint;
+  const cur = () => state.quiz && state.quiz.currentQuestion;
+  $("speak-q").onclick = () => cur() && speakText(cur().item.t, $("speak-q"));
+  $("speak-term").onclick = () => cur() && speakText(cur().item.t, $("speak-term"));
+  $("speak-ex").onclick = () => cur() && speakText(cur().item.ex, $("speak-ex"));
+  $("speak-confused").onclick = () => {
+    const last = state.quiz && state.quiz.results[state.quiz.results.length - 1];
+    if (last && last.picked) speakText(last.picked.t, $("speak-confused"));
+  };
+  $("btn-practice-kind").onclick = () => {
+    const kind = $("btn-practice-kind").dataset.kind;
+    state.mode = kind;
+    document.querySelectorAll(".mode-btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === kind)));
+    startNormalQuiz();
+  };
   $("btn-type-skip").onclick = () => submitTyped(true);
 
   $("btn-quit").onclick = () => {
@@ -2156,6 +2308,13 @@ function bindEvents() {
       return;
     }
 
+    const typingNow = e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+    if ((e.key === "p" || e.key === "P") && !typingNow) {
+      const c = state.quiz.currentQuestion;
+      if (state.quiz.answered || c.kind === "t2d") speakText(c.item.t, null);
+      return;
+    }
+
     if (e.key === "Enter" && state.quiz.answered) {
       e.preventDefault();
       advanceQuestion();
@@ -2183,7 +2342,19 @@ function bindEvents() {
   }
 }
 
+function initSpeech() {
+  if (!canSpeak) {
+    document.documentElement.classList.add("no-speech");
+    return;
+  }
+  pickVoice();
+  if (window.speechSynthesis.addEventListener) {
+    window.speechSynthesis.addEventListener("voiceschanged", pickVoice);
+  }
+}
+
 function init() {
+  initSpeech();
   state.store = loadStore();
   renderTopicChips();
   updateStartStats();
