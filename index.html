@@ -396,6 +396,38 @@
     .next-row:has(.btn.hidden) { display: none; }
   }
 
+  .sub-label { margin: 16px 0 10px; font-size: 14px; font-weight: 800; color: var(--red); }
+  .sub-label span { font-weight: 500; color: var(--muted); margin-left: 6px; }
+  .q-text.is-term { font-size: clamp(22px, 6vw, 28px); color: var(--navy-ink); }
+  .q-text.is-vi { font-size: clamp(20px, 5.4vw, 24px); color: var(--red); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .type-form { display: grid; gap: 10px; }
+  .type-input {
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 16px;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: var(--r-md);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .type-input:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 4px var(--navy-soft); }
+  .type-form.is-correct .type-input { border-color: var(--ok-line); background: var(--ok-soft); }
+  .type-form.is-wrong .type-input { border-color: var(--bad-line); background: var(--bad-soft); text-decoration: line-through; animation: shake .35s; }
+  .type-hint { font-weight: 700; letter-spacing: .12em; color: var(--navy-ink); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  .type-feedback { font-weight: 700; }
+  .type-form.is-correct .type-feedback { color: var(--ok); }
+  .type-form.is-wrong .type-feedback { color: var(--bad); }
+  .type-actions { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; }
+  .explain-ex { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 15px; font-style: italic; }
+  .explain-ex .ex-label { font-style: normal; font-weight: 700; color: var(--muted); }
+  .explain-ex strong { font-style: normal; color: var(--navy-ink); background: var(--navy-soft); padding: 0 4px; border-radius: 4px; }
+  .typed-line { margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--bad); }
+
   /* ---------- Results ---------- */
   .score-hero { display: grid; gap: 18px; align-items: center; grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 560px) { .score-hero { grid-template-columns: minmax(0, 1fr) 190px; } }
@@ -487,7 +519,7 @@
             </button>
             <div class="hero-actions">
               <button type="button" id="btn-weak" class="btn btn-hero">
-                <span>Ôn từ yếu</span>
+                <span>Ôn hôm nay</span>
                 <span class="badge-pill" id="weak-count-badge">56</span>
               </button>
               <button type="button" id="btn-open-progress" class="btn btn-hero">Tiến độ 56 từ</button>
@@ -521,7 +553,14 @@
         <div class="seg-grid cols-3" role="group" aria-label="Kiểu câu hỏi">
           <button type="button" class="choice-btn mode-btn" data-mode="d2t" aria-pressed="true">Định nghĩa → Từ<small>Học keyword</small></button>
           <button type="button" class="choice-btn mode-btn" data-mode="t2d" aria-pressed="false">Từ → Định nghĩa<small>Hiểu nghĩa</small></button>
-          <button type="button" class="choice-btn mode-btn" data-mode="mix" aria-pressed="false">Trộn cả hai<small>Như đi thi</small></button>
+          <button type="button" class="choice-btn mode-btn" data-mode="mix" aria-pressed="false">Trộn cả hai<small>Hai dạng trên</small></button>
+        </div>
+        <p class="sub-label">Bộ mở rộng <span>khó hơn, nhớ lâu hơn</span></p>
+        <div class="seg-grid cols-4" role="group" aria-label="Dạng câu hỏi mở rộng">
+          <button type="button" class="choice-btn mode-btn" data-mode="vi2t" aria-pressed="false">Nghĩa Việt → Từ<small>Từ tiếng Việt</small></button>
+          <button type="button" class="choice-btn mode-btn" data-mode="cloze" aria-pressed="false">Điền vào câu<small>Ngữ cảnh thật</small></button>
+          <button type="button" class="choice-btn mode-btn" data-mode="type" aria-pressed="false">Gõ từ<small>Nhớ chủ động</small></button>
+          <button type="button" class="choice-btn mode-btn" data-mode="all" aria-pressed="false">Thi thử<small>Trộn đủ 5 dạng</small></button>
         </div>
       </div>
 
@@ -576,11 +615,24 @@
 
         <div class="opts-list" id="quiz-options"></div>
 
+        <form class="type-form hidden" id="type-form" autocomplete="off">
+          <label class="sr-only" for="type-input">Thuật ngữ tiếng Anh</label>
+          <input id="type-input" class="type-input" type="text" enterkeyhint="done" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Gõ thuật ngữ tiếng Anh…">
+          <p class="type-hint hidden" id="type-hint"></p>
+          <p class="type-feedback hidden" id="type-feedback"></p>
+          <div class="type-actions" id="type-actions">
+            <button type="submit" class="btn btn-primary">Kiểm tra</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-type-hint">Gợi ý</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-type-skip">Không nhớ</button>
+          </div>
+        </form>
+
         <div class="explain-panel hidden" id="explain-panel">
           <p class="explain-status" id="explain-status"></p>
           <p class="explain-term" id="explain-term"></p>
           <p class="explain-vi" id="explain-vi"></p>
           <p class="explain-def" id="explain-def"></p>
+          <p class="explain-ex" id="explain-ex"></p>
           <div class="confused-box hidden" id="confused-box">
             <p class="confused-title">Từ Nganh vừa chọn nhầm:</p>
             <p class="explain-term" id="confused-term"></p>
@@ -720,7 +772,7 @@
       </div>
 
       <div class="cta-stack">
-        <button type="button" id="btn-prog-weak" class="btn btn-accent">Ôn từ yếu ngay</button>
+        <button type="button" id="btn-prog-weak" class="btn btn-accent">Ôn hôm nay</button>
         <button type="button" id="btn-reset-progress" class="btn btn-danger-outline">Xóa tiến độ</button>
       </div>
     </section>
@@ -757,62 +809,62 @@ const GROUP_MAP = Object.fromEntries(GROUPS.map(g => [g.id, g]));
 
 // All 56 terms verbatim from terms.json, with topic group (g) and Vietnamese meaning (vi)
 const TERMS = [
-  { t: "Bargain", d: "The process of negotiating by making offers and counteroffers in order to reach an agreement.", g: "neg", vi: "Mặc cả / thương lượng giá" },
-  { t: "BATNA (Best Alternative to a Negotiated Agreement)", d: "The best course of action a party can take if negotiations fail and no agreement is reached.", g: "neg", vi: "Phương án thay thế tốt nhất" },
-  { t: "CFR (Cost and Freight)", d: "An Incoterm where the seller pays transportation costs to the destination port, but risk transfers to the buyer once the goods are loaded onto the vessel.", g: "inco", vi: "CFR — Người bán trả cước đến cảng đích; rủi ro chuyển khi lên tàu" },
-  { t: "CIF (Cost, Insurance and Freight)", d: "An Incoterm where the seller pays for transportation and insurance to the destination port, while risk transfers when goods are loaded onto the vessel.", g: "inco", vi: "CIF — Người bán trả cước & bảo hiểm; rủi ro chuyển khi lên tàu" },
-  { t: "CIP (Carriage and Insurance Paid To)", d: "An Incoterm where the seller pays for carriage and insurance to a named destination, but risk transfers when the goods are handed to the first carrier.", g: "inco", vi: "CIP — Người bán trả cước & bảo hiểm; rủi ro chuyển ở người vận chuyển đầu" },
-  { t: "Compensation", d: "Money or benefits provided to offset a loss, damage, or inconvenience suffered by another party.", g: "neg", vi: "Bồi thường thiệt hại" },
-  { t: "CPT (Carriage Paid To)", d: "An Incoterm where the seller pays transportation costs to a named destination, but risk transfers when the goods are handed over to the first carrier.", g: "inco", vi: "CPT — Người bán trả cước tới đích; rủi ro chuyển ở người vận chuyển đầu" },
-  { t: "DAP (Delivered At Place)", d: "An Incoterm where the seller bears all costs and risks until the goods arrive at the agreed destination, ready for unloading.", g: "inco", vi: "DAP — Người bán chịu chi phí & rủi ro tới nơi đến (chưa dỡ hàng)" },
-  { t: "DDP (Delivered Duty Paid)", d: "An Incoterm where the seller bears all costs, risks, duties, and taxes until the goods reach the buyer’s location.", g: "inco", vi: "DDP — Người bán chịu mọi chi phí, rủi ro & thuế nhập khẩu" },
-  { t: "Dispute", d: "A disagreement or conflict between parties regarding rights, obligations, or interests.", g: "neg", vi: "Tranh chấp hợp đồng" },
-  { t: "DPU (Delivered at Place Unloaded)", d: "An Incoterm where the seller is responsible for delivering and unloading goods at the named destination.", g: "inco", vi: "DPU — Người bán chịu chi phí, rủi ro giao và dỡ hàng tại nơi đến" },
-  { t: "EXW (Ex Works)", d: "An Incoterm where the seller makes goods available at their premises, and the buyer bears all transport costs and risks from that point onward.", g: "inco", vi: "EXW — Người mua chịu mọi chi phí & rủi ro từ xưởng" },
-  { t: "FAS (Free Alongside Ship)", d: "An Incoterm where the seller delivers goods alongside a vessel at the port of shipment, and the buyer assumes costs and risks from that point.", g: "inco", vi: "FAS — Người bán giao dọc mạn tàu; người mua chịu từ đó" },
-  { t: "FCA (Free Carrier)", d: "An Incoterm where the seller delivers goods to a carrier nominated by the buyer at a specified location and clears them for export.", g: "inco", vi: "FCA — Người bán giao cho người vận chuyển & thông quan XK" },
-  { t: "FOB (Free On Board)", d: "An Incoterm where the seller loads goods onto the buyer’s chosen vessel, and risk transfers once the goods are on board.", g: "inco", vi: "FOB — Người bán bốc lên tàu; rủi ro chuyển khi lên tàu" },
-  { t: "Force Majeure", d: "A contract clause that excuses parties from fulfilling obligations due to extraordinary events beyond their control, such as natural disasters, wars, or pandemics.", g: "neg", vi: "Bất khả kháng" },
-  { t: "Incoterms", d: "International Commercial Terms published by the International Chamber of Commerce (ICC) that define responsibilities, costs, and risks between buyers and sellers in trade transactions.", g: "inco", vi: "Incoterms — Quy tắc chi phí & rủi ro thương mại quốc tế" },
-  { t: "Negotiate", d: "To discuss terms and conditions with another party in order to reach a mutually acceptable agreement.", g: "neg", vi: "Đàm phán" },
-  { t: "SOW (Scope of Work)", d: "A section of a contract that clearly defines the tasks, deliverables, responsibilities, and objectives of a project or service.", g: "neg", vi: "Phạm vi công việc" },
-  { t: "Terms and Conditions", d: "The rules, obligations, rights, and requirements that govern a contract or business agreement.", g: "neg", vi: "Điều khoản và điều kiện" },
-  { t: "Warranty", d: "A guarantee provided by a seller or manufacturer promising that a product or service will meet specified standards and be repaired or replaced if defects occur.", g: "neg", vi: "Bảo hành" },
-  { t: "Win-win", d: "A negotiation outcome in which all parties achieve benefits and feel satisfied with the agreement reached.", g: "neg", vi: "Đôi bên cùng có lợi" },
-  { t: "Light Load", d: "Lightweight but bulky cargo such as tissues or cereals, requiring large cubic-capacity vehicles.", g: "load", vi: "Hàng nhẹ, cồng kềnh" },
-  { t: "High Cube Factor", d: "A ratio showing large volume compared to weight; means the load needs a spacious vehicle body to maximize cubic utilization.", g: "load", vi: "Hệ số thể tích cao" },
-  { t: "Heavy Load", d: "Dense, high-weight cargo that needs strong chassis and compliance with gross and axle weight limits.", g: "load", vi: "Hàng nặng, tỷ trọng cao" },
-  { t: "Mixed Load", d: "Combination of heavy and light goods on one vehicle; may cause uneven axle weights during unloading.", g: "load", vi: "Hàng ghép (nặng và nhẹ)" },
-  { t: "Diminishing Load Scenario", d: "A situation where unloading changes axle weight distribution, risking overloading one axle.", g: "load", vi: "Tình huống giảm tải khi dỡ hàng" },
-  { t: "Platform / Flatbed Truck", d: "Open vehicle with a flat floor for oversized or weather-resistant cargo; often requires ropes or sheets.", g: "road", vi: "Xe tải sàn phẳng" },
-  { t: "Road Tanker", d: "Vehicle designed to carry liquid or powdered goods like fuel, milk, chemicals, or cement.", g: "road", vi: "Xe bồn chở chất lỏng / bột" },
-  { t: "Curtain-sided Truck", d: "Vehicle with sliding fabric sides for quick loading; combines weather protection and accessibility.", g: "road", vi: "Xe tải mui bạt kéo hông" },
-  { t: "Tilt Truck", d: "Covered by flexible fabric over a frame, often used for customs transit under TIR rules.", g: "road", vi: "Xe tải mui bạt khung (TIR)" },
-  { t: "Tipper Truck (Dump Truck)", d: "Vehicle that unloads by tipping its body, used for sand, gravel, or construction materials.", g: "road", vi: "Xe ben (xe tải tự đổ)" },
-  { t: "Low Loader", d: "Truck with a low deck for carrying heavy machinery or oversized equipment.", g: "road", vi: "Xe rơ-moóc sàn thấp" },
-  { t: "Refrigerated Truck (Reefer)", d: "Temperature-controlled vehicle for perishable goods like food, meat, or pharmaceuticals.", g: "road", vi: "Xe tải đông lạnh" },
-  { t: "Articulated Vehicle", d: "Tractor and semi-trailer combination; typical for long-distance freight transport.", g: "road", vi: "Xe đầu kéo sơ-mi rơ-moóc" },
-  { t: "Draw-bar Trailer", d: "Trailer that supports its own weight and is attached to a rigid truck by a draw-bar.", g: "road", vi: "Rơ-moóc thanh kéo" },
-  { t: "Semi-trailer", d: "Trailer partly supported by the tractor unit; standard configuration for most heavy trucks.", g: "road", vi: "Sơ-mi rơ-moóc" },
-  { t: "Demountable Body", d: "Detachable truck body that can be lifted off using jacks to improve fleet flexibility.", g: "road", vi: "Thùng xe tháo rời" },
-  { t: "Swap-body", d: "Intermodal detachable unit compatible with both road and rail systems.", g: "air_inter", vi: "Thùng hoán đổi đa phương thức" },
-  { t: "Container Truck", d: "Vehicle designed to carry standardized ISO containers for intermodal transport.", g: "road", vi: "Xe đầu kéo container" },
-  { t: "Flat-rack Container", d: "Container without side walls, ideal for oversized cargo like machinery or vehicles.", g: "air_inter", vi: "Container sàn phẳng không vách" },
-  { t: "Tanker Ship", d: "Vessel designed to transport bulk liquids such as crude oil, LNG, or chemicals.", g: "sea", vi: "Tàu chở dầu / chất lỏng" },
-  { t: "Bulk Carrier", d: "Ship carrying unpackaged bulk commodities such as coal, ore, or grain.", g: "sea", vi: "Tàu chở hàng rời" },
-  { t: "Container Ship", d: "Vessel carrying standardized ISO containers; the backbone of international shipping.", g: "sea", vi: "Tàu container" },
-  { t: "Ro-Ro Ship (Roll-on/Roll-off)", d: "Vessel that carries wheeled cargo like cars, trucks, or trailers via ramps.", g: "sea", vi: "Tàu chở hàng bánh lốp (Ro-Ro)" },
-  { t: "LNG Vessel", d: "Specialized ship that transports liquefied natural gas at very low temperatures.", g: "sea", vi: "Tàu chở khí tự nhiên hóa lỏng" },
-  { t: "Freight Train", d: "Rail transport consisting of wagons carrying goods across long distances cost-effectively.", g: "rail", vi: "Tàu hỏa chở hàng" },
-  { t: "Flat Wagon", d: "Open rail wagon designed to carry containers or heavy equipment.", g: "rail", vi: "Toa tàu sàn phẳng" },
-  { t: "Box Wagon", d: "Enclosed rail wagon used for general cargo and protection from weather.", g: "rail", vi: "Toa tàu mui kín" },
-  { t: "Tank Wagon", d: "Rail vehicle used to transport liquids or gases.", g: "rail", vi: "Toa tàu bồn" },
-  { t: "Hopper Wagon", d: "Railcar designed to discharge bulk cargo like coal or grain through bottom openings.", g: "rail", vi: "Toa tàu phễu (xả đáy)" },
-  { t: "Air Freighter", d: "Aircraft designed exclusively for carrying cargo instead of passengers.", g: "air_inter", vi: "Máy bay chở hàng" },
-  { t: "Unit Load Device (ULD)", d: "Standardized air cargo container or pallet used to load goods efficiently into aircraft.", g: "air_inter", vi: "Thiết bị chứa hàng hàng không" },
-  { t: "Hub-and-Spoke System", d: "Air transport model where cargo is consolidated at central hubs and distributed to smaller airports.", g: "air_inter", vi: "Mô hình trục và nan hoa" },
-  { t: "Intermodal Transport", d: "Movement of goods using multiple modes (road, rail, sea, air) without handling the cargo itself.", g: "air_inter", vi: "Vận tải đa phương thức" },
-  { t: "Freight Forwarder", d: "Company arranging transport, documentation, and customs for international shipments across different modes.", g: "air_inter", vi: "Công ty giao nhận vận tải" }
+  { t: "Bargain", d: "The process of negotiating by making offers and counteroffers in order to reach an agreement.", g: "neg", vi: "Mặc cả / thương lượng giá", ex: "The buyer tried to {bargain} for a lower price by offering to pay in cash." },
+  { t: "BATNA (Best Alternative to a Negotiated Agreement)", d: "The best course of action a party can take if negotiations fail and no agreement is reached.", g: "neg", vi: "Phương án thay thế tốt nhất", ex: "Before the meeting, she prepared her {BATNA}: if this supplier says no, she can buy from a supplier in Thailand." },
+  { t: "CFR (Cost and Freight)", d: "An Incoterm where the seller pays transportation costs to the destination port, but risk transfers to the buyer once the goods are loaded onto the vessel.", g: "inco", vi: "CFR — Người bán trả cước đến cảng đích; rủi ro chuyển khi lên tàu", ex: "The price is {CFR} Hai Phong, so the seller pays the sea freight, but the buyer should buy insurance for the voyage." },
+  { t: "CIF (Cost, Insurance and Freight)", d: "An Incoterm where the seller pays for transportation and insurance to the destination port, while risk transfers when goods are loaded onto the vessel.", g: "inco", vi: "CIF — Người bán trả cước & bảo hiểm; rủi ro chuyển khi lên tàu", ex: "The price is quoted {CIF} Singapore, so the seller pays the sea freight and must also buy marine insurance." },
+  { t: "CIP (Carriage and Insurance Paid To)", d: "An Incoterm where the seller pays for carriage and insurance to a named destination, but risk transfers when the goods are handed to the first carrier.", g: "inco", vi: "CIP — Người bán trả cước & bảo hiểm; rủi ro chuyển ở người vận chuyển đầu", ex: "The laptops were sold {CIP} Hanoi Airport, so the seller paid the air freight and the cargo insurance." },
+  { t: "Compensation", d: "Money or benefits provided to offset a loss, damage, or inconvenience suffered by another party.", g: "neg", vi: "Bồi thường thiệt hại", ex: "The carrier paid {compensation} to the shipper for the damaged cartons." },
+  { t: "CPT (Carriage Paid To)", d: "An Incoterm where the seller pays transportation costs to a named destination, but risk transfers when the goods are handed over to the first carrier.", g: "inco", vi: "CPT — Người bán trả cước tới đích; rủi ro chuyển ở người vận chuyển đầu", ex: "Under {CPT} Da Nang, the seller pays the trucking to Da Nang, but the buyer bears the risk from the first carrier onward." },
+  { t: "DAP (Delivered At Place)", d: "An Incoterm where the seller bears all costs and risks until the goods arrive at the agreed destination, ready for unloading.", g: "inco", vi: "DAP — Người bán chịu chi phí & rủi ro tới nơi đến (chưa dỡ hàng)", ex: "Under {DAP}, the truck arrives at the buyer's warehouse, and the buyer unloads the goods and clears them for import." },
+  { t: "DDP (Delivered Duty Paid)", d: "An Incoterm where the seller bears all costs, risks, duties, and taxes until the goods reach the buyer’s location.", g: "inco", vi: "DDP — Người bán chịu mọi chi phí, rủi ro & thuế nhập khẩu", ex: "The customer wanted a {DDP} price, so the seller had to pay the import duties and taxes in Vietnam." },
+  { t: "Dispute", d: "A disagreement or conflict between parties regarding rights, obligations, or interests.", g: "neg", vi: "Tranh chấp hợp đồng", ex: "The two companies settled the {dispute} about late delivery through arbitration." },
+  { t: "DPU (Delivered at Place Unloaded)", d: "An Incoterm where the seller is responsible for delivering and unloading goods at the named destination.", g: "inco", vi: "DPU — Người bán chịu chi phí, rủi ro giao và dỡ hàng tại nơi đến", ex: "Under {DPU}, the seller must also unload the machines at the named terminal." },
+  { t: "EXW (Ex Works)", d: "An Incoterm where the seller makes goods available at their premises, and the buyer bears all transport costs and risks from that point onward.", g: "inco", vi: "EXW — Người mua chịu mọi chi phí & rủi ro từ xưởng", ex: "The factory quoted {EXW}, so the buyer has to collect the goods at the factory gate and arrange all transport." },
+  { t: "FAS (Free Alongside Ship)", d: "An Incoterm where the seller delivers goods alongside a vessel at the port of shipment, and the buyer assumes costs and risks from that point.", g: "inco", vi: "FAS — Người bán giao dọc mạn tàu; người mua chịu từ đó", ex: "Under {FAS}, the seller places the timber next to the ship at the port, and the buyer pays for loading." },
+  { t: "FCA (Free Carrier)", d: "An Incoterm where the seller delivers goods to a carrier nominated by the buyer at a specified location and clears them for export.", g: "inco", vi: "FCA — Người bán giao cho người vận chuyển & thông quan XK", ex: "Under {FCA}, the seller cleared the goods for export and handed them to the buyer's forwarder at the airport." },
+  { t: "FOB (Free On Board)", d: "An Incoterm where the seller loads goods onto the buyer’s chosen vessel, and risk transfers once the goods are on board.", g: "inco", vi: "FOB — Người bán bốc lên tàu; rủi ro chuyển khi lên tàu", ex: "We buy {FOB} Shanghai, so we book the ship and take the risk once the goods are on board." },
+  { t: "Force Majeure", d: "A contract clause that excuses parties from fulfilling obligations due to extraordinary events beyond their control, such as natural disasters, wars, or pandemics.", g: "neg", vi: "Bất khả kháng", ex: "The supplier could not deliver because of the typhoon, so it relied on the {force majeure} clause." },
+  { t: "Incoterms", d: "International Commercial Terms published by the International Chamber of Commerce (ICC) that define responsibilities, costs, and risks between buyers and sellers in trade transactions.", g: "inco", vi: "Incoterms — Quy tắc chi phí & rủi ro thương mại quốc tế", ex: "The contract should say which {Incoterms} rule applies, for example FOB or CIF." },
+  { t: "Negotiate", d: "To discuss terms and conditions with another party in order to reach a mutually acceptable agreement.", g: "neg", vi: "Đàm phán", ex: "We need to {negotiate} the payment terms before signing the contract." },
+  { t: "SOW (Scope of Work)", d: "A section of a contract that clearly defines the tasks, deliverables, responsibilities, and objectives of a project or service.", g: "neg", vi: "Phạm vi công việc", ex: "The {SOW} lists every task the logistics provider must complete each month." },
+  { t: "Terms and Conditions", d: "The rules, obligations, rights, and requirements that govern a contract or business agreement.", g: "neg", vi: "Điều khoản và điều kiện", ex: "Please read the {terms and conditions} carefully before you accept the order." },
+  { t: "Warranty", d: "A guarantee provided by a seller or manufacturer promising that a product or service will meet specified standards and be repaired or replaced if defects occur.", g: "neg", vi: "Bảo hành", ex: "The forklift comes with a two-year {warranty} that covers engine defects." },
+  { t: "Win-win", d: "A negotiation outcome in which all parties achieve benefits and feel satisfied with the agreement reached.", g: "neg", vi: "Đôi bên cùng có lợi", ex: "Both sides got what they needed, so the deal was a {win-win}." },
+  { t: "Light Load", d: "Lightweight but bulky cargo such as tissues or cereals, requiring large cubic-capacity vehicles.", g: "load", vi: "Hàng nhẹ, cồng kềnh", ex: "A truck full of toilet paper is a typical {light load}: it fills the space long before it reaches the weight limit." },
+  { t: "High Cube Factor", d: "A ratio showing large volume compared to weight; means the load needs a spacious vehicle body to maximize cubic utilization.", g: "load", vi: "Hệ số thể tích cao", ex: "Foam mattresses have a {high cube factor}, so we need a vehicle with a very large body." },
+  { t: "Heavy Load", d: "Dense, high-weight cargo that needs strong chassis and compliance with gross and axle weight limits.", g: "load", vi: "Hàng nặng, tỷ trọng cao", ex: "Steel coils are a {heavy load}, so the driver must check the gross and axle weight limits." },
+  { t: "Mixed Load", d: "Combination of heavy and light goods on one vehicle; may cause uneven axle weights during unloading.", g: "load", vi: "Hàng ghép (nặng và nhẹ)", ex: "The truck carried a {mixed load} of floor tiles and pillows, so the drop order had to be planned carefully." },
+  { t: "Diminishing Load Scenario", d: "A situation where unloading changes axle weight distribution, risking overloading one axle.", g: "load", vi: "Tình huống giảm tải khi dỡ hàng", ex: "After the first drop, the front axle became overloaded; this is a {diminishing load scenario}." },
+  { t: "Platform / Flatbed Truck", d: "Open vehicle with a flat floor for oversized or weather-resistant cargo; often requires ropes or sheets.", g: "road", vi: "Xe tải sàn phẳng", ex: "The steel beams were too long for a box body, so we used a {flatbed truck} and tied them down with ropes." },
+  { t: "Road Tanker", d: "Vehicle designed to carry liquid or powdered goods like fuel, milk, chemicals, or cement.", g: "road", vi: "Xe bồn chở chất lỏng / bột", ex: "A {road tanker} delivers fuel to the petrol station every morning." },
+  { t: "Curtain-sided Truck", d: "Vehicle with sliding fabric sides for quick loading; combines weather protection and accessibility.", g: "road", vi: "Xe tải mui bạt kéo hông", ex: "With a {curtain-sided truck}, the forklift can load pallets from the side in minutes." },
+  { t: "Tilt Truck", d: "Covered by flexible fabric over a frame, often used for customs transit under TIR rules.", g: "road", vi: "Xe tải mui bạt khung (TIR)", ex: "The goods crossed several borders in a sealed {tilt truck} under the TIR system." },
+  { t: "Tipper Truck (Dump Truck)", d: "Vehicle that unloads by tipping its body, used for sand, gravel, or construction materials.", g: "road", vi: "Xe ben (xe tải tự đổ)", ex: "The {tipper truck} raised its body and dropped the gravel at the construction site." },
+  { t: "Low Loader", d: "Truck with a low deck for carrying heavy machinery or oversized equipment.", g: "road", vi: "Xe rơ-moóc sàn thấp", ex: "The excavator was moved to the new site on a {low loader}." },
+  { t: "Refrigerated Truck (Reefer)", d: "Temperature-controlled vehicle for perishable goods like food, meat, or pharmaceuticals.", g: "road", vi: "Xe tải đông lạnh", ex: "Frozen seafood must travel in a {refrigerated truck} to stay below -18°C." },
+  { t: "Articulated Vehicle", d: "Tractor and semi-trailer combination; typical for long-distance freight transport.", g: "road", vi: "Xe đầu kéo sơ-mi rơ-moóc", ex: "Most long-distance road freight moves by {articulated vehicle}: a tractor unit pulling a semi-trailer." },
+  { t: "Draw-bar Trailer", d: "Trailer that supports its own weight and is attached to a rigid truck by a draw-bar.", g: "road", vi: "Rơ-moóc thanh kéo", ex: "The rigid truck pulled a {draw-bar trailer} to double its capacity." },
+  { t: "Semi-trailer", d: "Trailer partly supported by the tractor unit; standard configuration for most heavy trucks.", g: "road", vi: "Sơ-mi rơ-moóc", ex: "The tractor unit dropped one {semi-trailer} at the warehouse and picked up another." },
+  { t: "Demountable Body", d: "Detachable truck body that can be lifted off using jacks to improve fleet flexibility.", g: "road", vi: "Thùng xe tháo rời", ex: "The store uses a {demountable body}, so the driver can leave the box on its legs and drive away." },
+  { t: "Swap-body", d: "Intermodal detachable unit compatible with both road and rail systems.", g: "air_inter", vi: "Thùng hoán đổi đa phương thức", ex: "The {swap-body} was lifted from the truck onto a rail wagon for the long-distance leg." },
+  { t: "Container Truck", d: "Vehicle designed to carry standardized ISO containers for intermodal transport.", g: "road", vi: "Xe đầu kéo container", ex: "A {container truck} picked up the 40-foot box from the port." },
+  { t: "Flat-rack Container", d: "Container without side walls, ideal for oversized cargo like machinery or vehicles.", g: "air_inter", vi: "Container sàn phẳng không vách", ex: "The yacht was too wide for a normal box, so it was shipped on a {flat-rack container}." },
+  { t: "Tanker Ship", d: "Vessel designed to transport bulk liquids such as crude oil, LNG, or chemicals.", g: "sea", vi: "Tàu chở dầu / chất lỏng", ex: "A {tanker ship} carried two million barrels of crude oil from the Middle East." },
+  { t: "Bulk Carrier", d: "Ship carrying unpackaged bulk commodities such as coal, ore, or grain.", g: "sea", vi: "Tàu chở hàng rời", ex: "The {bulk carrier} loaded 60,000 tonnes of coal at the port." },
+  { t: "Container Ship", d: "Vessel carrying standardized ISO containers; the backbone of international shipping.", g: "sea", vi: "Tàu container", ex: "The {container ship} called at Cai Mep with 10,000 TEU on board." },
+  { t: "Ro-Ro Ship (Roll-on/Roll-off)", d: "Vessel that carries wheeled cargo like cars, trucks, or trailers via ramps.", g: "sea", vi: "Tàu chở hàng bánh lốp (Ro-Ro)", ex: "New cars are driven onto the {Ro-Ro ship} over a ramp." },
+  { t: "LNG Vessel", d: "Specialized ship that transports liquefied natural gas at very low temperatures.", g: "sea", vi: "Tàu chở khí tự nhiên hóa lỏng", ex: "The {LNG vessel} keeps the gas at about -162°C during the voyage." },
+  { t: "Freight Train", d: "Rail transport consisting of wagons carrying goods across long distances cost-effectively.", g: "rail", vi: "Tàu hỏa chở hàng", ex: "A {freight train} can move hundreds of containers between cities at a low cost." },
+  { t: "Flat Wagon", d: "Open rail wagon designed to carry containers or heavy equipment.", g: "rail", vi: "Toa tàu sàn phẳng", ex: "The containers were secured on a {flat wagon} for the rail journey." },
+  { t: "Box Wagon", d: "Enclosed rail wagon used for general cargo and protection from weather.", g: "rail", vi: "Toa tàu mui kín", ex: "Bags of rice were loaded into a {box wagon} to protect them from the rain." },
+  { t: "Tank Wagon", d: "Rail vehicle used to transport liquids or gases.", g: "rail", vi: "Toa tàu bồn", ex: "Chemicals are carried by rail in a {tank wagon}." },
+  { t: "Hopper Wagon", d: "Railcar designed to discharge bulk cargo like coal or grain through bottom openings.", g: "rail", vi: "Toa tàu phễu (xả đáy)", ex: "The {hopper wagon} opened its bottom doors and discharged the grain." },
+  { t: "Air Freighter", d: "Aircraft designed exclusively for carrying cargo instead of passengers.", g: "air_inter", vi: "Máy bay chở hàng", ex: "The {air freighter} carried only cargo and had no passenger seats." },
+  { t: "Unit Load Device (ULD)", d: "Standardized air cargo container or pallet used to load goods efficiently into aircraft.", g: "air_inter", vi: "Thiết bị chứa hàng hàng không", ex: "The ground staff packed the parcels into a {ULD} before loading it onto the aircraft." },
+  { t: "Hub-and-Spoke System", d: "Air transport model where cargo is consolidated at central hubs and distributed to smaller airports.", g: "air_inter", vi: "Mô hình trục và nan hoa", ex: "In a {hub-and-spoke system}, all parcels fly to the central hub first and are then sent on to smaller airports." },
+  { t: "Intermodal Transport", d: "Movement of goods using multiple modes (road, rail, sea, air) without handling the cargo itself.", g: "air_inter", vi: "Vận tải đa phương thức", ex: "The container went by truck, rail and ship without the goods ever being unpacked; this is {intermodal transport}." },
+  { t: "Freight Forwarder", d: "Company arranging transport, documentation, and customs for international shipments across different modes.", g: "air_inter", vi: "Công ty giao nhận vận tải", ex: "We hired a {freight forwarder} to book the ship, prepare the documents and clear customs." }
 ];
 
 const STORAGE_KEY = "nganh_logistics_quiz_v1";
@@ -860,33 +912,59 @@ function saveStore() {
   }
 }
 
+// Spaced repetition (Leitner): each correct answer moves a word up one box and
+// pushes its next review further out; a wrong answer sends it back to box 0 (due now).
+const DAY_MS = 24 * 60 * 60 * 1000;
+const BOX_DAYS = [0, 1, 2, 4, 7, 15];
+
 function getTermStat(term) {
   const s = state.store.stats[term];
   if (!s || typeof s !== "object") {
-    return { seen: 0, correct: 0, wrong: 0, streak: 0, lastMissed: 0 };
+    return { seen: 0, correct: 0, wrong: 0, streak: 0, lastMissed: 0, box: 0, due: 0 };
   }
+  const streak = Number(s.streak) || 0;
   return {
     seen: Number(s.seen) || 0,
     correct: Number(s.correct) || 0,
     wrong: Number(s.wrong) || 0,
-    streak: Number(s.streak) || 0,
-    lastMissed: Number(s.lastMissed) || 0
+    streak,
+    lastMissed: Number(s.lastMissed) || 0,
+    box: Number.isFinite(Number(s.box)) ? Number(s.box) : Math.min(streak, 5),
+    due: Number(s.due) || 0
   };
 }
 
 function recordTermResult(term, isCorrect) {
   const cur = getTermStat(term);
+  const now = Date.now();
   cur.seen += 1;
   if (isCorrect) {
     cur.correct += 1;
     cur.streak += 1;
+    cur.box = Math.min(cur.box + 1, BOX_DAYS.length - 1);
   } else {
     cur.wrong += 1;
     cur.streak = 0;
-    cur.lastMissed = Date.now();
+    cur.lastMissed = now;
+    cur.box = 0;
   }
+  cur.due = now + BOX_DAYS[cur.box] * DAY_MS;
   state.store.stats[term] = cur;
   saveStore();
+}
+
+function isDue(s) {
+  return s.seen > 0 && s.due <= Date.now();
+}
+
+function countDue() {
+  return TERMS.filter(item => isDue(getTermStat(item.t))).length;
+}
+
+function nextReviewText(s) {
+  if (s.seen === 0) return "chưa học";
+  const days = Math.ceil((s.due - Date.now()) / DAY_MS);
+  return days <= 0 ? "hôm nay" : "sau " + days + " ngày";
 }
 
 function getMasteryStatus(term) {
@@ -898,15 +976,6 @@ function getMasteryStatus(term) {
 
 function countMastered() {
   return TERMS.filter(item => getMasteryStatus(item.t) === "mastered").length;
-}
-
-function getWeakPool() {
-  return TERMS.filter(item => {
-    const s = getTermStat(item.t);
-    if (s.seen === 0) return true;
-    const acc = s.correct / s.seen;
-    return acc < 0.75 || s.streak < 2;
-  });
 }
 
 // Fisher-Yates shuffle
@@ -1090,8 +1159,9 @@ function updateStartStats() {
   const poolCount = TERMS.filter(item => state.selectedGroups.has(item.g)).length;
   $("btn-count-all").textContent = "Tất cả (" + poolCount + ")";
 
-  const weakCount = getWeakPool().length;
-  $("weak-count-badge").textContent = String(weakCount > 0 ? weakCount : TERMS.length);
+  const dueCount = countDue();
+  const newCount = TERMS.filter(item => getTermStat(item.t).seen === 0).length;
+  $("weak-count-badge").textContent = dueCount > 0 ? dueCount + " đến hạn" : newCount > 0 ? newCount + " mới" : "0";
 }
 
 // Quiz Flow
@@ -1144,27 +1214,121 @@ function startNormalQuiz() {
   startQuiz(pool.slice(0, limit));
 }
 
+// "Ôn hôm nay": words due for review first (lowest box first), then never-seen words,
+// then the weakest of the rest, so a session is always full.
 function startWeakWordsQuiz() {
   const scored = TERMS.map(item => {
     const s = getTermStat(item.t);
-    const acc = s.seen === 0 ? -1 : s.correct / s.seen;
-    const priority = s.seen === 0 ? 100 : (1 - acc) * 100 + Math.min(s.wrong * 12, 40) - s.streak * 15;
-    return { item, s, priority, rand: Math.random() };
+    const acc = s.seen === 0 ? 0 : s.correct / s.seen;
+    let priority;
+    if (isDue(s)) priority = 300 - s.box * 20 + Math.min(s.wrong, 10);
+    else if (s.seen === 0) priority = 150;
+    else priority = (1 - acc) * 100 + Math.min(s.wrong * 12, 40) - s.box * 15;
+    return { item, priority, rand: Math.random() };
   });
-
   scored.sort((a, b) => b.priority - a.priority || a.rand - b.rand);
-  const weakFiltered = scored.filter(x => x.s.seen === 0 || (x.s.correct / x.s.seen) < 0.75 || x.s.streak < 2);
-  const chosenPool = (weakFiltered.length >= 4 ? weakFiltered : scored).map(x => x.item);
-  const limit = state.countChoice === "all" ? chosenPool.length : Math.min(Number(state.countChoice), chosenPool.length);
+  const pool = scored.map(x => x.item);
+  const limit = state.countChoice === "all" ? pool.length : Math.min(Number(state.countChoice), pool.length);
+  startQuiz(pool.slice(0, limit), { isWeakMode: true });
+}
 
-  startQuiz(chosenPool.slice(0, limit), { isWeakMode: true });
+const KINDS_ALL = ["d2t", "t2d", "vi2t", "cloze", "type"];
+const KIND_LABEL = {
+  d2t: "Định nghĩa → Từ",
+  t2d: "Từ → Định nghĩa",
+  vi2t: "Nghĩa Việt → Từ",
+  cloze: "Điền vào câu",
+  type: "Gõ từ"
+};
+const KIND_PROMPT = {
+  d2t: "Định nghĩa này là của từ nào?",
+  t2d: "Định nghĩa nào đúng với từ sau?",
+  vi2t: "Từ tiếng Anh nào mang nghĩa này?",
+  cloze: "Chọn từ điền vào chỗ trống:",
+  type: "Gõ thuật ngữ tiếng Anh đúng với định nghĩa:"
+};
+
+function pickKind() {
+  if (state.mode === "mix") return Math.random() < 0.5 ? "d2t" : "t2d";
+  if (state.mode === "all") return KINDS_ALL[Math.floor(Math.random() * KINDS_ALL.length)];
+  return state.mode;
+}
+
+// Incoterms meanings start with the code ("CFR — ..."), which would give the answer away.
+function viPlain(item) {
+  return item.vi.replace(/^[A-Za-z]+ — /, "");
+}
+
+function clozeText(item) {
+  return item.ex.replace(/\{[^}]+\}/, "_____");
+}
+
+function questionText(item, kind) {
+  if (kind === "t2d") return item.t;
+  if (kind === "vi2t") return viPlain(item);
+  if (kind === "cloze") return clozeText(item);
+  return maskDefinition(item.t, item.d);
+}
+
+// Typed answers: accept the full term, its abbreviation or long form, either side of " / ",
+// ignore case, spaces, hyphens and accents; allow one typo (two for long terms).
+function normAns(s) {
+  return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
+}
+
+function acceptedForms(term) {
+  const forms = new Set([term]);
+  const m = term.match(/^(.+?)\s*\((.+)\)$/);
+  const base = m ? m[1] : term;
+  if (m) { forms.add(m[1]); forms.add(m[2]); }
+  base.split(" / ").forEach(part => forms.add(part));
+  return Array.from(forms).map(normAns).filter(Boolean);
+}
+
+function editDistance(a, b) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+function checkTyped(value, item) {
+  const v = normAns(value);
+  if (!v) return { ok: false, near: false };
+  const forms = acceptedForms(item.t);
+  if (forms.includes(v)) return { ok: true, near: false };
+  const near = forms.some(f => f.length >= 6 && editDistance(v, f) <= (f.length >= 12 ? 2 : 1));
+  return { ok: near, near };
+}
+
+function hintFor(term) {
+  const m = term.match(/^(.+?)\s*\((.+)\)$/);
+  const base = (m ? m[1] : term).split(" / ").pop();
+  return base.replace(/[A-Za-z]/g, (c, i) => (i === 0 || /[\s\-\/]/.test(base[i - 1]) ? c : "_"));
+}
+
+function fillExample(el, item) {
+  el.replaceChildren();
+  if (!item.ex) return;
+  const m = item.ex.match(/^(.*)\{([^}]+)\}(.*)$/);
+  const label = document.createElement("span");
+  label.className = "ex-label";
+  label.textContent = "Ví dụ: ";
+  const strong = document.createElement("strong");
+  strong.textContent = m[2];
+  el.append(label, m[1], strong, m[3]);
 }
 
 function renderQuestion() {
   const q = state.quiz;
   const item = q.deck[q.index];
-  const kind = state.mode === "mix" ? (Math.random() < 0.5 ? "d2t" : "t2d") : state.mode;
-  const opts = buildOptions(item);
+  const kind = pickKind();
+  const opts = kind === "type" ? [] : buildOptions(item);
 
   q.answered = false;
   q.qStartedAt = Date.now();
@@ -1179,21 +1343,20 @@ function renderQuestion() {
 
   $("quiz-topic").textContent = GROUP_MAP[item.g].name;
   $("quiz-mode-badge").textContent = q.isRetryMode
-    ? "Ôn lại câu sai"
+    ? "Ôn lại câu sai · " + KIND_LABEL[kind]
     : q.isWeakMode
-      ? "Ôn từ yếu"
-      : (kind === "d2t" ? "Định nghĩa → Từ" : "Từ → Định nghĩa");
+      ? "Ôn hôm nay · " + KIND_LABEL[kind]
+      : KIND_LABEL[kind];
 
-  $("quiz-label").textContent = kind === "d2t"
-    ? "Định nghĩa này là của từ nào?"
-    : "Định nghĩa nào đúng với từ sau?";
-
-  $("quiz-question").textContent = kind === "d2t"
-    ? maskDefinition(item.t, item.d)
-    : item.t;
+  $("quiz-label").textContent = KIND_PROMPT[kind];
+  const qEl = $("quiz-question");
+  qEl.textContent = questionText(item, kind);
+  qEl.classList.toggle("is-term", kind === "t2d");
+  qEl.classList.toggle("is-vi", kind === "vi2t");
 
   const optsWrap = $("quiz-options");
   optsWrap.replaceChildren();
+  optsWrap.classList.toggle("hidden", kind === "type");
   opts.forEach((optItem, idx) => {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -1205,13 +1368,25 @@ function renderQuestion() {
 
     const label = document.createElement("span");
     label.className = "opt-label";
-    label.textContent = kind === "d2t" ? optItem.t : optItem.d;
+    label.textContent = kind === "t2d" ? optItem.d : optItem.t;
 
     btn.appendChild(badge);
     btn.appendChild(label);
     btn.onclick = () => selectAnswer(idx);
     optsWrap.appendChild(btn);
   });
+
+  const form = $("type-form");
+  const input = $("type-input");
+  form.classList.toggle("hidden", kind !== "type");
+  form.classList.remove("is-correct", "is-wrong");
+  input.value = "";
+  input.disabled = false;
+  $("type-actions").classList.remove("hidden");
+  $("type-hint").classList.add("hidden");
+  $("type-feedback").classList.add("hidden");
+  q.hinted = false;
+  if (kind === "type") input.focus({ preventScroll: true });
 
   $("explain-panel").classList.add("hidden");
   $("explain-panel").classList.remove("ok", "bad");
@@ -1223,12 +1398,11 @@ function renderQuestion() {
 
 function selectAnswer(idx) {
   const q = state.quiz;
-  if (!q || q.answered) return;
+  if (!q || q.answered || q.currentQuestion.kind === "type") return;
   q.answered = true;
   stopQuestionTimer();
 
-  const elapsedSec = Math.max(0.1, (Date.now() - q.qStartedAt) / 1000);
-  const { item, kind, opts } = q.currentQuestion;
+  const { item, opts } = q.currentQuestion;
   const picked = opts[idx];
   const rightIdx = opts.indexOf(item);
   const isCorrect = idx === rightIdx;
@@ -1236,18 +1410,64 @@ function selectAnswer(idx) {
   const btns = Array.from($("quiz-options").children);
   btns.forEach(b => { b.disabled = true; });
   btns[rightIdx].classList.add("is-correct");
+  if (!isCorrect) btns[idx].classList.add("is-wrong");
+
+  finishAnswer({ isCorrect, picked });
+}
+
+function showTypeHint() {
+  const q = state.quiz;
+  if (!q || q.answered) return;
+  q.hinted = true;
+  const el = $("type-hint");
+  el.textContent = "Gợi ý: " + hintFor(q.currentQuestion.item.t);
+  el.classList.remove("hidden");
+  $("type-input").focus({ preventScroll: true });
+}
+
+function submitTyped(giveUp) {
+  const q = state.quiz;
+  if (!q || q.answered || q.currentQuestion.kind !== "type") return;
+  const input = $("type-input");
+  const typed = input.value.trim();
+  if (!giveUp && !typed) { input.focus(); return; }
+  q.answered = true;
+  stopQuestionTimer();
+
+  const { item } = q.currentQuestion;
+  const res = giveUp ? { ok: false, near: false } : checkTyped(typed, item);
+  input.disabled = true;
+  $("type-actions").classList.add("hidden");
+  $("type-form").classList.add(res.ok ? "is-correct" : "is-wrong");
+  const fb = $("type-feedback");
+  fb.textContent = res.ok
+    ? (res.near ? "Gần đúng! Viết chuẩn là: " + item.t : "Đúng rồi: " + item.t)
+    : (giveUp ? "Đáp án: " + item.t : "Chưa đúng. Đáp án: " + item.t);
+  fb.classList.remove("hidden");
+
+  finishAnswer({
+    isCorrect: res.ok,
+    picked: null,
+    typed: giveUp ? "" : typed,
+    status: res.near ? "Đúng rồi, chỉ sai chính tả một chút 👌" : null
+  });
+}
+
+function finishAnswer({ isCorrect, picked, typed, status }) {
+  const q = state.quiz;
+  const { item, kind } = q.currentQuestion;
+  const elapsedSec = Math.max(0.1, (Date.now() - q.qStartedAt) / 1000);
 
   if (isCorrect) {
     q.correctCount += 1;
     q.streak += 1;
   } else {
-    btns[idx].classList.add("is-wrong");
     q.streak = 0;
     if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) { /* unsupported */ } }
   }
 
   recordTermResult(item.t, isCorrect);
-  q.results.push({ item, kind, picked, isCorrect, elapsedSec });
+  q.results.push({ item, kind, picked, typed, hinted: Boolean(q.hinted), isCorrect, elapsedSec });
 
   $("quiz-correct").textContent = "Đúng: " + q.correctCount;
   $("quiz-streak").textContent = "🔥 " + q.streak;
@@ -1255,10 +1475,11 @@ function selectAnswer(idx) {
   const panel = $("explain-panel");
   panel.classList.remove("hidden", "ok", "bad");
   panel.classList.add(isCorrect ? "ok" : "bad");
-  $("explain-status").textContent = isCorrect ? "Chính xác! Tuyệt vời 👏" : "Chưa đúng rồi, xem giải thích nhé:";
+  $("explain-status").textContent = status || (isCorrect ? "Chính xác! Tuyệt vời 👏" : "Chưa đúng rồi, xem giải thích nhé:");
   $("explain-term").textContent = item.t;
   $("explain-vi").textContent = item.vi;
   $("explain-def").textContent = item.d;
+  fillExample($("explain-ex"), item);
 
   if (!isCorrect && picked) {
     $("confused-box").classList.remove("hidden");
@@ -1464,6 +1685,13 @@ function renderResults() {
     li.appendChild(head);
     li.appendChild(viEl);
     li.appendChild(defEl);
+
+    if (r.typed !== undefined) {
+      const tl = document.createElement("p");
+      tl.className = "typed-line";
+      tl.textContent = r.typed ? "Nganh đã gõ: “" + r.typed + "”" : "Nganh bấm “Không nhớ”";
+      li.appendChild(tl);
+    }
 
     if (r.picked) {
       const conf = document.createElement("div");
@@ -1797,7 +2025,8 @@ function showTermDetailModal(item) {
     " • Trạng thái: " + stMap[st] +
     " • Đã gặp: " + stat.seen + " lần" +
     " • Chính xác: " + acc +
-    " • Chuỗi đúng: " + stat.streak + "/3";
+    " • Chuỗi đúng: " + stat.streak + "/3" +
+    " • Ôn lại: " + nextReviewText(stat);
 
   openModal({
     title: item.t,
@@ -1850,6 +2079,9 @@ function bindEvents() {
   };
 
   $("btn-next").onclick = advanceQuestion;
+  $("type-form").onsubmit = e => { e.preventDefault(); submitTyped(false); };
+  $("btn-type-hint").onclick = showTypeHint;
+  $("btn-type-skip").onclick = () => submitTyped(true);
 
   $("btn-quit").onclick = () => {
     confirmModal({
@@ -1930,7 +2162,8 @@ function bindEvents() {
       return;
     }
 
-    if (!state.quiz.answered && e.key.length === 1) {
+    const inField = e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+    if (!state.quiz.answered && !inField && e.key.length === 1) {
       const idx = "abcd1234".indexOf(e.key.toLowerCase());
       if (idx >= 0) {
         selectAnswer(idx % 4);
