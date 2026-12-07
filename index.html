@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#112870">
 <title>Nganh's Logistics Quiz</title>
+<link rel="icon" type="image/png" href="sfl-logo-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -231,7 +233,7 @@
   .choice-btn:hover { border-color: var(--primary); }
   .choice-btn:active { transform: scale(.98); }
   .choice-btn[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 4px 12px rgba(17, 40, 112, .25); }
-  .mode-btn small { display: block; font-size: 13px; font-weight: 500; opacity: .75; }
+  .choice-btn small { display: block; font-size: 13px; font-weight: 500; opacity: .75; }
 
   .topic-grid { display: flex; flex-wrap: wrap; gap: 8px; }
   .topic-chip {
@@ -308,9 +310,10 @@
     -webkit-backdrop-filter: blur(10px);
   }
   .topbar-row { display: flex; align-items: center; gap: 10px; }
-  #btn-quit, #btn-prog-back { white-space: nowrap; }
+  #btn-quit, #btn-prog-back, #btn-submit-exam { white-space: nowrap; }
+  .exam-mode .quit-txt { display: none; }
   #btn-quit { padding: 6px 12px; }
-  @media (max-width: 420px) { #quiz-timer { display: none; } .metric-chip { font-size: 13px; padding: 5px 9px; } }
+  @media (max-width: 420px) { #quiz-timer:not(.exam-clock) { display: none; } .metric-chip { font-size: 13px; padding: 5px 9px; } }
   .quiz-metrics { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
   .metric-chip {
     font-size: 14px;
@@ -351,7 +354,9 @@
   .opt-btn:hover:not(:disabled) .opt-letter { border-color: var(--navy); color: var(--navy-ink); }
   .opt-btn:active:not(:disabled) { transform: scale(.99); }
   .opt-btn:disabled { cursor: default; }
-  .opt-btn:disabled:not(.is-correct):not(.is-wrong) { opacity: .55; }
+  .opt-btn:disabled:not(.is-correct):not(.is-wrong):not(.is-picked) { opacity: .55; }
+  .opt-btn.is-picked { border-color: var(--navy); background: var(--navy-soft); }
+  .opt-btn.is-picked .opt-letter { background: var(--navy); border-color: var(--navy); color: #fff; animation: fill .3s var(--ease); }
   /* Answer-sheet bubble */
   .opt-letter {
     flex: none;
@@ -465,6 +470,15 @@
   .howto-body { padding: 0 14px 14px; display: grid; gap: 8px; font-size: 15px; }
   .howto-body ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
   .explain-label { margin: 8px 0 2px; font-size: 12px; font-weight: 700; color: var(--muted); }
+
+  .exam-total { margin-top: 10px; }
+  .metric-chip.exam-clock { color: var(--navy-ink); border-color: var(--navy); }
+  .metric-chip.exam-clock.is-low { color: #fff; background: var(--bad); border-color: var(--bad); animation: pulse 1s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.08); } }
+  .exam-mode #quiz-correct, .exam-mode #quiz-streak { display: none; }
+  .exam-mode .next-row { display: none; }
+  .exam-note { margin-top: 8px; padding: 6px 12px; border-radius: 99px; display: inline-block; font-weight: 700; font-size: 14px; background: var(--navy-soft); color: var(--navy-ink); }
+  .skip-line { margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
 
   /* ---------- Results ---------- */
   .score-hero { display: grid; gap: 18px; align-items: center; grid-template-columns: minmax(0, 1fr); }
@@ -640,6 +654,18 @@
         <p id="topic-error" class="error-inline hidden">Nganh chọn ít nhất 1 chủ đề nhé!</p>
       </div>
 
+      <div class="card">
+        <p class="section-label"><span><span class="step">4</span>Phòng thi</span></p>
+        <p class="set-label">Bật lên thì đồng hồ đếm ngược, làm xong mới biết đúng sai, giống lúc đi thi thật.</p>
+        <div class="seg-grid cols-4" role="group" aria-label="Chế độ phòng thi">
+          <button type="button" class="choice-btn exam-btn" data-exam="off" aria-pressed="true">Tắt<small>Luyện tập, xem giải thích ngay</small></button>
+          <button type="button" class="choice-btn exam-btn" data-exam="45" aria-pressed="false">Thong thả<small>45 giây mỗi câu</small></button>
+          <button type="button" class="choice-btn exam-btn" data-exam="30" aria-pressed="false">Chuẩn<small>30 giây mỗi câu</small></button>
+          <button type="button" class="choice-btn exam-btn" data-exam="20" aria-pressed="false">Gấp<small>20 giây mỗi câu</small></button>
+        </div>
+        <p class="exam-total muted-note" id="exam-total"></p>
+      </div>
+
       <div class="start-bar">
         <button type="button" id="btn-start" class="btn btn-accent">Bắt đầu làm bài</button>
       </div>
@@ -649,7 +675,8 @@
     <section id="view-quiz" class="view hidden">
       <div class="quiz-topbar">
         <div class="topbar-row">
-          <button type="button" id="btn-quit" class="btn btn-ghost btn-sm" aria-label="Thoát bài">✕ Thoát</button>
+          <button type="button" id="btn-quit" class="btn btn-ghost btn-sm" aria-label="Thoát bài">✕<span class="quit-txt"> Thoát</span></button>
+          <button type="button" id="btn-submit-exam" class="btn btn-accent btn-sm hidden">Nộp bài</button>
           <div class="quiz-metrics">
             <span class="metric-chip" id="quiz-pos">Câu 1/20</span>
             <span class="metric-chip ok" id="quiz-correct">Đúng: 0</span>
@@ -727,6 +754,7 @@
             <p class="muted-note" style="margin:0 0 4px">Kết quả lượt làm bài</p>
             <p class="score-big" id="res-score-big">0/0</p>
             <p class="score-sub" id="res-score-pct">0%</p>
+            <p class="exam-note hidden" id="res-exam-note"></p>
             <p class="encourage-msg" id="res-encourage"></p>
             <p class="signed-note" id="res-signed-note"></p>
           </div>
@@ -964,7 +992,9 @@ const state = {
   progressFilter: "all",
   progressTopic: "all",
   charts: { donut: null, topics: null, kinds: null, history: null },
-  timerId: null
+  timerId: null,
+  examTimerId: null,
+  exam: "off"
 };
 
 // Safe storage helpers
@@ -1285,6 +1315,7 @@ function updateStartStats() {
 
   const dueCount = countDue();
   const newCount = TERMS.filter(item => getTermStat(item.t).seen === 0).length;
+  updateExamTotal();
   $("weak-count-badge").textContent = dueCount > 0 ? dueCount + " đến hạn" : newCount > 0 ? newCount + " mới" : "0";
 }
 
@@ -1298,6 +1329,7 @@ function stopQuestionTimer() {
 
 function startQuestionTimer() {
   stopQuestionTimer();
+  if (state.quiz.exam) return;
   const qStart = state.quiz.qStartedAt;
   const updateDisplay = () => {
     const elapsed = (Date.now() - qStart) / 1000;
@@ -1321,11 +1353,63 @@ function startQuiz(items, options = {}) {
     currentQuestion: null,
     results: [],
     isWeakMode: Boolean(options.isWeakMode),
-    isRetryMode: Boolean(options.isRetryMode)
+    isRetryMode: Boolean(options.isRetryMode),
+    exam: false
   };
+
+  // Exam room: one countdown for the whole run, no feedback until the end
+  const secs = options.allowExam && state.exam !== "off" ? Number(state.exam) : 0;
+  const q = state.quiz;
+  q.exam = secs > 0;
+  q.deadline = Date.now() + deck.length * secs * 1000;
+  $("view-quiz").classList.toggle("exam-mode", q.exam);
+  $("btn-submit-exam").classList.toggle("hidden", !q.exam);
+  $("btn-type-hint").classList.toggle("hidden", q.exam);
+  $("quiz-timer").classList.toggle("exam-clock", q.exam);
+  $("quiz-timer").classList.remove("is-low");
 
   showView("view-quiz");
   renderQuestion();
+  if (q.exam) startExamClock();
+}
+
+function stopExamClock() {
+  if (state.examTimerId !== null) {
+    clearInterval(state.examTimerId);
+    state.examTimerId = null;
+  }
+}
+
+function startExamClock() {
+  stopExamClock();
+  const q = state.quiz;
+  const tick = () => {
+    if (state.quiz !== q || q.ended) { stopExamClock(); return; }
+    const left = Math.max(0, (q.deadline - Date.now()) / 1000);
+    const el = $("quiz-timer");
+    el.textContent = "⏳ " + formatMMSS(Math.ceil(left));
+    el.classList.toggle("is-low", left <= 60);
+    if (left <= 0) endExam("timeup");
+  };
+  state.examTimerId = setInterval(tick, 250);
+  tick();
+}
+
+// Time up or submitted early: everything not answered yet counts as wrong ("chưa làm")
+function endExam(reason) {
+  const q = state.quiz;
+  if (!q || !q.exam || q.ended) return;
+  q.ended = true;
+  q.endReason = reason;
+  q.timeLeft = Math.max(0, (q.deadline - Date.now()) / 1000);
+  stopExamClock();
+  stopQuestionTimer();
+  const from = q.answered ? q.index + 1 : q.index;
+  for (let i = from; i < q.deck.length; i++) {
+    const kind = i === q.index && q.currentQuestion ? q.currentQuestion.kind : pickKind();
+    q.results.push({ item: q.deck[i], kind, picked: null, isCorrect: false, elapsedSec: 0, skipped: true });
+  }
+  finishQuiz();
 }
 
 function startNormalQuiz() {
@@ -1335,7 +1419,7 @@ function startNormalQuiz() {
   }
   const pool = shuffle(TERMS.filter(item => state.selectedGroups.has(item.g)));
   const limit = state.countChoice === "all" ? pool.length : Math.min(Number(state.countChoice), pool.length);
-  startQuiz(pool.slice(0, limit));
+  startQuiz(pool.slice(0, limit), { allowExam: true });
 }
 
 // "Ôn hôm nay": words due for review first (lowest box first), then never-seen words,
@@ -1534,10 +1618,14 @@ function selectAnswer(idx) {
 
   const btns = Array.from($("quiz-options").children);
   btns.forEach(b => { b.disabled = true; });
-  btns[rightIdx].classList.add("is-correct");
-  if (!isCorrect) btns[idx].classList.add("is-wrong");
+  if (q.exam) {
+    btns[idx].classList.add("is-picked");
+  } else {
+    btns[rightIdx].classList.add("is-correct");
+    if (!isCorrect) btns[idx].classList.add("is-wrong");
+  }
 
-  finishAnswer({ isCorrect, picked });
+  finishAnswer({ isCorrect, picked, burstEl: btns[rightIdx] });
 }
 
 function showTypeHint() {
@@ -1563,14 +1651,15 @@ function submitTyped(giveUp) {
   const res = giveUp ? { ok: false, near: false } : checkTyped(typed, item);
   input.disabled = true;
   $("type-actions").classList.add("hidden");
-  $("type-form").classList.add(res.ok ? "is-correct" : "is-wrong");
+  if (!q.exam) $("type-form").classList.add(res.ok ? "is-correct" : "is-wrong");
   const fb = $("type-feedback");
   fb.textContent = res.ok
     ? (res.near ? "Gần đúng! Viết chuẩn là: " + item.t : "Đúng rồi: " + item.t)
     : (giveUp ? "Đáp án: " + item.t : "Chưa đúng. Đáp án: " + item.t);
-  fb.classList.remove("hidden");
+  if (!q.exam) fb.classList.remove("hidden");
 
   finishAnswer({
+    burstEl: input,
     isCorrect: res.ok,
     picked: null,
     typed: giveUp ? "" : typed,
@@ -1578,7 +1667,24 @@ function submitTyped(giveUp) {
   });
 }
 
-function finishAnswer({ isCorrect, picked, typed, status }) {
+// Small confetti pop from the correct answer, so a right answer feels unmistakable
+function burstAt(el) {
+  if (!el || typeof window.confetti !== "function" || isReducedMotion()) return;
+  const r = el.getBoundingClientRect();
+  window.confetti({
+    particleCount: 26,
+    spread: 60,
+    startVelocity: 22,
+    gravity: 1.1,
+    ticks: 80,
+    scalar: 0.7,
+    origin: { x: (r.left + Math.min(40, r.width / 2)) / window.innerWidth, y: (r.top + r.height / 2) / window.innerHeight },
+    colors: ["#112870", "#d3202f", "#f5b400", "#2fb36d"],
+    disableForReducedMotion: true
+  });
+}
+
+function finishAnswer({ isCorrect, picked, typed, status, burstEl }) {
   const q = state.quiz;
   const { item, kind } = q.currentQuestion;
   const elapsedSec = Math.max(0.1, (Date.now() - q.qStartedAt) / 1000);
@@ -1588,11 +1694,22 @@ function finishAnswer({ isCorrect, picked, typed, status }) {
     q.streak += 1;
   } else {
     q.streak = 0;
-    if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) { /* unsupported */ } }
   }
 
   recordTermResult(item.t, isCorrect);
   q.results.push({ item, kind, picked, typed, hinted: Boolean(q.hinted), isCorrect, elapsedSec });
+
+  if (q.exam) {
+    // No feedback in the exam room: move on after a short beat
+    const idx = q.index;
+    setTimeout(() => {
+      if (state.quiz === q && !q.ended && q.index === idx && q.answered) advanceQuestion();
+    }, 350);
+    return;
+  }
+
+  if (isCorrect) burstAt(burstEl);
+  else if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) { /* unsupported */ } }
 
   $("quiz-correct").textContent = "Đúng: " + q.correctCount;
   $("quiz-streak").textContent = "🔥 " + q.streak;
@@ -1635,7 +1752,9 @@ function advanceQuestion() {
 
 function finishQuiz() {
   stopQuestionTimer();
+  stopExamClock();
   const q = state.quiz;
+  if (q.exam) q.ended = true;
   const total = q.deck.length;
   const correct = q.correctCount;
   const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
@@ -1660,7 +1779,10 @@ function finishQuiz() {
     pct,
     totalSec,
     avgSec,
-    results: q.results
+    results: q.results,
+    exam: q.exam,
+    endReason: q.exam ? (q.endReason || "done") : null,
+    timeLeft: q.exam ? (q.timeLeft !== undefined ? q.timeLeft : Math.max(0, (q.deadline - Date.now()) / 1000)) : 0
   };
 
   renderResults();
@@ -1746,6 +1868,15 @@ function renderResults() {
   $("res-signed-note").textContent = note;
   $("donut-center-text").textContent = run.pct + "%";
 
+  const examNote = $("res-exam-note");
+  const skippedCount = run.results.filter(r => r.skipped).length;
+  examNote.classList.toggle("hidden", !run.exam);
+  if (run.exam) {
+    examNote.textContent = run.endReason === "timeup"
+      ? "⏰ Hết giờ! " + (skippedCount ? "Còn " + skippedCount + " câu chưa kịp làm." : "")
+      : "Phòng thi · nộp bài khi còn " + formatMMSS(Math.ceil(run.timeLeft)) + (skippedCount ? " · " + skippedCount + " câu bỏ trống" : "");
+  }
+
   $("res-avg-time").textContent = run.avgSec.toFixed(1) + " giây/câu";
   $("res-total-time").textContent = Math.round(run.totalSec) + " giây";
 
@@ -1811,6 +1942,13 @@ function renderResults() {
     li.appendChild(head);
     li.appendChild(viEl);
     li.appendChild(defEl);
+
+    if (r.skipped) {
+      const sl = document.createElement("p");
+      sl.className = "skip-line";
+      sl.textContent = "Chưa kịp làm câu này";
+      li.appendChild(sl);
+    }
 
     if (r.typed !== undefined) {
       const tl = document.createElement("p");
@@ -2217,6 +2355,30 @@ function bindEvents() {
   };
 
   $("btn-next").onclick = advanceQuestion;
+
+  document.querySelectorAll(".exam-btn").forEach(btn => {
+    btn.onclick = () => {
+      state.exam = btn.dataset.exam;
+      document.querySelectorAll(".exam-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      updateExamTotal();
+    };
+  });
+  document.querySelectorAll(".count-btn").forEach(btn => btn.addEventListener("click", updateExamTotal));
+
+  $("btn-submit-exam").onclick = () => {
+    const q = state.quiz;
+    if (!q || !q.exam) return;
+    const left = q.deck.length - q.results.length;
+    confirmModal({
+      title: "Nộp bài sớm?",
+      message: left > 0
+        ? "Còn " + left + " câu chưa làm, nộp bây giờ thì các câu đó tính là sai."
+        : "Nganh nộp bài luôn nhé?",
+      confirmLabel: "Nộp bài",
+      confirmClass: "btn btn-accent btn-sm",
+      onConfirm: () => endExam("submit")
+    });
+  };
   $("type-form").onsubmit = e => { e.preventDefault(); submitTyped(false); };
   $("btn-type-hint").onclick = showTypeHint;
   const cur = () => state.quiz && state.quiz.currentQuestion;
@@ -2243,6 +2405,7 @@ function bindEvents() {
       confirmClass: "btn btn-danger btn-sm",
       onConfirm: () => {
         stopQuestionTimer();
+        stopExamClock();
         state.quiz = null;
         updateStartStats();
         showView("view-start");
@@ -2351,6 +2514,14 @@ function initSpeech() {
   if (window.speechSynthesis.addEventListener) {
     window.speechSynthesis.addEventListener("voiceschanged", pickVoice);
   }
+}
+
+function updateExamTotal() {
+  const el = $("exam-total");
+  if (state.exam === "off") { el.textContent = ""; return; }
+  const poolCount = TERMS.filter(item => state.selectedGroups.has(item.g)).length;
+  const n = state.countChoice === "all" ? poolCount : Math.min(Number(state.countChoice), poolCount);
+  el.textContent = "Tổng thời gian: " + formatMMSS(n * Number(state.exam)) + " cho " + n + " câu.";
 }
 
 function init() {

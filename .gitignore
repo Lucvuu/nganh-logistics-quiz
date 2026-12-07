@@ -20,3 +20,7 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Site icons (SFL logo)
+!sfl-logo-64.png
+!apple-touch-icon.png
