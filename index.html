@@ -7,6 +7,7 @@
 <title>Nganh's Logistics Quiz</title>
 <link rel="icon" type="image/png" href="sfl-logo-64.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,7 +15,7 @@
   /*
     VOICE: friendly study companion, crisp and calm, made by a big brother.
     IDEA: the Vietnamese bubble answer sheet (phiếu tô trắc nghiệm): options are bubbles you fill in.
-    PICTURE: a navy hero with a filled-in answer sheet; red bubbles like the new SFL uniform.
+    PICTURE: a flat navy masthead with a red rule (school navy, uniform red); no decoration.
     COLOUR and TYPE: SFL logo navy #112870 + white lead; uniform red is the accent. Be Vietnam Pro.
     LAYOUT: one column, 720px max; sticky Start and Next bars within thumb reach on phones.
   */
@@ -28,10 +29,11 @@
     --red-soft: #fdecee;
     --gold: #f5b400;
 
-    --bg: #f4f6fb;
+    --bg: #f3f5f9;
     --surface: #ffffff;
     --surface-2: #f6f8fd;
-    --line: #dfe4f0;
+    --line: #dde2ec;
+    --line-strong: #b9c1d4;
     --ink: #131b36;
     --muted: #5a6482;
 
@@ -49,11 +51,11 @@
     --accent: var(--red);
     --chart-fill: rgba(17, 40, 112, 0.10);
 
-    --shadow-sm: 0 1px 2px rgba(17, 40, 112, .06), 0 2px 8px rgba(17, 40, 112, .05);
-    --shadow-md: 0 10px 30px rgba(17, 40, 112, .12);
-    --r-lg: 20px;
-    --r-md: 14px;
-    --r-sm: 10px;
+    --shadow-sm: 0 1px 2px rgba(17, 40, 112, .05);
+    --shadow-md: 0 12px 32px rgba(17, 40, 112, .16);
+    --r-lg: 14px;
+    --r-md: 10px;
+    --r-sm: 8px;
     --ease: cubic-bezier(.2, .8, .2, 1);
   }
 
@@ -68,6 +70,7 @@
       --surface: #121a3a;
       --surface-2: #18224a;
       --line: #27335f;
+      --line-strong: #46527e;
       --ink: #eef1fb;
       --muted: #a6b0cf;
       --ok: #4ade80;
@@ -98,15 +101,15 @@
   }
   button, select { font: inherit; color: inherit; }
   button { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
   .hidden { display: none !important; }
   p { margin: 0; }
 
   .app-shell { min-height: 100dvh; display: flex; flex-direction: column; }
   .main-area { width: 100%; max-width: 720px; margin: 0 auto; padding: 16px 16px 24px; flex: 1; }
-  .view { display: flex; flex-direction: column; gap: 14px; animation: rise .35s var(--ease); }
+  .view { display: flex; flex-direction: column; gap: 12px; animation: rise .25s var(--ease); }
 
-  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
   @keyframes fill { from { transform: scale(.4); } 70% { transform: scale(1.15); } to { transform: scale(1); } }
   @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
   @media (prefers-reduced-motion: reduce) {
@@ -122,89 +125,31 @@
   }
   @media (min-width: 640px) { .card { padding: 22px 24px; } }
 
-  /* ---------- Start: hero ---------- */
-  .dedication-banner {
-    align-self: center;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--red);
-    background: var(--red-soft);
-    padding: 6px 14px;
-    border-radius: 999px;
-    text-align: center;
-  }
+  /* ---------- Start: masthead ---------- */
   .brand-header {
-    position: relative;
-    overflow: hidden;
     color: #fff;
-    background:
-      radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, .10), transparent 60%),
-      linear-gradient(160deg, #18348c 0%, var(--navy) 45%, var(--navy-deep) 100%);
+    background: var(--navy);
     border: 0;
-    padding: 22px 20px 20px;
+    border-bottom: 4px solid var(--red);
+    padding: 20px;
   }
-  .brand-header::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 6px;
-    background: linear-gradient(90deg, var(--red) 0 70%, #fff 70% 74%, var(--red) 74%);
-  }
-  .brand-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: center; }
-  @media (min-width: 560px) { .brand-top { grid-template-columns: minmax(0, 1fr) 190px; } }
   .brand-row { display: flex; align-items: center; gap: 12px; }
-  .brand-logo { flex: none; width: 56px; height: 56px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255, 255, 255, .25), 0 6px 14px rgba(0, 0, 0, .3); }
-  .brand-school { display: grid; line-height: 1.25; }
-  .brand-school b { font-size: 15px; font-weight: 800; letter-spacing: .02em; }
-  .brand-school span { font-size: 13px; color: rgba(255, 255, 255, .8); }
-  .brand-badge {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, .14);
-    border: 1px solid rgba(255, 255, 255, .25);
-  }
-  .brand-title {
-    margin: 10px 0 6px;
-    font-size: clamp(30px, 7vw, 44px);
-    line-height: 1.05;
-    font-weight: 800;
-    letter-spacing: -.02em;
-    text-wrap: balance;
-  }
-  .brand-sub { color: rgba(255, 255, 255, .85); max-width: 46ch; }
-  .sheet { width: 100%; max-width: 190px; justify-self: center; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .28)); }
-  @media (max-width: 559px) {
-    .sheet { position: absolute; top: 14px; right: -14px; width: 92px; transform: rotate(8deg); }
-    .brand-title { padding-right: 64px; }
-  }
+  .brand-logo { flex: none; width: 48px; height: 48px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px rgba(255, 255, 255, .35); }
+  .brand-school { display: grid; line-height: 1.3; }
+  .brand-school b { font-size: 14px; font-weight: 700; letter-spacing: .04em; }
+  .brand-school span { font-size: 13px; color: rgba(255, 255, 255, .75); }
+  .brand-title { margin: 18px 0 6px; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; font-weight: 800; letter-spacing: -.015em; }
+  .brand-sub { color: rgba(255, 255, 255, .82); max-width: 52ch; font-size: 15px; }
 
-  .mastery-pill {
-    margin-top: 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    max-width: 360px;
-    padding: 10px 14px;
-    border-radius: var(--r-md);
-    border: 1px solid rgba(255, 255, 255, .25);
-    background: rgba(255, 255, 255, .1);
-    color: #fff;
-    text-align: left;
-    font-weight: 700;
-    transition: background .2s;
-  }
-  .mastery-pill:hover { background: rgba(255, 255, 255, .18); }
-  .mastery-meter { flex: 1; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .2); overflow: hidden; }
-  .mastery-meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #fff, #ffd6da); border-radius: 99px; transition: width .6s var(--ease); }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .hero-actions .btn { min-height: 44px; padding: 8px 14px; font-size: 15px; }
-  .btn-hero { background: rgba(255, 255, 255, .12); color: #fff; border: 1px solid rgba(255, 255, 255, .3); }
-  .btn-hero:hover { background: rgba(255, 255, 255, .2); }
-  .btn-hero .badge-pill { background: var(--red); color: #fff; }
+  /* ---------- Start: today ---------- */
+  .today-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .today-k { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .today-v { font-size: 20px; font-weight: 800; color: var(--navy-ink); line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .today-note { margin-top: 4px; font-size: 14px; color: var(--muted); }
+  .today-top .btn { flex: none; min-width: 112px; }
+  .today-progress { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .today-progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+  .today-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; }
 
   /* ---------- Start: settings ---------- */
   .section-label {
@@ -214,51 +159,65 @@
     gap: 12px;
     flex-wrap: wrap;
     margin: 0 0 12px;
+    font-size: 17px;
     font-weight: 700;
-    color: var(--navy-ink);
+    color: var(--ink);
   }
-  .step { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px; border-radius: 50%; background: var(--navy-soft); color: var(--navy-ink); font-size: 13px; font-weight: 800; }
   .muted-note { color: var(--muted); font-size: 14px; font-weight: 500; }
 
   .seg-grid { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
-  .seg-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (min-width: 540px) {
-    .seg-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .seg-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  }
+  @media (min-width: 600px) { .seg-grid.cols-3, .seg-grid.cols-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .choice-btn {
     min-height: 48px;
     padding: 10px 12px;
     border-radius: var(--r-md);
-    border: 1.5px solid var(--line);
-    background: var(--surface-2);
-    font-weight: 600;
-    transition: border-color .15s, background .15s, color .15s, transform .1s;
-  }
-  .choice-btn:hover { border-color: var(--primary); }
-  .choice-btn:active { transform: scale(.98); }
-  .choice-btn[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 4px 12px rgba(17, 40, 112, .25); }
-  .choice-btn small { display: block; font-size: 13px; font-weight: 500; opacity: .75; }
-
-  .topic-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-  .topic-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 8px 10px 8px 14px;
-    border-radius: 999px;
-    border: 1.5px solid var(--line);
+    border: 1px solid var(--line);
     background: var(--surface);
     font-weight: 600;
-    font-size: 15px;
-    transition: all .15s;
+    transition: border-color .15s, background .15s, color .15s;
   }
-  .topic-chip::before { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); flex: none; transition: all .15s; }
-  .topic-chip[aria-pressed="true"] { border-color: var(--navy); background: var(--navy-soft); color: var(--navy-ink); }
-  .topic-chip[aria-pressed="true"]::before { border-color: var(--red); background: radial-gradient(circle, var(--red) 0 45%, transparent 50%); }
-  .chip-count { font-size: 12px; font-weight: 700; min-width: 24px; padding: 1px 7px; border-radius: 99px; background: var(--surface-2); color: var(--muted); text-align: center; }
-  .link-btn { border: 0; background: none; color: var(--red); font-weight: 700; font-size: 14px; padding: 6px 2px; }
+  .choice-btn:hover { border-color: var(--line-strong); }
+  .choice-btn small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+
+  /* mode: radio rows */
+  .mode-btn { display: grid; grid-template-columns: 18px minmax(0, 1fr); column-gap: 12px; align-items: start; text-align: left; padding: 11px 14px; }
+  .mode-btn::before { content: ""; grid-row: 1 / span 2; margin-top: 3px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--surface); }
+  .mode-btn small { grid-column: 2; }
+  .mode-btn[aria-pressed="true"] { border-color: var(--navy); background: var(--navy-soft); box-shadow: inset 0 0 0 1px var(--navy); }
+  .mode-btn[aria-pressed="true"]::before { border-color: var(--navy); background: radial-gradient(circle, var(--navy) 0 4px, var(--surface) 4.5px); }
+  @media (prefers-color-scheme: dark) { .mode-btn[aria-pressed="true"]::before { border-color: var(--navy-ink); background: radial-gradient(circle, var(--navy-ink) 0 4px, var(--surface) 4.5px); } .mode-btn[aria-pressed="true"] { border-color: var(--navy-ink); box-shadow: inset 0 0 0 1px var(--navy-ink); } }
+
+  /* count + exam: segmented control */
+  .segmented { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); }
+  .segmented .choice-btn { min-height: 44px; padding: 8px 6px; border: 1px solid transparent; background: transparent; border-radius: var(--r-sm); text-align: center; line-height: 1.3; }
+  .segmented .choice-btn small { font-size: 12px; }
+  .segmented .count-btn { white-space: nowrap; padding: 8px 2px; }
+  @media (max-width: 479px) { .segmented { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .segmented .choice-btn[aria-pressed="true"] { background: var(--surface); border-color: var(--line); color: var(--navy-ink); box-shadow: var(--shadow-sm); }
+
+  /* topics: checkbox rows */
+  .topic-grid { display: grid; gap: 6px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 600px) { .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .topic-chip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 46px;
+    padding: 8px 14px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-weight: 500;
+    font-size: 15px;
+    text-align: left;
+    transition: border-color .15s, background .15s;
+  }
+  .topic-chip:hover { border-color: var(--line-strong); }
+  .topic-chip::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--line-strong); background: var(--surface) center / 12px no-repeat; }
+  .topic-chip[aria-pressed="true"]::before { border-color: var(--navy); background-color: var(--navy); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .chip-count { margin-left: auto; font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .link-btn { border: 0; background: none; color: var(--navy-ink); font-weight: 600; font-size: 14px; padding: 8px 0; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  .link-btn:hover { text-decoration-color: currentColor; }
   .error-inline { margin-top: 10px; color: var(--bad); font-weight: 600; font-size: 14px; }
 
   /* ---------- Buttons ---------- */
@@ -276,12 +235,12 @@
     transition: background .15s, transform .1s, box-shadow .15s, border-color .15s;
   }
   .btn:active { transform: scale(.98); }
-  .btn-primary { background: var(--navy); color: #fff; box-shadow: 0 6px 16px rgba(17, 40, 112, .25); }
+  .btn-primary { background: var(--navy); color: #fff; }
   .btn-primary:hover { background: #1a3590; }
-  .btn-accent { background: var(--red); color: #fff; box-shadow: 0 6px 16px rgba(211, 32, 47, .28); }
+  .btn-accent { background: var(--red); color: #fff; }
   .btn-accent:hover { background: var(--red-dark); }
   .btn-ghost { background: var(--surface); color: var(--navy-ink); border-color: var(--line); }
-  .btn-ghost:hover { border-color: var(--primary); }
+  .btn-ghost:hover { border-color: var(--line-strong); }
   .btn-danger { background: var(--bad); color: #fff; }
   .btn-danger-outline { background: transparent; color: var(--bad); border-color: var(--bad-line); }
   .btn-sm { min-height: 44px; padding: 8px 14px; font-size: 15px; }
@@ -300,8 +259,6 @@
     background: linear-gradient(to top, var(--bg) 70%, transparent);
   }
   .start-bar .btn { width: 100%; font-size: 18px; min-height: 56px; }
-  .start-bar .btn::after { content: "→"; transition: transform .2s; }
-  .start-bar .btn:hover::after { transform: translateX(4px); }
 
   /* ---------- Quiz ---------- */
   .quiz-topbar {
@@ -322,23 +279,23 @@
   .quiz-metrics { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
   .metric-chip {
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     padding: 5px 10px;
-    border-radius: 99px;
+    border-radius: var(--r-sm);
     background: var(--surface);
     border: 1px solid var(--line);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
   .metric-chip.ok { color: var(--ok); }
-  .metric-chip.streak { color: var(--red); }
+  .metric-chip.streak { color: var(--navy-ink); }
   .quiz-topbar .progress-track { margin: 10px 0 0; }
-  .progress-track { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
-  .progress-fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--navy), var(--red)); transition: width .4s var(--ease); }
+  .progress-track { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0; border-radius: 99px; background: var(--navy); transition: width .4s var(--ease); }
 
   .q-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-  .topic-tag { font-size: 13px; font-weight: 700; color: var(--navy-ink); background: var(--navy-soft); padding: 4px 10px; border-radius: 99px; }
-  .q-prompt-label { font-size: 14px; font-weight: 600; color: var(--red); margin-bottom: 6px; }
+  .topic-tag { font-size: 13px; font-weight: 600; color: var(--navy-ink); background: var(--navy-soft); padding: 3px 8px; border-radius: 6px; }
+  .q-prompt-label { font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
   .q-text { font-size: clamp(18px, 4.6vw, 21px); line-height: 1.45; font-weight: 700; margin-bottom: 18px; text-wrap: pretty; }
 
   .opts-list { display: grid; gap: 10px; }
@@ -351,7 +308,7 @@
     padding: 13px 14px;
     text-align: left;
     border-radius: var(--r-md);
-    border: 1.5px solid var(--line);
+    border: 1px solid var(--line);
     background: var(--surface);
     transition: border-color .15s, background .15s, transform .1s;
   }
@@ -385,17 +342,17 @@
   .opt-btn.is-wrong .opt-letter::after { content: "✕"; font-size: 14px; }
   .opt-btn.is-wrong .opt-label { text-decoration: line-through; text-decoration-color: var(--bad-line); }
 
-  .explain-panel { margin-top: 16px; padding: 16px; border-radius: var(--r-md); border: 1.5px solid var(--line); background: var(--surface-2); animation: rise .3s var(--ease); scroll-margin: 90px 0 110px; }
-  .explain-panel.ok { border-color: var(--ok-line); background: var(--ok-soft); }
-  .explain-panel.bad { border-color: var(--bad-line); background: var(--bad-soft); }
-  .explain-status { font-weight: 800; margin-bottom: 8px; }
+  .explain-panel { margin-top: 16px; padding: 14px 16px; border-radius: var(--r-md); border: 1px solid var(--line); border-left-width: 4px; background: var(--surface-2); animation: rise .3s var(--ease); scroll-margin: 90px 0 110px; }
+  .explain-panel.ok { border-left-color: var(--ok-line); }
+  .explain-panel.bad { border-left-color: var(--bad-line); }
+  .explain-status { font-weight: 700; margin-bottom: 8px; }
   .explain-panel.ok .explain-status { color: var(--ok); }
   .explain-panel.bad .explain-status { color: var(--bad); }
-  .explain-term { font-weight: 800; font-size: 17px; color: var(--navy-ink); }
-  .explain-vi { margin: 2px 0 6px; font-weight: 700; color: var(--red); }
+  .explain-term { font-weight: 700; font-size: 17px; color: var(--navy-ink); }
+  .explain-vi { margin: 2px 0 6px; font-weight: 500; color: var(--ink); }
   .explain-def { font-size: 15px; color: var(--ink); opacity: .9; }
-  .confused-box { margin-top: 12px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--surface); border: 1px dashed var(--bad-line); }
-  .confused-title { font-size: 13px; font-weight: 700; color: var(--bad); margin-bottom: 4px; }
+  .confused-box { margin-top: 12px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--line); }
+  .confused-title { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
 
   .next-row { margin-top: 16px; display: grid; gap: 10px; }
   .next-row .btn { width: 100%; font-size: 17px; }
@@ -406,10 +363,10 @@
     .next-row:has(.btn.hidden) { display: none; }
   }
 
-  .sub-label { margin: 16px 0 10px; font-size: 14px; font-weight: 800; color: var(--red); }
+  .sub-label { margin: 16px 0 10px; font-size: 14px; font-weight: 700; color: var(--ink); }
   .sub-label span { font-weight: 500; color: var(--muted); margin-left: 6px; }
   .q-text.is-term { font-size: clamp(22px, 6vw, 28px); color: var(--navy-ink); }
-  .q-text.is-vi { font-size: clamp(20px, 5.4vw, 24px); color: var(--red); }
+  .q-text.is-vi { font-size: clamp(20px, 5.4vw, 24px); color: var(--ink); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .type-form { display: grid; gap: 10px; }
   .type-input {
@@ -435,7 +392,7 @@
   .type-actions { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; }
   .explain-ex { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 15px; font-style: italic; }
   .explain-ex .ex-label { font-style: normal; font-weight: 700; color: var(--muted); }
-  .explain-ex strong { font-style: normal; color: var(--navy-ink); background: var(--navy-soft); padding: 0 4px; border-radius: 4px; }
+  .explain-ex strong { font-style: normal; color: var(--navy-ink); }
   .typed-line { margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--bad); }
 
   .q-row, .term-row { display: flex; align-items: flex-start; gap: 10px; }
@@ -463,16 +420,15 @@
   .review-head .explain-term { flex: 1; }
   .btn-practice { width: 100%; margin-top: 12px; }
 
-  .set-label { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
-  .set-label b { display: inline-block; margin-right: 6px; padding: 2px 10px; border-radius: 99px; font-size: 13px; background: var(--navy); color: #fff; }
+  .set-label { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+  .set-label b { margin-right: 6px; color: var(--ink); font-weight: 700; }
   .set-label.extra { margin-top: 18px; }
-  .set-label.extra b { background: var(--red); }
-  .howto { margin-top: 16px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); }
-  .howto summary { cursor: pointer; padding: 12px 14px; min-height: 44px; font-weight: 700; color: var(--navy-ink); list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+  .howto { margin-top: 14px; border-top: 1px solid var(--line); }
+  .howto summary { cursor: pointer; padding: 12px 0 0; min-height: 44px; font-weight: 600; font-size: 15px; color: var(--navy-ink); list-style: none; display: flex; justify-content: space-between; gap: 10px; }
   .howto summary::-webkit-details-marker { display: none; }
-  .howto summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--red); }
+  .howto summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--muted); }
   .howto[open] summary::after { content: "−"; }
-  .howto-body { padding: 0 14px 14px; display: grid; gap: 8px; font-size: 15px; }
+  .howto-body { padding: 4px 0 0; display: grid; gap: 8px; font-size: 15px; }
   .howto-body ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
   .explain-label { margin: 8px 0 2px; font-size: 12px; font-weight: 700; color: var(--muted); }
 
@@ -485,9 +441,6 @@
   .exam-note { margin-top: 8px; padding: 6px 12px; border-radius: 99px; display: inline-block; font-weight: 700; font-size: 14px; background: var(--navy-soft); color: var(--navy-ink); }
   .skip-line { margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
 
-  .seg-grid.cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .seg-grid.cols-5 > :last-child { grid-column: span 2; }
-  @media (min-width: 540px) { .seg-grid.cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .pair-tip { margin-top: 12px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--surface); border: 1.5px solid var(--navy); box-shadow: inset 4px 0 0 var(--red); font-size: 15px; }
   .pair-tip-title { font-weight: 800; color: var(--navy-ink); margin-bottom: 4px; }
   .pairs-list { display: grid; gap: 14px; }
@@ -497,13 +450,49 @@
   .pair-members li { padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--line); }
   .pair-practice { width: 100%; margin-top: 12px; }
 
+
+  .match-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .mini-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface-2); }
+  .mini-seg button { min-height: 38px; padding: 4px 12px; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; font-weight: 600; font-size: 14px; color: var(--muted); }
+  .mini-seg button[aria-pressed="true"] { background: var(--surface); border-color: var(--line); color: var(--navy-ink); }
+  .match-board { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px; }
+  .match-board.long { grid-template-columns: minmax(0, 1fr); }
+  .match-col { display: grid; gap: 8px; align-content: start; }
+  .match-board.long .match-terms { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+  .match-card {
+    min-height: 52px;
+    padding: 10px 12px;
+    text-align: left;
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 15px;
+    line-height: 1.35;
+    transition: border-color .15s, background .15s, transform .1s, opacity .3s;
+  }
+  .match-card.term { font-weight: 700; color: var(--navy-ink); }
+  .match-card.mean { font-weight: 500; }
+  .match-board.long .match-card.mean { font-size: 14px; }
+  .match-card:hover:not(:disabled) { border-color: var(--navy); }
+  .match-card:active:not(:disabled) { transform: scale(.98); }
+  .match-card.is-selected { border-color: var(--navy); background: var(--navy-soft); box-shadow: 0 0 0 3px var(--navy-soft); }
+  .match-card.is-matched { border-color: var(--ok-line); background: var(--ok-soft); color: var(--ok); opacity: .55; cursor: default; }
+  .match-card.is-wrong { border-color: var(--bad-line); background: var(--bad-soft); animation: shake .35s; }
+  .match-status { min-height: 1.6em; margin-top: 14px; font-weight: 700; font-size: 15px; }
+  .match-status.ok { color: var(--ok); }
+  .match-status.bad { color: var(--bad); }
+
+  .prog-search { flex: 1 1 220px; min-height: 40px; padding: 6px 12px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
+  .prog-search:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px var(--navy-soft); }
+  .tile-vi { font-size: 13px; color: var(--muted); line-height: 1.35; }
+
   /* ---------- Results ---------- */
   .score-hero { display: grid; gap: 18px; align-items: center; grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 560px) { .score-hero { grid-template-columns: minmax(0, 1fr) 190px; } }
   .score-big { font-size: clamp(34px, 9vw, 48px); line-height: 1.05; font-weight: 800; color: var(--navy-ink); letter-spacing: -.02em; }
-  .score-sub { margin-top: 4px; font-weight: 700; color: var(--red); }
+  .score-sub { margin-top: 4px; font-weight: 700; color: var(--muted); }
   .encourage-msg { margin-top: 12px; font-size: 18px; font-weight: 700; }
-  .signed-note { margin-top: 10px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--red-soft); border-left: 4px solid var(--red); font-size: 15px; font-weight: 500; }
+  .signed-note { margin-top: 10px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line); font-size: 15px; }
   .donut-wrap { position: relative; width: 180px; height: 180px; justify-self: center; }
   .donut-center { position: absolute; inset: 0; display: grid; place-items: center; font-size: 30px; font-weight: 800; color: var(--navy-ink); pointer-events: none; }
   .chart-box { position: relative; width: 100%; }
@@ -532,21 +521,20 @@
   .summary-row .stat-tile .k { font-size: 12px; }
   .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-bottom: 14px; }
   .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-  .filter-pill { min-height: 40px; padding: 6px 12px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 600; font-size: 14px; }
+  .filter-pill { min-height: 40px; padding: 6px 12px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: 14px; }
   .filter-pill[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
-  .topic-select { min-height: 40px; padding: 6px 10px; border-radius: var(--r-sm); border: 1.5px solid var(--line); background: var(--surface); font-size: 16px; }
+  .topic-select { min-height: 40px; padding: 6px 10px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); font-size: 16px; }
   .mastery-grid { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 560px) { .mastery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .term-tile {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 8px;
+    gap: 4px;
     min-height: 84px;
     padding: 10px 12px;
     text-align: left;
     border-radius: var(--r-md);
-    border: 1.5px solid var(--line);
+    border: 1px solid var(--line);
     background: var(--surface);
     transition: transform .1s, border-color .15s;
   }
@@ -555,7 +543,9 @@
   .term-tile.state-learning { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
   .term-tile.state-mastered { background: var(--ok-soft); border-color: var(--ok-line); }
   .tile-name { font-weight: 700; font-size: 14px; line-height: 1.3; }
-  .tile-foot { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .tile-foot { display: flex; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 6px; font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .tile-foot span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .tile-foot span:last-child { flex-shrink: 0; }
   .state-learning .tile-foot span:last-child { color: var(--warn-ink); }
   .state-mastered .tile-foot span:last-child { color: var(--ok); }
 
@@ -565,8 +555,8 @@
   .modal-title { margin: 0 0 10px; font-size: 20px; font-weight: 800; color: var(--navy-ink); line-height: 1.25; }
   .modal-body { margin-bottom: 18px; }
   .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
-  .app-footer { padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); text-align: center; font-size: 14px; font-weight: 600; color: var(--muted); }
-  .app-footer b { color: var(--red); }
+  .app-footer { padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); text-align: center; font-size: 14px; color: var(--muted); }
+  .app-footer b { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -574,70 +564,55 @@
   <main class="main-area">
     <!-- START SCREEN -->
     <section id="view-start" class="view">
-      <div class="dedication-banner">Anh Lực Vũ làm cho Nganh xinh gái ❤️</div>
+      <header class="card brand-header">
+        <div class="brand-row">
+          <img class="brand-logo" src="sfl-logo.png" width="48" height="48" alt="Logo Trường Ngoại ngữ – Đại học Thái Nguyên (SFL TNU)">
+          <span class="brand-school"><b>SFL · TNU</b><span>Trường Ngoại ngữ – Đại học Thái Nguyên</span></span>
+        </div>
+        <h1 class="brand-title">Nganh's Logistics Quiz</h1>
+        <p class="brand-sub">56 thuật ngữ trong file Nganh gửi anh, kèm các bộ đề anh soạn thêm để ôn cho chắc.</p>
+      </header>
 
-      <div class="card brand-header">
-        <div class="brand-top">
+      <div class="card">
+        <div class="today-top">
           <div>
-            <div class="brand-row">
-              <img class="brand-logo" src="sfl-logo.png" width="56" height="56" alt="Logo Trường Ngoại ngữ – Đại học Thái Nguyên (SFL TNU)">
-              <span class="brand-school"><b>SFL · TNU</b><span>Logistics Vocabulary</span></span>
-            </div>
-            <h1 class="brand-title">Nganh's Logistics Quiz</h1>
-            <p class="brand-sub">56 thuật ngữ trong file Nganh gửi anh, kèm các bộ đề anh soạn thêm để ôn cho chắc.</p>
-            <button type="button" id="btn-start-progress" class="mastery-pill" aria-label="Xem tiến độ">
-              <span id="start-mastery-text">Đã thuộc 0/56 từ</span>
-              <span class="mastery-meter"><i id="start-mastery-fill"></i></span>
-            </button>
-            <div class="hero-actions">
-              <button type="button" id="btn-weak" class="btn btn-hero">
-                <span>Ôn hôm nay</span>
-                <span class="badge-pill" id="weak-count-badge">56</span>
-              </button>
-              <button type="button" id="btn-open-progress" class="btn btn-hero">Tiến độ 56 từ</button>
-              <button type="button" id="btn-open-pairs" class="btn btn-hero">Cặp dễ nhầm</button>
-            </div>
+            <p class="today-k">Ôn hôm nay</p>
+            <p class="today-v" id="weak-count-badge">56 từ chưa học</p>
           </div>
-          <svg class="sheet" viewBox="0 0 190 230" aria-hidden="true">
-            <defs><circle id="b" r="9" fill="none" stroke="#c7cfe6" stroke-width="2"/></defs>
-            <rect x="4" y="4" width="182" height="222" rx="14" fill="#fff"/>
-            <rect x="4" y="4" width="182" height="34" rx="14" fill="#d3202f"/>
-            <rect x="4" y="26" width="182" height="12" fill="#d3202f"/>
-            <text x="95" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Be Vietnam Pro, sans-serif">PHIẾU TRẢ LỜI</text>
-            <g font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#112870" text-anchor="middle">
-              <text x="62" y="60">A</text><text x="94" y="60">B</text><text x="126" y="60">C</text><text x="158" y="60">D</text>
-              <text x="26" y="84">1</text><text x="26" y="114">2</text><text x="26" y="144">3</text><text x="26" y="174">4</text><text x="26" y="204">5</text>
-            </g>
-            <g>
-              <use href="#b" x="62" y="80"/><use href="#b" x="94" y="80"/><use href="#b" x="126" y="80"/><use href="#b" x="158" y="80"/>
-              <use href="#b" x="62" y="110"/><use href="#b" x="94" y="110"/><use href="#b" x="126" y="110"/><use href="#b" x="158" y="110"/>
-              <use href="#b" x="62" y="140"/><use href="#b" x="94" y="140"/><use href="#b" x="126" y="140"/><use href="#b" x="158" y="140"/>
-              <use href="#b" x="62" y="170"/><use href="#b" x="94" y="170"/><use href="#b" x="126" y="170"/><use href="#b" x="158" y="170"/>
-              <use href="#b" x="62" y="200"/><use href="#b" x="94" y="200"/><use href="#b" x="126" y="200"/><use href="#b" x="158" y="200"/>
-            </g>
-            <g fill="#112870"><circle cx="94" cy="80" r="9"/><circle cx="158" cy="110" r="9"/><circle cx="62" cy="140" r="9"/><circle cx="126" cy="170" r="9"/></g>
-            <circle cx="94" cy="200" r="9" fill="#d3202f"/>
-          </svg>
+          <button type="button" id="btn-weak" class="btn btn-primary btn-sm">Ôn ngay</button>
+        </div>
+        <p class="today-note" id="weak-note"></p>
+        <div class="today-progress">
+          <div class="today-progress-head">
+            <span id="start-mastery-text">Đã thuộc 0/56 từ</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="start-mastery-fill"></div></div>
+          <p class="today-note">Một từ được tính là thuộc khi trả lời đúng 3 lần liên tiếp.</p>
+        </div>
+        <div class="today-links">
+          <button type="button" id="btn-open-progress" class="link-btn">Xem tiến độ từng từ</button>
+          <button type="button" id="btn-open-pairs" class="link-btn">Đọc các cặp từ dễ nhầm</button>
         </div>
       </div>
 
       <div class="card">
-        <p class="section-label"><span><span class="step">1</span>Chọn bộ đề</span></p>
+        <p class="section-label"><span>Chọn bộ đề</span></p>
 
-        <p class="set-label"><b>Bộ gốc</b> Đúng 56 từ và định nghĩa trong file Nganh gửi</p>
+        <p class="set-label"><b>Bộ gốc</b> Nguyên 56 từ và định nghĩa trong file Nganh gửi</p>
         <div class="seg-grid cols-3" role="group" aria-label="Bộ gốc">
           <button type="button" class="choice-btn mode-btn" data-mode="d2t" aria-pressed="true">Định nghĩa → Từ<small>Đọc định nghĩa, chọn từ đúng</small></button>
           <button type="button" class="choice-btn mode-btn" data-mode="t2d" aria-pressed="false">Từ → Định nghĩa<small>Cho từ, chọn định nghĩa đúng</small></button>
-          <button type="button" class="choice-btn mode-btn" data-mode="mix" aria-pressed="false">Trộn cả hai<small>Xen kẽ hai dạng bên cạnh</small></button>
+          <button type="button" class="choice-btn mode-btn" data-mode="mix" aria-pressed="false">Trộn cả hai<small>Xen kẽ hai dạng trên</small></button>
         </div>
 
-        <p class="set-label extra"><b>Bộ học thêm</b> Anh soạn dựa trên file gốc, để học kỹ hơn</p>
-        <div class="seg-grid cols-5" role="group" aria-label="Bộ học thêm">
-          <button type="button" class="choice-btn mode-btn" data-mode="vi2t" aria-pressed="false">Nghĩa Việt → Từ<small>Cho nghĩa tiếng Việt, chọn từ</small></button>
-          <button type="button" class="choice-btn mode-btn" data-mode="cloze" aria-pressed="false">Điền vào câu<small>Chọn từ hợp với câu ví dụ</small></button>
-          <button type="button" class="choice-btn mode-btn" data-mode="type" aria-pressed="false">Gõ từ<small>Tự gõ lại từ tiếng Anh</small></button>
-          <button type="button" class="choice-btn mode-btn" data-mode="pairs" aria-pressed="false">Cặp dễ nhầm<small>Phân biệt các từ giống nhau</small></button>
-          <button type="button" class="choice-btn mode-btn" data-mode="all" aria-pressed="false">Thi thử<small>Trộn đủ 5 dạng như đi thi</small></button>
+        <p class="set-label extra"><b>Bộ học thêm</b> Anh soạn thêm từ file gốc để học kỹ hơn</p>
+        <div class="seg-grid cols-6" role="group" aria-label="Bộ học thêm">
+          <button type="button" class="choice-btn mode-btn" data-mode="vi2t" aria-pressed="false">Nghĩa Việt → Từ<small>Nhìn nghĩa Việt, chọn từ</small></button>
+          <button type="button" class="choice-btn mode-btn" data-mode="cloze" aria-pressed="false">Điền vào câu<small>Điền từ vào câu ví dụ</small></button>
+          <button type="button" class="choice-btn mode-btn" data-mode="type" aria-pressed="false">Gõ từ<small>Tự gõ từ tiếng Anh</small></button>
+          <button type="button" class="choice-btn mode-btn" data-mode="match" aria-pressed="false">Ghép cặp<small>Nối từ với nghĩa</small></button>
+          <button type="button" class="choice-btn mode-btn" data-mode="pairs" aria-pressed="false">Cặp dễ nhầm<small>Phân biệt từ na ná</small></button>
+          <button type="button" class="choice-btn mode-btn" data-mode="all" aria-pressed="false">Thi thử<small>Trộn đủ dạng như đi thi</small></button>
         </div>
 
         <details class="howto">
@@ -649,18 +624,19 @@
               <li><b>Nghĩa Việt → Từ</b>: nhìn nghĩa tiếng Việt, nhớ ra từ tiếng Anh.</li>
               <li><b>Điền vào câu</b>: mỗi từ có một câu ví dụ trong tình huống Logistics, chọn từ điền vào chỗ trống để biết từ đó dùng thế nào.</li>
               <li><b>Gõ từ</b>: tự gõ lại từ, không có đáp án để chọn. Khó nhất nhưng nhớ lâu nhất. Gõ viết tắt (CIF, ULD) cũng được, sai một chữ cái vẫn tính đúng.</li>
+              <li><b>Ghép cặp</b>: mỗi lượt có vài từ và vài nghĩa bị xáo trộn, chạm một từ rồi chạm nghĩa của nó. Chọn được ghép với nghĩa tiếng Việt hoặc định nghĩa tiếng Anh. Nhanh, hợp để khởi động trước khi làm bài.</li>
               <li><b>Cặp dễ nhầm</b>: những từ hay lẫn với nhau (CIF và CIP, FOB và FAS, Semi-trailer và Articulated Vehicle…) được hỏi chung, đáp án chỉ gồm các từ trong cặp, kèm mẹo phân biệt. Có trang riêng để đọc trước tất cả các cặp.</li>
               <li><b>Thi thử</b>: trộn cả 5 dạng, giống lúc đi thi.</li>
             </ul>
-            <p><b>Gợi ý lộ trình:</b> Định nghĩa → Từ cho đến khi được trên 80% → Điền vào câu → Gõ từ → Thi thử. Mỗi ngày bấm <b>Ôn hôm nay</b> ở đầu trang: app tự chọn những từ đến hạn ôn, từ nào nhớ rồi thì giãn ra vài ngày mới hỏi lại.</p>
+            <p><b>Gợi ý lộ trình:</b> Định nghĩa → Từ cho đến khi được trên 80% → Điền vào câu → Gõ từ → Thi thử. Mỗi ngày bấm <b>Ôn ngay</b> ở đầu trang: app hỏi trước những từ đã tới ngày ôn lại. Từ nào trả lời đúng thì lần sau giãn ra 1, 2, 4, 7 rồi 15 ngày mới hỏi lại; trả lời sai thì phải ôn lại ngay.</p>
             <p class="muted-note">Nghĩa tiếng Việt và câu ví dụ là phần anh thêm vào để dễ hiểu, không có trong file gốc. Đi thi thì bám theo định nghĩa gốc nhé.</p>
           </div>
         </details>
       </div>
 
       <div class="card">
-        <p class="section-label"><span><span class="step">2</span>Số câu</span></p>
-        <div class="seg-grid cols-4" role="group" aria-label="Số lượng câu hỏi">
+        <p class="section-label"><span>Số câu</span></p>
+        <div class="segmented" role="group" aria-label="Số lượng câu hỏi">
           <button type="button" class="choice-btn count-btn" data-count="10" aria-pressed="false">10 câu</button>
           <button type="button" class="choice-btn count-btn" data-count="20" aria-pressed="true">20 câu</button>
           <button type="button" class="choice-btn count-btn" data-count="30" aria-pressed="false">30 câu</button>
@@ -670,21 +646,21 @@
 
       <div class="card">
         <p class="section-label">
-          <span><span class="step">3</span>Chủ đề</span>
+          <span>Chủ đề</span>
           <button type="button" class="link-btn" id="btn-toggle-all-topics">Bỏ chọn hết</button>
         </p>
         <div class="topic-grid" id="topic-chips"></div>
-        <p id="topic-error" class="error-inline hidden">Nganh chọn ít nhất 1 chủ đề nhé!</p>
+        <p id="topic-error" class="error-inline hidden">Chọn ít nhất 1 chủ đề nhé.</p>
       </div>
 
       <div class="card">
-        <p class="section-label"><span><span class="step">4</span>Phòng thi</span></p>
-        <p class="set-label">Bật lên thì đồng hồ đếm ngược, làm xong mới biết đúng sai, giống lúc đi thi thật.</p>
-        <div class="seg-grid cols-4" role="group" aria-label="Chế độ phòng thi">
-          <button type="button" class="choice-btn exam-btn" data-exam="off" aria-pressed="true">Tắt<small>Luyện tập, xem giải thích ngay</small></button>
-          <button type="button" class="choice-btn exam-btn" data-exam="45" aria-pressed="false">Thong thả<small>45 giây mỗi câu</small></button>
-          <button type="button" class="choice-btn exam-btn" data-exam="30" aria-pressed="false">Chuẩn<small>30 giây mỗi câu</small></button>
-          <button type="button" class="choice-btn exam-btn" data-exam="20" aria-pressed="false">Gấp<small>20 giây mỗi câu</small></button>
+        <p class="section-label"><span>Phòng thi</span></p>
+        <p class="set-label">Bật lên thì mỗi câu có giờ đếm ngược và nộp xong cả bài mới biết đúng sai, giống lúc đi thi.</p>
+        <div class="segmented exam-seg" role="group" aria-label="Chế độ phòng thi">
+          <button type="button" class="choice-btn exam-btn" data-exam="off" aria-pressed="true">Tắt<small>Luyện tập</small></button>
+          <button type="button" class="choice-btn exam-btn" data-exam="45" aria-pressed="false">Thong thả<small>45 giây/câu</small></button>
+          <button type="button" class="choice-btn exam-btn" data-exam="30" aria-pressed="false">Chuẩn<small>30 giây/câu</small></button>
+          <button type="button" class="choice-btn exam-btn" data-exam="20" aria-pressed="false">Gấp<small>20 giây/câu</small></button>
         </div>
         <p class="exam-total muted-note" id="exam-total"></p>
       </div>
@@ -702,9 +678,9 @@
           <button type="button" id="btn-submit-exam" class="btn btn-accent btn-sm hidden">Nộp bài</button>
           <div class="quiz-metrics">
             <span class="metric-chip" id="quiz-pos">Câu 1/20</span>
-            <span class="metric-chip ok" id="quiz-correct">Đúng: 0</span>
-            <span class="metric-chip streak" id="quiz-streak">🔥 0</span>
-            <span class="metric-chip" id="quiz-timer">⏱ 00:00</span>
+            <span class="metric-chip ok" id="quiz-correct">Đúng 0</span>
+            <span class="metric-chip streak" id="quiz-streak">Chuỗi 0</span>
+            <span class="metric-chip" id="quiz-timer">00:00</span>
           </div>
         </div>
         <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progressbar">
@@ -738,7 +714,7 @@
         </form>
 
         <div class="explain-panel hidden" id="explain-panel">
-          <p class="explain-status" id="explain-status"></p>
+          <p class="explain-status" id="explain-status" aria-live="polite"></p>
           <div class="term-row">
             <p class="explain-term" id="explain-term"></p>
             <button type="button" class="speak-btn" id="speak-term" aria-label="Nghe phát âm" title="Nghe phát âm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.6 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -820,7 +796,7 @@
           <span class="muted-note" id="history-count-note"></span>
         </p>
         <div id="history-empty" class="history-empty hidden">
-          Đây là lượt làm bài đầu tiên của Nganh! Làm thêm vài lượt nữa để xem đường tiến bộ qua từng lần nhé ❤️
+          Đây là lượt đầu tiên. Làm thêm vài lượt nữa thì biểu đồ sẽ hiện điểm qua từng lần.
         </div>
         <div class="chart-box" id="history-chart-box" style="height:210px">
           <canvas id="chart-history" aria-label="Biểu đồ lịch sử điểm số"></canvas>
@@ -841,7 +817,7 @@
             <p class="v" id="res-total-time">0 giây</p>
           </div>
         </div>
-        <p class="muted-note" style="margin:0 0 8px;font-weight:700">5 từ suy nghĩ lâu nhất:</p>
+        <p class="muted-note" style="margin:0 0 8px;font-weight:700">5 câu nghĩ lâu nhất</p>
         <ul class="slow-list" id="res-slow-list"></ul>
       </div>
 
@@ -850,7 +826,7 @@
           <span>Các từ cần ôn lại</span>
           <span class="muted-note" id="res-wrong-count"></span>
         </p>
-        <p id="res-no-wrong" class="muted-note hidden" style="margin:0">Tuyệt vời! Nganh không sai câu nào trong lượt này 🎉</p>
+        <p id="res-no-wrong" class="muted-note hidden" style="margin:0">Lượt này không sai câu nào.</p>
         <ul class="review-list" id="res-review-list"></ul>
       </div>
 
@@ -858,6 +834,38 @@
         <button type="button" id="btn-retry-wrong" class="btn btn-accent">Ôn lại câu sai</button>
         <button type="button" id="btn-new-quiz" class="btn btn-primary">Làm bài mới</button>
         <button type="button" id="btn-res-progress" class="btn btn-ghost">Xem tiến độ</button>
+      </div>
+    </section>
+
+    <!-- MATCHING SCREEN -->
+    <section id="view-match" class="view hidden">
+      <div class="quiz-topbar">
+        <div class="topbar-row">
+          <button type="button" id="btn-match-quit" class="btn btn-ghost btn-sm" aria-label="Thoát">✕<span class="quit-txt"> Thoát</span></button>
+          <div class="quiz-metrics">
+            <span class="metric-chip" id="match-round">Lượt 1/1</span>
+            <span class="metric-chip" id="match-miss">Sai 0</span>
+            <span class="metric-chip" id="match-timer">00:00</span>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="match-progressbar">
+          <div class="progress-fill" id="match-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="match-head">
+          <p class="q-prompt-label" style="margin:0">Chạm một từ, rồi chạm nghĩa của nó.</p>
+          <div class="mini-seg" role="group" aria-label="Ghép với">
+            <button type="button" class="match-side-btn" data-side="vi" aria-pressed="true">Nghĩa Việt</button>
+            <button type="button" class="match-side-btn" data-side="def" aria-pressed="false">Định nghĩa</button>
+          </div>
+        </div>
+        <div class="match-board" id="match-board">
+          <div class="match-col match-terms" id="match-terms" role="group" aria-label="Từ"></div>
+          <div class="match-col match-means" id="match-means" role="group" aria-label="Nghĩa"></div>
+        </div>
+        <p class="match-status" id="match-status" aria-live="polite"></p>
       </div>
     </section>
 
@@ -882,8 +890,8 @@
       <div class="card">
         <div class="progress-header">
           <div>
-            <p class="muted-note" style="margin:0 0 2px">Theo dõi ghi nhớ 56 từ vựng</p>
-            <h2 class="modal-title" style="margin:0;font-size:1.35rem" id="prog-total-title">Đã thuộc 0/56 từ</h2>
+            <p class="muted-note" style="margin:0 0 2px">Tiến độ 56 từ</p>
+            <h2 class="modal-title" style="margin:0;font-size:1.2rem" id="prog-total-title">Đã thuộc 0/56 từ</h2>
           </div>
           <button type="button" id="btn-prog-back" class="btn btn-ghost btn-sm">← Trang chủ</button>
         </div>
@@ -916,6 +924,7 @@
             <button type="button" class="filter-pill" data-filter="learning" aria-pressed="false">Đang học</button>
             <button type="button" class="filter-pill" data-filter="mastered" aria-pressed="false">Đã thuộc</button>
           </div>
+          <input type="search" id="prog-search" class="prog-search" placeholder="Tìm từ, nghĩa hoặc định nghĩa…" aria-label="Tìm từ" autocomplete="off">
           <select id="prog-topic-filter" class="topic-select" aria-label="Lọc theo chủ đề">
             <option value="all">Tất cả chủ đề</option>
           </select>
@@ -1095,6 +1104,9 @@ const state = {
   progressTopic: "all",
   charts: { donut: null, topics: null, kinds: null, history: null },
   timerId: null,
+  matchTimerId: null,
+  match: null,
+  matchSide: "vi",
   examTimerId: null,
   exam: "off"
 };
@@ -1317,7 +1329,7 @@ function showView(viewId) {
   if (viewId !== "view-results" && typeof window.confetti === "function" && typeof window.confetti.reset === "function") {
     window.confetti.reset();
   }
-  ["view-start", "view-quiz", "view-results", "view-progress", "view-pairs"].forEach(id => {
+  ["view-start", "view-quiz", "view-results", "view-progress", "view-pairs", "view-match"].forEach(id => {
     $(id).classList.toggle("hidden", id !== viewId);
   });
   window.scrollTo({ top: 0, behavior: isReducedMotion() ? "auto" : "smooth" });
@@ -1418,7 +1430,19 @@ function updateStartStats() {
   const dueCount = countDue();
   const newCount = TERMS.filter(item => getTermStat(item.t).seen === 0).length;
   updateExamTotal();
-  $("weak-count-badge").textContent = dueCount > 0 ? dueCount + " đến hạn" : newCount > 0 ? newCount + " mới" : "0";
+  let value, note;
+  if (dueCount > 0) {
+    value = dueCount + " từ cần ôn lại";
+    note = "Những từ này đã tới ngày ôn theo lịch nhắc. Trả lời đúng thì lần sau giãn ra vài ngày mới hỏi lại.";
+  } else if (newCount > 0) {
+    value = newCount + " từ chưa học";
+    note = "Chưa có từ nào tới ngày ôn lại, nên bài ôn sẽ lấy các từ chưa học.";
+  } else {
+    value = "Đã ôn xong hôm nay";
+    note = "Bấm Ôn ngay để luyện thêm những từ hay sai nhất.";
+  }
+  $("weak-count-badge").textContent = value;
+  $("weak-note").textContent = note;
 }
 
 // Quiz Flow
@@ -1435,7 +1459,7 @@ function startQuestionTimer() {
   const qStart = state.quiz.qStartedAt;
   const updateDisplay = () => {
     const elapsed = (Date.now() - qStart) / 1000;
-    $("quiz-timer").textContent = "⏱ " + formatMMSS(elapsed);
+    $("quiz-timer").textContent = formatMMSS(elapsed);
   };
   updateDisplay();
   state.timerId = setInterval(updateDisplay, 250);
@@ -1491,7 +1515,7 @@ function startExamClock() {
     if (state.quiz !== q || q.ended) { stopExamClock(); return; }
     const left = Math.max(0, (q.deadline - Date.now()) / 1000);
     const el = $("quiz-timer");
-    el.textContent = "⏳ " + formatMMSS(Math.ceil(left));
+    el.textContent = "Còn " + formatMMSS(Math.ceil(left));
     el.classList.toggle("is-low", left <= 60);
     if (left <= 0) endExam("timeup");
   };
@@ -1519,6 +1543,12 @@ function endExam(reason) {
 function startNormalQuiz() {
   if (state.selectedGroups.size === 0) {
     $("topic-error").classList.remove("hidden");
+    return;
+  }
+  if (state.mode === "match") {
+    const pool = shuffle(TERMS.filter(item => state.selectedGroups.has(item.g)));
+    const limit = state.countChoice === "all" ? pool.length : Math.min(Number(state.countChoice), pool.length);
+    startMatch(pool.slice(0, limit));
     return;
   }
   if (state.mode === "pairs") {
@@ -1556,7 +1586,8 @@ const KIND_LABEL = {
   t2d: "Từ → Định nghĩa",
   vi2t: "Nghĩa Việt → Từ",
   cloze: "Điền vào câu",
-  type: "Gõ từ"
+  type: "Gõ từ",
+  match: "Ghép cặp"
 };
 const KIND_PROMPT = {
   d2t: "Định nghĩa này là của từ nào?",
@@ -1570,6 +1601,7 @@ function pickKind() {
   if (state.mode === "mix") return Math.random() < 0.5 ? "d2t" : "t2d";
   if (state.mode === "all") return KINDS_ALL[Math.floor(Math.random() * KINDS_ALL.length)];
   if (state.mode === "pairs") return PAIR_KINDS[Math.floor(Math.random() * PAIR_KINDS.length)];
+  if (state.mode === "match") return "d2t";
   return state.mode;
 }
 
@@ -1657,8 +1689,8 @@ function renderQuestion() {
 
   const pct = Math.round((q.index / q.deck.length) * 100);
   $("quiz-pos").textContent = "Câu " + (q.index + 1) + "/" + q.deck.length;
-  $("quiz-correct").textContent = "Đúng: " + q.correctCount;
-  $("quiz-streak").textContent = "🔥 " + q.streak;
+  $("quiz-correct").textContent = "Đúng " + q.correctCount;
+  $("quiz-streak").textContent = "Chuỗi " + q.streak;
   $("quiz-progress-fill").style.width = pct + "%";
   $("quiz-progressbar").setAttribute("aria-valuenow", String(pct));
 
@@ -1767,7 +1799,7 @@ function submitTyped(giveUp) {
   if (!q.exam) $("type-form").classList.add(res.ok ? "is-correct" : "is-wrong");
   const fb = $("type-feedback");
   fb.textContent = res.ok
-    ? (res.near ? "Gần đúng! Viết chuẩn là: " + item.t : "Đúng rồi: " + item.t)
+    ? (res.near ? "Gần đúng. Viết chuẩn là: " + item.t : "Đúng rồi: " + item.t)
     : (giveUp ? "Đáp án: " + item.t : "Chưa đúng. Đáp án: " + item.t);
   if (!q.exam) fb.classList.remove("hidden");
 
@@ -1776,7 +1808,7 @@ function submitTyped(giveUp) {
     isCorrect: res.ok,
     picked: null,
     typed: giveUp ? "" : typed,
-    status: res.near ? "Đúng rồi, chỉ sai chính tả một chút 👌" : null
+    status: res.near ? "Đúng rồi, chỉ sai chính tả một chút." : null
   });
 }
 
@@ -1824,13 +1856,13 @@ function finishAnswer({ isCorrect, picked, typed, status, burstEl }) {
   if (isCorrect) burstAt(burstEl);
   else if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) { /* unsupported */ } }
 
-  $("quiz-correct").textContent = "Đúng: " + q.correctCount;
-  $("quiz-streak").textContent = "🔥 " + q.streak;
+  $("quiz-correct").textContent = "Đúng " + q.correctCount;
+  $("quiz-streak").textContent = "Chuỗi " + q.streak;
 
   const panel = $("explain-panel");
   panel.classList.remove("hidden", "ok", "bad");
   panel.classList.add(isCorrect ? "ok" : "bad");
-  $("explain-status").textContent = status || (isCorrect ? "Chính xác! Tuyệt vời 👏" : "Chưa đúng rồi, xem giải thích nhé:");
+  $("explain-status").textContent = status || (isCorrect ? "Đúng rồi." : "Chưa đúng.");
   $("explain-term").textContent = item.t;
   $("explain-vi").textContent = item.vi;
   $("explain-def").textContent = item.d;
@@ -1922,31 +1954,31 @@ function finishQuiz() {
 function getScoreMessage(pct) {
   if (pct === 100) {
     return {
-      comment: "Hoàn hảo 100%! Nganh nhớ hết sạch luôn rồi!",
-      note: "Quá đỉnh luôn em ơi, cứ giữ phong độ này đi thi là ăn trọn điểm! — Anh Lực Vũ"
+      comment: "Đúng hết cả lượt.",
+      note: "Giữ nhịp này đến hôm thi là ổn. Mai nhớ bấm Ôn ngay để các từ không bị quên nhé. — Anh Lực Vũ"
     };
   }
   if (pct >= 90) {
     return {
-      comment: "Xuất sắc, Nganh giỏi quá!",
-      note: "Gần như tuyệt đối rồi, xem lại nhẹ mấy từ vừa vấp là tự tin 100% nhé! — Anh Lực Vũ"
+      comment: "Rất tốt, chỉ vấp vài từ.",
+      note: "Đọc lại mấy từ sai ở cuối trang, rồi bấm Ôn lại câu sai cho chắc. — Anh Lực Vũ"
     };
   }
   if (pct >= 75) {
     return {
-      comment: "Rất tốt! Nganh nắm bài khá chắc rồi đấy.",
-      note: "Nền tảng vững rồi, ôn thêm mấy chủ đề màu đỏ trong biểu đồ là bứt phá ngay! — Anh Lực Vũ"
+      comment: "Nắm bài khá chắc rồi.",
+      note: "Xem biểu đồ chủ đề bên dưới: chủ đề nào cột đỏ thì ôn thêm phần đó. — Anh Lực Vũ"
     };
   }
   if (pct >= 60) {
     return {
-      comment: "Khá ổn rồi, cố gắng thêm chút nữa nhé!",
-      note: "Bấm nút 'Ôn lại câu sai' để ghi nhớ ngay những từ vừa nhầm nha! — Anh Lực Vũ"
+      comment: "Được hơn một nửa, cố thêm chút nữa.",
+      note: "Bấm Ôn lại câu sai để làm lại ngay những từ vừa nhầm. — Anh Lực Vũ"
     };
   }
   return {
-    comment: "Không sao hết, sai bây giờ để đi thi làm đúng!",
-    note: "Mới làm quen thôi mà, Nganh cứ ôn lại các câu sai từng bước là nhớ hết liền! — Anh Lực Vũ"
+    comment: "Sai bây giờ để đi thi làm đúng.",
+    note: "Mới học thì chưa nhớ là bình thường. Làm bộ Định nghĩa → Từ, mỗi lượt 10 câu, rồi ôn lại câu sai. — Anh Lực Vũ"
   };
 }
 
@@ -1983,7 +2015,7 @@ function renderResults() {
   const { comment, note } = getScoreMessage(run.pct);
 
   $("res-score-big").textContent = run.correct + "/" + run.total + " câu đúng";
-  $("res-score-pct").textContent = "Tỷ lệ chính xác: " + run.pct + "%";
+  $("res-score-pct").textContent = "Tỷ lệ " + run.pct + "%";
   $("res-encourage").textContent = comment;
   $("res-signed-note").textContent = note;
   $("donut-center-text").textContent = run.pct + "%";
@@ -1993,7 +2025,7 @@ function renderResults() {
   examNote.classList.toggle("hidden", !run.exam);
   if (run.exam) {
     examNote.textContent = run.endReason === "timeup"
-      ? "⏰ Hết giờ! " + (skippedCount ? "Còn " + skippedCount + " câu chưa kịp làm." : "")
+      ? "Hết giờ! " + (skippedCount ? "Còn " + skippedCount + " câu chưa kịp làm." : "")
       : "Phòng thi · nộp bài khi còn " + formatMMSS(Math.ceil(run.timeLeft)) + (skippedCount ? " · " + skippedCount + " câu bỏ trống" : "");
   }
 
@@ -2047,7 +2079,7 @@ function renderResults() {
     if (stat.wrong >= 2) {
       const badge = document.createElement("span");
       badge.className = "repeat-badge";
-      badge.textContent = "Hay nhầm (" + stat.wrong + " lần)";
+      badge.textContent = "Đã sai " + stat.wrong + " lần";
       head.appendChild(badge);
     }
 
@@ -2345,11 +2377,13 @@ function renderProgress() {
   const grid = $("prog-grid");
   grid.replaceChildren();
 
+  const search = normAns(($("prog-search").value || ""));
   const filtered = TERMS.filter(item => {
     const st = getMasteryStatus(item.t);
     const matchStatus = state.progressFilter === "all" || st === state.progressFilter;
     const matchTopic = state.progressTopic === "all" || item.g === state.progressTopic;
-    return matchStatus && matchTopic;
+    const matchSearch = !search || normAns(item.t + " " + item.vi + " " + item.d).includes(search);
+    return matchStatus && matchTopic && matchSearch;
   });
 
   filtered.forEach(item => {
@@ -2363,6 +2397,10 @@ function renderProgress() {
     title.className = "tile-name";
     title.textContent = item.t;
 
+    const tileVi = document.createElement("span");
+    tileVi.className = "tile-vi";
+    tileVi.textContent = viPlain(item);
+
     const foot = document.createElement("div");
     foot.className = "tile-foot";
 
@@ -2372,9 +2410,9 @@ function renderProgress() {
     const badge = document.createElement("span");
     badge.textContent = st === "new" ? statusLabel.new : (Math.min(stat.streak, 3) + "/3");
 
-    foot.appendChild(grp);
     foot.appendChild(badge);
     btn.appendChild(title);
+    btn.appendChild(tileVi);
     btn.appendChild(foot);
 
     btn.onclick = () => showTermDetailModal(item);
@@ -2385,7 +2423,7 @@ function renderProgress() {
     const empty = document.createElement("p");
     empty.className = "muted-note";
     empty.style.gridColumn = "1 / -1";
-    empty.textContent = "Không có từ nào phù hợp với bộ lọc hiện tại.";
+    empty.textContent = "Không có từ nào khớp với bộ lọc.";
     grid.appendChild(empty);
   }
 }
@@ -2437,6 +2475,7 @@ function bindEvents() {
     btn.onclick = () => {
       state.mode = btn.dataset.mode;
       document.querySelectorAll(".mode-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      updateExamTotal();
     };
   });
 
@@ -2465,8 +2504,33 @@ function bindEvents() {
     renderProgress();
     showView("view-progress");
   };
-  $("btn-start-progress").onclick = openProgress;
   $("btn-open-progress").onclick = openProgress;
+  $("match-board").onclick = e => {
+    const b = e.target.closest(".match-card");
+    if (b && !b.disabled) matchPick(b.dataset.kind, b.dataset.t);
+  };
+  document.querySelectorAll(".match-side-btn").forEach(btn => {
+    btn.onclick = () => {
+      state.matchSide = btn.dataset.side;
+      document.querySelectorAll(".match-side-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      if (state.match) renderMatchRound();
+    };
+  });
+  $("btn-match-quit").onclick = () => {
+    confirmModal({
+      title: "Dừng ghép cặp?",
+      message: "Lượt ghép này sẽ không được lưu vào lịch sử.",
+      confirmLabel: "Dừng",
+      confirmClass: "btn btn-danger btn-sm",
+      onConfirm: () => {
+        stopMatchClock();
+        state.match = null;
+        updateStartStats();
+        showView("view-start");
+      }
+    });
+  };
+  $("prog-search").oninput = () => renderProgress();
   $("btn-open-pairs").onclick = () => {
     renderPairsView();
     showView("view-pairs");
@@ -2499,7 +2563,7 @@ function bindEvents() {
       title: "Nộp bài sớm?",
       message: left > 0
         ? "Còn " + left + " câu chưa làm, nộp bây giờ thì các câu đó tính là sai."
-        : "Nganh nộp bài luôn nhé?",
+        : "Nộp bài bây giờ?",
       confirmLabel: "Nộp bài",
       confirmClass: "btn btn-accent btn-sm",
       onConfirm: () => endExam("submit")
@@ -2525,8 +2589,8 @@ function bindEvents() {
 
   $("btn-quit").onclick = () => {
     confirmModal({
-      title: "Thoát bài kiểm tra?",
-      message: "Nganh muốn dừng lượt này và quay lại màn hình chính không?",
+      title: "Thoát bài?",
+      message: "Dừng lượt này và quay lại trang chủ?",
       confirmLabel: "Thoát",
       confirmClass: "btn btn-danger btn-sm",
       onConfirm: () => {
@@ -2543,6 +2607,10 @@ function bindEvents() {
     if (!state.lastRun) return;
     const wrong = state.lastRun.results.filter(r => !r.isCorrect);
     if (wrong.length === 0) return;
+    if (state.lastRun.isMatch && wrong.length >= 2) {
+      startMatch(wrong.map(r => r.item), { isRetryMode: true });
+      return;
+    }
     if (wrong.some(r => r.pair)) {
       const plan = shuffle(wrong.map(r => ({ item: r.item, pair: r.pair, kind: r.pair ? r.kind : pickKind() })));
       startQuiz(null, { plan, isRetryMode: true });
@@ -2649,9 +2717,180 @@ function initSpeech() {
 function updateExamTotal() {
   const el = $("exam-total");
   if (state.exam === "off") { el.textContent = ""; return; }
+  if (state.mode === "match") { el.textContent = "Ghép cặp không tính giờ phòng thi."; return; }
   const poolCount = TERMS.filter(item => state.selectedGroups.has(item.g)).length;
   const n = state.countChoice === "all" ? poolCount : Math.min(Number(state.countChoice), poolCount);
   el.textContent = "Tổng thời gian: " + formatMMSS(n * Number(state.exam)) + " cho " + n + " câu.";
+}
+
+// ---------- Ghép cặp (matching) ----------
+const MATCH_ROUND = { vi: 6, def: 4 };
+
+function stopMatchClock() {
+  if (state.matchTimerId !== null) {
+    clearInterval(state.matchTimerId);
+    state.matchTimerId = null;
+  }
+}
+
+function startMatch(items, options = {}) {
+  if (!items || items.length < 2) return;
+  stopQuestionTimer();
+  stopExamClock();
+  stopMatchClock();
+  state.quiz = null;
+  const pool = shuffle(items);
+  const size = MATCH_ROUND[state.matchSide];
+  const rounds = [];
+  for (let i = 0; i < pool.length; i += size) rounds.push(pool.slice(i, i + size));
+  // never leave a round with a single card
+  if (rounds.length > 1 && rounds[rounds.length - 1].length < 2) rounds[rounds.length - 2].push(...rounds.pop());
+  state.match = {
+    rounds,
+    r: 0,
+    total: pool.length,
+    matched: new Set(),
+    miss: new Map(),
+    confused: new Map(),
+    sel: null,
+    order: null,
+    results: [],
+    startedAt: Date.now(),
+    roundStart: Date.now(),
+    isRetry: Boolean(options.isRetryMode),
+    busy: false
+  };
+  showView("view-match");
+  renderMatchRound();
+  const tick = () => { $("match-timer").textContent = formatMMSS((Date.now() - state.match.startedAt) / 1000); };
+  tick();
+  state.matchTimerId = setInterval(tick, 500);
+}
+
+function matchCard(kind, item, text) {
+  const m = state.match;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "match-card " + kind;
+  b.dataset.kind = kind;
+  b.dataset.t = item.t;
+  b.textContent = text;
+  if (m.matched.has(item.t)) {
+    b.classList.add("is-matched");
+    b.disabled = true;
+  } else if (m.sel && m.sel.kind === kind && m.sel.t === item.t) {
+    b.classList.add("is-selected");
+  }
+  b.setAttribute("aria-pressed", String(b.classList.contains("is-selected")));
+  return b;
+}
+
+function renderMatchRound() {
+  const m = state.match;
+  const round = m.rounds[m.r];
+  if (!m.order) m.order = { terms: shuffle(round), means: shuffle(round) };
+  const done = m.matched.size;
+  $("match-round").textContent = "Lượt " + (m.r + 1) + "/" + m.rounds.length;
+  $("match-miss").textContent = "Sai " + Array.from(m.miss.values()).reduce((a, b) => a + b, 0) / 2;
+  const pct = Math.round((done / m.total) * 100);
+  $("match-progress-fill").style.width = pct + "%";
+  $("match-progressbar").setAttribute("aria-valuenow", String(pct));
+
+  const long = state.matchSide === "def";
+  $("match-board").classList.toggle("long", long);
+  document.querySelectorAll(".match-side-btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.side === state.matchSide)));
+  const terms = $("match-terms");
+  const means = $("match-means");
+  terms.replaceChildren(...m.order.terms.map(it => matchCard("term", it, it.t)));
+  means.replaceChildren(...m.order.means.map(it => matchCard("mean", it, long ? it.d : viPlain(it))));
+}
+
+function matchPick(kind, t) {
+  const m = state.match;
+  if (!m || m.busy || m.matched.has(t)) return;
+  if (!m.sel || m.sel.kind === kind) {
+    m.sel = m.sel && m.sel.kind === kind && m.sel.t === t ? null : { kind, t };
+    renderMatchRound();
+    return;
+  }
+  const termT = kind === "term" ? t : m.sel.t;
+  const meanT = kind === "mean" ? t : m.sel.t;
+  m.sel = null;
+  const status = $("match-status");
+
+  if (termT === meanT) {
+    m.matched.add(termT);
+    const isCorrect = !m.miss.has(termT);
+    m.results.push({
+      item: TERM_MAP[termT],
+      kind: "match",
+      picked: m.confused.get(termT) || null,
+      isCorrect,
+      elapsedSec: Math.max(0.1, (Date.now() - m.roundStart) / 1000)
+    });
+    recordTermResult(termT, isCorrect);
+    status.className = "match-status ok";
+    status.textContent = "Đúng: " + termT + " là " + viPlain(TERM_MAP[termT]) + ".";
+    renderMatchRound();
+    burstAt($("match-means").querySelector('[data-t="' + CSS.escape(termT) + '"]'));
+    const roundDone = m.rounds[m.r].every(it => m.matched.has(it.t));
+    if (roundDone) {
+      m.busy = true;
+      setTimeout(() => {
+        if (state.match !== m) return;
+        m.busy = false;
+        m.r += 1;
+        if (m.r >= m.rounds.length) { finishMatch(); return; }
+        m.order = null;
+        m.roundStart = Date.now();
+        status.textContent = "";
+        renderMatchRound();
+      }, 650);
+    }
+    return;
+  }
+
+  // Wrong pairing: both words were part of the mix-up
+  [termT, meanT].forEach(x => m.miss.set(x, (m.miss.get(x) || 0) + 1));
+  m.confused.set(termT, TERM_MAP[meanT]);
+  m.confused.set(meanT, TERM_MAP[termT]);
+  status.className = "match-status bad";
+  status.textContent = "Chưa khớp: nghĩa đó không phải của " + termT + ". Thử lại nhé.";
+  if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) { /* unsupported */ } }
+  renderMatchRound();
+  const flash = [
+    $("match-terms").querySelector('[data-t="' + CSS.escape(termT) + '"]'),
+    $("match-means").querySelector('[data-t="' + CSS.escape(meanT) + '"]')
+  ];
+  flash.forEach(el => el && el.classList.add("is-wrong"));
+  setTimeout(() => flash.forEach(el => el && el.classList.remove("is-wrong")), 650);
+}
+
+function finishMatch() {
+  stopMatchClock();
+  const m = state.match;
+  const total = m.results.length;
+  const correct = m.results.filter(r => r.isCorrect).length;
+  const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+  const totalSec = (Date.now() - m.startedAt) / 1000;
+  if (!m.isRetry) {
+    state.store.history.push({ ts: Date.now(), correct, total, pct });
+    if (state.store.history.length > 30) state.store.history = state.store.history.slice(-30);
+  }
+  saveStore();
+  state.lastRun = {
+    total, correct, pct, totalSec,
+    avgSec: total > 0 ? totalSec / total : 0,
+    results: m.results,
+    exam: false, endReason: null, timeLeft: 0,
+    isMatch: true
+  };
+  state.match = null;
+  renderResults();
+  showView("view-results");
+  if (pct === 100 && typeof window.confetti === "function" && !isReducedMotion()) {
+    window.confetti({ particleCount: 85, spread: 70, origin: { y: 0.62 }, colors: ["#112870", "#d3202f", "#ffffff", "#f5b400", "#2fb36d"] });
+  }
 }
 
 function renderPairsView() {
@@ -2705,6 +2944,10 @@ function renderPairsView() {
 
 function init() {
   initSpeech();
+  // Offline support once installed from GitHub Pages (needs https)
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(() => { /* offline cache is optional */ });
+  }
   state.store = loadStore();
   renderTopicChips();
   updateStartStats();
