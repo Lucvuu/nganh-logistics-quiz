@@ -1,6 +1,6 @@
 # Nganh's Logistics Quiz
 
-> **Anh Lực Vũ làm cho Nganh xinh gái 💙**
+> **Anh Lực Vũ làm cho Nganh xinh gái ❤️**
 
 Ứng dụng web trắc nghiệm từ vựng chuyên ngành **Logistics** (56 thuật ngữ tiếng Anh kèm nghĩa tiếng Việt) dành riêng cho Nganh (Trường Ngoại ngữ – Đại học Thái Nguyên, SFL TNU), tối ưu cho cả điện thoại và máy tính.
 
