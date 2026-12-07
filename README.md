@@ -1,0 +1,24 @@
+# Nganh's Logistics Quiz
+
+> **Anh Lực Vũ làm cho Nganh xinh gái 💙**
+
+Ứng dụng web trắc nghiệm từ vựng chuyên ngành **Logistics** (56 thuật ngữ tiếng Anh kèm nghĩa tiếng Việt) dành riêng cho Nganh (Trường Ngoại ngữ – Đại học Thái Nguyên, SFL TNU), tối ưu cho cả điện thoại và máy tính.
+
+## Tính năng chính
+
+- **3 chế độ làm bài:** Định nghĩa → Từ, Từ → Định nghĩa, và Trộn cả hai.
+- **Lọc linh hoạt:** Chọn 10 / 20 / 30 / Tất cả câu hỏi và chọn theo 7 nhóm chủ đề (*Đàm phán & Hợp đồng*, *Incoterms*, *Loại hàng & Tải trọng*, *Phương tiện đường bộ*, *Vận tải đường biển*, *Vận tải đường sắt*, *Hàng không & Đa phương thức*).
+- **Trộn thông minh:** Trộn thứ tự câu hỏi và vị trí đáp án A/B/C/D bằng thuật toán Fisher–Yates; ưu tiên lấy đáp án nhiễu cùng chủ đề để luyện phân biệt chính xác.
+- **Giải thích chi tiết sau khi chọn:** Hiện nghĩa tiếng Việt (chỉ hiện sau khi trả lời), định nghĩa đầy đủ, và đối chiếu với từ vừa chọn nhầm.
+- **Thống kê & Biểu đồ:** Điểm số tổng quan (biểu đồ tròn), tỷ lệ đúng theo chủ đề (xếp yếu nhất lên đầu), lịch sử các lần làm bài, thời gian trung bình & 5 từ suy nghĩ lâu nhất, danh sách từ sai cần ôn.
+- **Học thông minh:** Lưu tiến độ trên `localStorage`, chế độ **Ôn từ yếu**, **Ôn lại câu sai**, và trang **Tiến độ** theo dõi 56 từ.
+
+## Cách mở và sử dụng
+
+1. **Mở trực tiếp trên máy tính / điện thoại:** Mở file `index.html` bằng trình duyệt (Chrome, Safari, Edge...). Không cần cài đặt hay chạy server.
+2. **Mở qua GitHub Pages:** Bật **Settings → Pages** của repository (chọn branch `main` và thư mục `/ (root)`), sau đó mở đường dẫn GitHub Pages trên điện thoại hoặc laptop.
+
+## Cách cập nhật danh sách từ vựng
+
+1. Chỉnh sửa file dữ liệu gốc `terms.json` (mỗi phần tử gồm `"t"` là thuật ngữ tiếng Anh và `"d"` là định nghĩa tiếng Anh).
+2. Mở file `index.html`, tìm mảng `const TERMS = [...]` trong thẻ `<script>` và cập nhật các mục tương ứng (`t`, `d`, nhóm chủ đề `g`, và nghĩa tiếng Việt `vi`).

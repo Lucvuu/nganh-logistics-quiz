@@ -1,0 +1,226 @@
+[
+{
+"t": "Bargain",
+"d": "The process of negotiating by making offers and counteroffers in order to reach an agreement."
+},
+{
+"t": "BATNA (Best Alternative to a Negotiated Agreement)",
+"d": "The best course of action a party can take if negotiations fail and no agreement is reached."
+},
+{
+"t": "CFR (Cost and Freight)",
+"d": "An Incoterm where the seller pays transportation costs to the destination port, but risk transfers to the buyer once the goods are loaded onto the vessel."
+},
+{
+"t": "CIF (Cost, Insurance and Freight)",
+"d": "An Incoterm where the seller pays for transportation and insurance to the destination port, while risk transfers when goods are loaded onto the vessel."
+},
+{
+"t": "CIP (Carriage and Insurance Paid To)",
+"d": "An Incoterm where the seller pays for carriage and insurance to a named destination, but risk transfers when the goods are handed to the first carrier."
+},
+{
+"t": "Compensation",
+"d": "Money or benefits provided to offset a loss, damage, or inconvenience suffered by another party."
+},
+{
+"t": "CPT (Carriage Paid To)",
+"d": "An Incoterm where the seller pays transportation costs to a named destination, but risk transfers when the goods are handed over to the first carrier."
+},
+{
+"t": "DAP (Delivered At Place)",
+"d": "An Incoterm where the seller bears all costs and risks until the goods arrive at the agreed destination, ready for unloading."
+},
+{
+"t": "DDP (Delivered Duty Paid)",
+"d": "An Incoterm where the seller bears all costs, risks, duties, and taxes until the goods reach the buyer’s location."
+},
+{
+"t": "Dispute",
+"d": "A disagreement or conflict between parties regarding rights, obligations, or interests."
+},
+{
+"t": "DPU (Delivered at Place Unloaded)",
+"d": "An Incoterm where the seller is responsible for delivering and unloading goods at the named destination."
+},
+{
+"t": "EXW (Ex Works)",
+"d": "An Incoterm where the seller makes goods available at their premises, and the buyer bears all transport costs and risks from that point onward."
+},
+{
+"t": "FAS (Free Alongside Ship)",
+"d": "An Incoterm where the seller delivers goods alongside a vessel at the port of shipment, and the buyer assumes costs and risks from that point."
+},
+{
+"t": "FCA (Free Carrier)",
+"d": "An Incoterm where the seller delivers goods to a carrier nominated by the buyer at a specified location and clears them for export."
+},
+{
+"t": "FOB (Free On Board)",
+"d": "An Incoterm where the seller loads goods onto the buyer’s chosen vessel, and risk transfers once the goods are on board."
+},
+{
+"t": "Force Majeure",
+"d": "A contract clause that excuses parties from fulfilling obligations due to extraordinary events beyond their control, such as natural disasters, wars, or pandemics."
+},
+{
+"t": "Incoterms",
+"d": "International Commercial Terms published by the International Chamber of Commerce (ICC) that define responsibilities, costs, and risks between buyers and sellers in trade transactions."
+},
+{
+"t": "Negotiate",
+"d": "To discuss terms and conditions with another party in order to reach a mutually acceptable agreement."
+},
+{
+"t": "SOW (Scope of Work)",
+"d": "A section of a contract that clearly defines the tasks, deliverables, responsibilities, and objectives of a project or service."
+},
+{
+"t": "Terms and Conditions",
+"d": "The rules, obligations, rights, and requirements that govern a contract or business agreement."
+},
+{
+"t": "Warranty",
+"d": "A guarantee provided by a seller or manufacturer promising that a product or service will meet specified standards and be repaired or replaced if defects occur."
+},
+{
+"t": "Win-win",
+"d": "A negotiation outcome in which all parties achieve benefits and feel satisfied with the agreement reached."
+},
+{
+"t": "Light Load",
+"d": "Lightweight but bulky cargo such as tissues or cereals, requiring large cubic-capacity vehicles."
+},
+{
+"t": "High Cube Factor",
+"d": "A ratio showing large volume compared to weight; means the load needs a spacious vehicle body to maximize cubic utilization."
+},
+{
+"t": "Heavy Load",
+"d": "Dense, high-weight cargo that needs strong chassis and compliance with gross and axle weight limits."
+},
+{
+"t": "Mixed Load",
+"d": "Combination of heavy and light goods on one vehicle; may cause uneven axle weights during unloading."
+},
+{
+"t": "Diminishing Load Scenario",
+"d": "A situation where unloading changes axle weight distribution, risking overloading one axle."
+},
+{
+"t": "Platform / Flatbed Truck",
+"d": "Open vehicle with a flat floor for oversized or weather-resistant cargo; often requires ropes or sheets."
+},
+{
+"t": "Road Tanker",
+"d": "Vehicle designed to carry liquid or powdered goods like fuel, milk, chemicals, or cement."
+},
+{
+"t": "Curtain-sided Truck",
+"d": "Vehicle with sliding fabric sides for quick loading; combines weather protection and accessibility."
+},
+{
+"t": "Tilt Truck",
+"d": "Covered by flexible fabric over a frame, often used for customs transit under TIR rules."
+},
+{
+"t": "Tipper Truck (Dump Truck)",
+"d": "Vehicle that unloads by tipping its body, used for sand, gravel, or construction materials."
+},
+{
+"t": "Low Loader",
+"d": "Truck with a low deck for carrying heavy machinery or oversized equipment."
+},
+{
+"t": "Refrigerated Truck (Reefer)",
+"d": "Temperature-controlled vehicle for perishable goods like food, meat, or pharmaceuticals."
+},
+{
+"t": "Articulated Vehicle",
+"d": "Tractor and semi-trailer combination; typical for long-distance freight transport."
+},
+{
+"t": "Draw-bar Trailer",
+"d": "Trailer that supports its own weight and is attached to a rigid truck by a draw-bar."
+},
+{
+"t": "Semi-trailer",
+"d": "Trailer partly supported by the tractor unit; standard configuration for most heavy trucks."
+},
+{
+"t": "Demountable Body",
+"d": "Detachable truck body that can be lifted off using jacks to improve fleet flexibility."
+},
+{
+"t": "Swap-body",
+"d": "Intermodal detachable unit compatible with both road and rail systems."
+},
+{
+"t": "Container Truck",
+"d": "Vehicle designed to carry standardized ISO containers for intermodal transport."
+},
+{
+"t": "Flat-rack Container",
+"d": "Container without side walls, ideal for oversized cargo like machinery or vehicles."
+},
+{
+"t": "Tanker Ship",
+"d": "Vessel designed to transport bulk liquids such as crude oil, LNG, or chemicals."
+},
+{
+"t": "Bulk Carrier",
+"d": "Ship carrying unpackaged bulk commodities such as coal, ore, or grain."
+},
+{
+"t": "Container Ship",
+"d": "Vessel carrying standardized ISO containers; the backbone of international shipping."
+},
+{
+"t": "Ro-Ro Ship (Roll-on/Roll-off)",
+"d": "Vessel that carries wheeled cargo like cars, trucks, or trailers via ramps."
+},
+{
+"t": "LNG Vessel",
+"d": "Specialized ship that transports liquefied natural gas at very low temperatures."
+},
+{
+"t": "Freight Train",
+"d": "Rail transport consisting of wagons carrying goods across long distances cost-effectively."
+},
+{
+"t": "Flat Wagon",
+"d": "Open rail wagon designed to carry containers or heavy equipment."
+},
+{
+"t": "Box Wagon",
+"d": "Enclosed rail wagon used for general cargo and protection from weather."
+},
+{
+"t": "Tank Wagon",
+"d": "Rail vehicle used to transport liquids or gases."
+},
+{
+"t": "Hopper Wagon",
+"d": "Railcar designed to discharge bulk cargo like coal or grain through bottom openings."
+},
+{
+"t": "Air Freighter",
+"d": "Aircraft designed exclusively for carrying cargo instead of passengers."
+},
+{
+"t": "Unit Load Device (ULD)",
+"d": "Standardized air cargo container or pallet used to load goods efficiently into aircraft."
+},
+{
+"t": "Hub-and-Spoke System",
+"d": "Air transport model where cargo is consolidated at central hubs and distributed to smaller airports."
+},
+{
+"t": "Intermodal Transport",
+"d": "Movement of goods using multiple modes (road, rail, sea, air) without handling the cargo itself."
+},
+{
+"t": "Freight Forwarder",
+"d": "Company arranging transport, documentation, and customs for international shipments across different modes."
+}
+]

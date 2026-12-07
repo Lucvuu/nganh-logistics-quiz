@@ -1,0 +1,22 @@
+# Screenshots & temporary files
+*.png
+*.jpg
+*.jpeg
+*.webp
+screenshots/
+tmp/
+temp/
+*.tmp
+*.log
+
+# Prompt & agent notes
+PROMPT_ANTIGRAVITY.md
+
+# Python / OS / Editor artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

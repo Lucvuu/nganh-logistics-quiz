@@ -1,0 +1,2637 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nganh's Logistics Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* SFL TNU Brand Palette (from https://sfl.tnu.edu.vn & official SFL TNU logo) */
+    --brand-navy: #112870;     /* Official SFL TNU logo (sfl-logo-2.png) & Elementor kit (--e-global-color-650c978) */
+    --primary: #006cb5;        /* sfl.tnu.edu.vn primary theme color (body --main-color) */
+    --primary-dark: #00528c;   /* Darker hover/focus shade of --primary (WCAG AA contrast) */
+    --primary-soft: #e6f2fa;   /* Soft sky tint derived from --primary & SFL Elementor sky #6EC1E4 */
+    --sky: #6ec1e4;            /* SFL Elementor global primary sky blue (--e-global-color-primary) */
+    --accent: #f7aa23;         /* sfl.tnu.edu.vn official accent/hover gold (body --main-color-hover) */
+    --accent-soft: #fff6e0;    /* Soft warm gold surface for streaks & highlights */
+    --accent-ink: #8a5600;     /* High-contrast warm amber text on light backgrounds (WCAG AA) */
+    --warn: #d94c08;           /* SFL Elementor warm orange (--e-global-color-5bced9c), for < 60% weak topics */
+    --warn-soft: #fff0e8;      /* Soft warning tint */
+
+    /* Neutrals & Surfaces */
+    --bg: #f3f8fc;
+    --surface: #ffffff;
+    --surface-2: #eef5fb;
+    --line: #d6e4f0;
+    --ink: #10203a;
+    --muted: #4b5e7a;
+
+    /* Semantic Feedback */
+    --ok: #15803d;
+    --ok-soft: #e6f7ed;
+    --ok-border: #22c55e;
+    --bad: #c81e1e;
+    --bad-soft: #fdecec;
+    --bad-border: #ef4444;
+
+    /* Shadows & Radii */
+    --shadow-sm: 0 2px 8px rgba(17, 40, 112, 0.06);
+    --shadow-md: 0 8px 24px rgba(17, 40, 112, 0.10);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 10px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --brand-navy: #dbeafe;
+      --primary: #4db2f5;
+      --primary-dark: #2f9ce6;
+      --primary-soft: #143252;
+      --sky: #6ec1e4;
+      --accent: #fbc04d;
+      --accent-soft: #3a2d10;
+      --accent-ink: #fde08d;
+      --warn: #fb7e41;
+      --warn-soft: #3f1f12;
+
+      --bg: #0b132b;
+      --surface: #131e3d;
+      --surface-2: #1b2952;
+      --line: #293b6b;
+      --ink: #f1f5fb;
+      --muted: #a8b6d0;
+
+      --ok: #4ade80;
+      --ok-soft: #103324;
+      --ok-border: #22c55e;
+      --bad: #f87171;
+      --bad-soft: #3d161b;
+      --bad-border: #ef4444;
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  select:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .app-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 14px 14px 24px;
+  }
+
+  @media (min-width: 640px) {
+    .app-shell {
+      padding: 24px 20px 32px;
+    }
+  }
+
+  .main-area {
+    flex: 1;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .view {
+    animation: fadeSlideUp 0.24s ease-out;
+  }
+
+  @keyframes fadeSlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes popOk {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.018); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes shakeBad {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    45% { transform: translateX(6px); }
+    70% { transform: translateX(-4px); }
+    85% { transform: translateX(3px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Cards & Shared Components */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 14px;
+  }
+
+  @media (min-width: 640px) {
+    .card {
+      padding: 22px 24px;
+    }
+  }
+
+  .dedication-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+    border: 1px solid var(--line);
+    color: var(--brand-navy);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 10px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .brand-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: linear-gradient(135deg, #112870 0%, #006cb5 100%);
+    color: #ffffff;
+    border: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .brand-header::after {
+    content: "";
+    position: absolute;
+    right: -32px;
+    top: -32px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: rgba(247, 170, 35, 0.16);
+    pointer-events: none;
+  }
+
+  .brand-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #ffffff;
+  }
+
+  @media (min-width: 640px) {
+    .brand-title {
+      font-size: 1.85rem;
+    }
+  }
+
+  .brand-sub {
+    margin: 6px 0 0;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .mastery-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    color: #112870;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    min-height: 40px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+
+  .mastery-pill:hover {
+    background: #fff6e0;
+    transform: translateY(-1px);
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--brand-navy);
+    margin: 0 0 10px;
+  }
+
+  .muted-note {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  /* Segmented & Toggle Chips */
+  .seg-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  @media (min-width: 540px) {
+    .seg-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .seg-grid.cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 540px) {
+    .seg-grid.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .choice-btn {
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.94rem;
+    text-align: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .choice-btn:hover {
+    border-color: var(--primary);
+  }
+
+  .choice-btn[aria-pressed="true"] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(0, 108, 181, 0.24);
+  }
+
+  .topic-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .topic-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+
+  .topic-chip:hover {
+    border-color: var(--primary);
+  }
+
+  .topic-chip[aria-pressed="true"] {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--brand-navy);
+  }
+
+  .topic-chip .chip-count {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+  }
+
+  .topic-chip[aria-pressed="true"] .chip-count {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .link-btn {
+    background: transparent;
+    border: none;
+    padding: 4px 8px;
+    color: var(--primary);
+    font-size: 0.88rem;
+    font-weight: 700;
+    border-radius: 8px;
+  }
+
+  .link-btn:hover {
+    background: var(--primary-soft);
+  }
+
+  .error-inline {
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--warn-soft);
+    color: var(--warn);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  /* Primary Action Buttons */
+  .cta-stack {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  @media (min-width: 560px) {
+    .cta-stack.start-actions {
+      grid-template-columns: 1.3fr 1fr;
+    }
+    .cta-stack.start-actions .btn-full-row {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid transparent;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.99);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(0, 108, 181, 0.25);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-accent {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .btn-accent:hover {
+    background: var(--accent);
+    color: #112870;
+  }
+
+  .btn-ghost {
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .btn-danger {
+    background: var(--bad);
+    color: #ffffff;
+  }
+
+  .btn-danger-outline {
+    background: var(--bad-soft);
+    border-color: var(--bad-border);
+    color: var(--bad);
+  }
+
+  .btn-sm {
+    min-height: 40px;
+    padding: 7px 12px;
+    font-size: 0.9rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .badge-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--surface);
+    color: var(--brand-navy);
+    border: 1px solid var(--line);
+  }
+
+  /* Quiz Screen */
+  .quiz-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .quiz-metrics {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .metric-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .metric-chip.streak {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .metric-chip.ok {
+    background: var(--ok-soft);
+    border-color: var(--ok-border);
+    color: var(--ok);
+  }
+
+  .progress-track {
+    height: 9px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .topic-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: var(--primary-soft);
+    color: var(--brand-navy);
+  }
+
+  .q-prompt-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+
+  .q-text {
+    font-size: 1.18rem;
+    font-weight: 700;
+    line-height: 1.45;
+    margin: 0 0 18px;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 640px) {
+    .q-text {
+      font-size: 1.25rem;
+    }
+  }
+
+  .opts-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 54px;
+    padding: 13px 15px;
+    text-align: left;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.45;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .opt-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-letter {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    color: var(--brand-navy);
+    font-weight: 800;
+    font-size: 0.88rem;
+    display: grid;
+    place-items: center;
+    margin-top: 1px;
+  }
+
+  .opt-label {
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .opt-btn.is-correct {
+    background: var(--ok-soft);
+    border-color: var(--ok-border);
+    color: var(--ink);
+    animation: popOk 0.35s ease;
+  }
+
+  .opt-btn.is-correct .opt-letter {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #ffffff;
+  }
+
+  .opt-btn.is-wrong {
+    background: var(--bad-soft);
+    border-color: var(--bad-border);
+    color: var(--ink);
+    animation: shakeBad 0.36s ease;
+  }
+
+  .opt-btn.is-wrong .opt-letter {
+    background: var(--bad);
+    border-color: var(--bad);
+    color: #ffffff;
+  }
+
+  /* Explanation Panel */
+  .explain-panel {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--line);
+    background: var(--surface-2);
+    animation: fadeSlideUp 0.2s ease-out;
+  }
+
+  .explain-panel.ok {
+    border-color: var(--ok-border);
+    background: var(--ok-soft);
+  }
+
+  .explain-panel.bad {
+    border-color: var(--bad-border);
+    background: var(--bad-soft);
+  }
+
+  .explain-status {
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin: 0 0 8px;
+  }
+
+  .explain-panel.ok .explain-status {
+    color: var(--ok);
+  }
+
+  .explain-panel.bad .explain-status {
+    color: var(--bad);
+  }
+
+  .explain-term {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--brand-navy);
+  }
+
+  .explain-vi {
+    margin: 4px 0 6px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .explain-vi {
+      color: var(--sky);
+    }
+  }
+
+  .explain-def {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .confused-box {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  .confused-title {
+    margin: 0 0 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--bad);
+  }
+
+  .next-row {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .kbd-hint {
+    margin: 0;
+    font-size: 0.83rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (max-width: 639px) {
+    .kbd-hint {
+      display: none;
+    }
+  }
+
+  /* Results Screen */
+  .score-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+
+  @media (min-width: 560px) {
+    .score-hero {
+      grid-template-columns: 1fr 190px;
+    }
+  }
+
+  .score-big {
+    font-size: 2.3rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--brand-navy);
+    margin: 0 0 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .score-sub {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .encourage-msg {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .signed-note {
+    margin: 0;
+    padding: 10px 12px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
+
+  .donut-wrap {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    margin: 0 auto;
+  }
+
+  .donut-center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--brand-navy);
+  }
+
+  .chart-box {
+    position: relative;
+    width: 100%;
+  }
+
+  .history-empty {
+    padding: 18px;
+    border-radius: var(--radius-md);
+    background: var(--primary-soft);
+    border: 1px dashed var(--primary);
+    color: var(--brand-navy);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .timing-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .stat-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+
+  .stat-tile .k {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+
+  .stat-tile .v {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--brand-navy);
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .slow-list, .review-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .slow-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+
+  .slow-term {
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .slow-time {
+    flex: none;
+    font-weight: 800;
+    font-size: 0.88rem;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .review-item {
+    padding: 14px;
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+
+  .review-item.repeat-miss {
+    border-color: var(--warn);
+    background: var(--warn-soft);
+  }
+
+  .review-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+
+  .repeat-badge {
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--warn);
+    color: #ffffff;
+  }
+
+  .results-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  @media (min-width: 560px) {
+    .results-actions {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Progress Page */
+  .progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .summary-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .filter-pill {
+    min-height: 40px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--surface-2);
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  .filter-pill[aria-pressed="true"] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+
+  .topic-select {
+    min-height: 40px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    font-size: 0.88rem;
+    font-weight: 600;
+    max-width: 100%;
+  }
+
+  .mastery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  @media (min-width: 560px) {
+    .mastery-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 720px) {
+    .mastery-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .term-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 84px;
+    padding: 10px;
+    text-align: left;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--line);
+    background: var(--surface-2);
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+
+  .term-tile:hover {
+    transform: translateY(-1px);
+    border-color: var(--primary);
+  }
+
+  .term-tile.state-new {
+    background: var(--surface-2);
+    border-color: var(--line);
+  }
+
+  .term-tile.state-learning {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  .term-tile.state-mastered {
+    background: var(--ok-soft);
+    border-color: var(--ok-border);
+  }
+
+  .tile-name {
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .tile-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* Modal Dialog */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 19, 43, 0.62);
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    z-index: 1000;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+    animation: fadeSlideUp 0.18s ease-out;
+  }
+
+  .modal-title {
+    margin: 0 0 8px;
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--brand-navy);
+  }
+
+  .modal-body {
+    margin: 0 0 18px;
+    font-size: 0.96rem;
+    color: var(--ink);
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Footer */
+  .app-footer {
+    margin-top: 18px;
+    padding: 14px 12px 6px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--brand-navy);
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <main class="main-area">
+    <!-- START SCREEN -->
+    <section id="view-start" class="view">
+      <div class="dedication-banner">Anh Lực Vũ làm cho Nganh xinh gái 💙</div>
+
+      <div class="card brand-header">
+        <div class="brand-top">
+          <div>
+            <span class="brand-badge">SFL TNU • Logistics Vocabulary</span>
+            <h1 class="brand-title">Nganh's Logistics Quiz</h1>
+            <p class="brand-sub">56 thuật ngữ Logistics trọng tâm — trắc nghiệm A/B/C/D thông minh giúp Nganh nhớ nhanh và chắc.</p>
+          </div>
+          <button type="button" id="btn-start-progress" class="mastery-pill">
+            <span id="start-mastery-text">Đã thuộc 0/56 từ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="section-label">
+          <span>1. Chọn kiểu câu hỏi</span>
+        </p>
+        <div class="seg-grid cols-3" role="group" aria-label="Kiểu câu hỏi">
+          <button type="button" class="choice-btn mode-btn" data-mode="d2t" aria-pressed="true">Định nghĩa → Từ</button>
+          <button type="button" class="choice-btn mode-btn" data-mode="t2d" aria-pressed="false">Từ → Định nghĩa</button>
+          <button type="button" class="choice-btn mode-btn" data-mode="mix" aria-pressed="false">Trộn cả hai</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="section-label">
+          <span>2. Số lượng câu hỏi</span>
+        </p>
+        <div class="seg-grid cols-4" role="group" aria-label="Số lượng câu hỏi">
+          <button type="button" class="choice-btn count-btn" data-count="10" aria-pressed="false">10 câu</button>
+          <button type="button" class="choice-btn count-btn" data-count="20" aria-pressed="true">20 câu</button>
+          <button type="button" class="choice-btn count-btn" data-count="30" aria-pressed="false">30 câu</button>
+          <button type="button" class="choice-btn count-btn" data-count="all" aria-pressed="false" id="btn-count-all">Tất cả (56)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="section-label">
+          <span>3. Chọn nhóm chủ đề</span>
+          <button type="button" class="link-btn" id="btn-toggle-all-topics">Bỏ chọn hết</button>
+        </p>
+        <div class="topic-grid" id="topic-chips"></div>
+        <p id="topic-error" class="error-inline hidden">Nganh chọn ít nhất 1 nhóm chủ đề nhé!</p>
+      </div>
+
+      <div class="cta-stack start-actions">
+        <button type="button" id="btn-start" class="btn btn-primary">Bắt đầu</button>
+        <button type="button" id="btn-weak" class="btn btn-accent">
+          <span>Ôn từ yếu</span>
+          <span class="badge-pill" id="weak-count-badge">56</span>
+        </button>
+        <button type="button" id="btn-open-progress" class="btn btn-ghost btn-full-row">Xem tiến độ học tập (56 từ)</button>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="view-quiz" class="view hidden">
+      <div class="quiz-topbar">
+        <button type="button" id="btn-quit" class="btn btn-ghost btn-sm">Thoát</button>
+        <div class="quiz-metrics">
+          <span class="metric-chip" id="quiz-pos">Câu 1/20</span>
+          <span class="metric-chip ok" id="quiz-correct">Đúng: 0</span>
+          <span class="metric-chip streak" id="quiz-streak">🔥 0</span>
+          <span class="metric-chip" id="quiz-timer">⏱ 00:00</span>
+        </div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progressbar">
+        <div class="progress-fill" id="quiz-progress-fill"></div>
+      </div>
+
+      <div class="card">
+        <div class="q-meta">
+          <span class="topic-tag" id="quiz-topic"></span>
+          <span class="muted-note" id="quiz-mode-badge"></span>
+        </div>
+        <p class="q-prompt-label" id="quiz-label"></p>
+        <p class="q-text" id="quiz-question"></p>
+
+        <div class="opts-list" id="quiz-options"></div>
+
+        <div class="explain-panel hidden" id="explain-panel">
+          <p class="explain-status" id="explain-status"></p>
+          <p class="explain-term" id="explain-term"></p>
+          <p class="explain-vi" id="explain-vi"></p>
+          <p class="explain-def" id="explain-def"></p>
+          <div class="confused-box hidden" id="confused-box">
+            <p class="confused-title">Từ Nganh vừa chọn nhầm:</p>
+            <p class="explain-term" id="confused-term"></p>
+            <p class="explain-vi" id="confused-vi"></p>
+            <p class="explain-def" id="confused-def"></p>
+          </div>
+        </div>
+
+        <div class="next-row">
+          <button type="button" id="btn-next" class="btn btn-primary hidden">Câu tiếp →</button>
+          <p class="kbd-hint">Phím tắt laptop: nhấn A / B / C / D (hoặc 1 / 2 / 3 / 4) để chọn, Enter để sang câu tiếp.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="view-results" class="view hidden">
+      <div class="card">
+        <div class="score-hero">
+          <div>
+            <p class="muted-note" style="margin:0 0 4px">Kết quả lượt làm bài</p>
+            <p class="score-big" id="res-score-big">0/0</p>
+            <p class="score-sub" id="res-score-pct">0%</p>
+            <p class="encourage-msg" id="res-encourage"></p>
+            <p class="signed-note" id="res-signed-note"></p>
+          </div>
+          <div class="donut-wrap">
+            <canvas id="chart-donut" aria-label="Biểu đồ tỷ lệ đúng sai"></canvas>
+            <div class="donut-center" id="donut-center-text">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="section-label">
+          <span>Tỷ lệ đúng theo chủ đề</span>
+          <span class="muted-note">Xếp yếu nhất lên đầu</span>
+        </p>
+        <div class="chart-box" id="topic-chart-box">
+          <canvas id="chart-topics" aria-label="Biểu đồ kết quả theo chủ đề"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="section-label">
+          <span>Lịch sử các lần làm bài</span>
+          <span class="muted-note" id="history-count-note"></span>
+        </p>
+        <div id="history-empty" class="history-empty hidden">
+          Đây là lượt làm bài đầu tiên của Nganh! Làm thêm vài lượt nữa để xem đường tiến bộ qua từng lần nhé 💙
+        </div>
+        <div class="chart-box" id="history-chart-box" style="height:210px">
+          <canvas id="chart-history" aria-label="Biểu đồ lịch sử điểm số"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="section-label">
+          <span>Thời gian làm bài</span>
+        </p>
+        <div class="timing-summary">
+          <div class="stat-tile">
+            <p class="k">Trung bình mỗi câu</p>
+            <p class="v" id="res-avg-time">0.0 giây</p>
+          </div>
+          <div class="stat-tile">
+            <p class="k">Tổng thời gian</p>
+            <p class="v" id="res-total-time">0 giây</p>
+          </div>
+        </div>
+        <p class="muted-note" style="margin:0 0 8px;font-weight:700">5 từ suy nghĩ lâu nhất:</p>
+        <ul class="slow-list" id="res-slow-list"></ul>
+      </div>
+
+      <div class="card" id="res-review-card">
+        <p class="section-label">
+          <span>Các từ cần ôn lại</span>
+          <span class="muted-note" id="res-wrong-count"></span>
+        </p>
+        <p id="res-no-wrong" class="muted-note hidden" style="margin:0">Tuyệt vời! Nganh không sai câu nào trong lượt này 🎉</p>
+        <ul class="review-list" id="res-review-list"></ul>
+      </div>
+
+      <div class="results-actions">
+        <button type="button" id="btn-retry-wrong" class="btn btn-accent">Ôn lại câu sai</button>
+        <button type="button" id="btn-new-quiz" class="btn btn-primary">Làm bài mới</button>
+        <button type="button" id="btn-res-progress" class="btn btn-ghost">Xem tiến độ</button>
+      </div>
+    </section>
+
+    <!-- PROGRESS SCREEN -->
+    <section id="view-progress" class="view hidden">
+      <div class="card">
+        <div class="progress-header">
+          <div>
+            <p class="muted-note" style="margin:0 0 2px">Theo dõi ghi nhớ 56 từ vựng</p>
+            <h2 class="modal-title" style="margin:0;font-size:1.35rem" id="prog-total-title">Đã thuộc 0/56 từ</h2>
+          </div>
+          <button type="button" id="btn-prog-back" class="btn btn-ghost btn-sm">← Trang chủ</button>
+        </div>
+
+        <div class="progress-track" style="margin-bottom:8px">
+          <div class="progress-fill" id="prog-mastery-fill"></div>
+        </div>
+
+        <div class="summary-row">
+          <div class="stat-tile">
+            <p class="k">Đã thuộc (3 đúng liên tiếp)</p>
+            <p class="v" id="prog-mastered-count">0</p>
+          </div>
+          <div class="stat-tile">
+            <p class="k">Đang học</p>
+            <p class="v" id="prog-learning-count">0</p>
+          </div>
+          <div class="stat-tile">
+            <p class="k">Chưa học</p>
+            <p class="v" id="prog-new-count">56</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar">
+          <div class="filter-pills" role="group" aria-label="Lọc theo trạng thái">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">Tất cả (56)</button>
+            <button type="button" class="filter-pill" data-filter="new" aria-pressed="false">Chưa học</button>
+            <button type="button" class="filter-pill" data-filter="learning" aria-pressed="false">Đang học</button>
+            <button type="button" class="filter-pill" data-filter="mastered" aria-pressed="false">Đã thuộc</button>
+          </div>
+          <select id="prog-topic-filter" class="topic-select" aria-label="Lọc theo chủ đề">
+            <option value="all">Tất cả chủ đề</option>
+          </select>
+        </div>
+
+        <div class="mastery-grid" id="prog-grid"></div>
+      </div>
+
+      <div class="cta-stack">
+        <button type="button" id="btn-prog-weak" class="btn btn-accent">Ôn từ yếu ngay</button>
+        <button type="button" id="btn-reset-progress" class="btn btn-danger-outline">Xóa tiến độ</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">Anh Lực Vũ làm cho Nganh xinh gái 💙</footer>
+</div>
+
+<!-- REUSABLE IN-PAGE MODAL -->
+<div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <h3 class="modal-title" id="modal-title"></h3>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+<script>
+"use strict";
+
+const GROUPS = [
+  { id: "neg", name: "Đàm phán & Hợp đồng", short: "Đàm phán & HĐ" },
+  { id: "inco", name: "Incoterms", short: "Incoterms" },
+  { id: "load", name: "Loại hàng & Tải trọng", short: "Loại hàng" },
+  { id: "road", name: "Phương tiện đường bộ", short: "Đường bộ" },
+  { id: "sea", name: "Vận tải đường biển", short: "Đường biển" },
+  { id: "rail", name: "Vận tải đường sắt", short: "Đường sắt" },
+  { id: "air_inter", name: "Hàng không & Đa phương thức", short: "Hàng không & ĐPT" }
+];
+
+const GROUP_MAP = Object.fromEntries(GROUPS.map(g => [g.id, g]));
+
+// All 56 terms verbatim from terms.json, with topic group (g) and Vietnamese meaning (vi)
+const TERMS = [
+  { t: "Bargain", d: "The process of negotiating by making offers and counteroffers in order to reach an agreement.", g: "neg", vi: "Mặc cả / thương lượng giá" },
+  { t: "BATNA (Best Alternative to a Negotiated Agreement)", d: "The best course of action a party can take if negotiations fail and no agreement is reached.", g: "neg", vi: "Phương án thay thế tốt nhất" },
+  { t: "CFR (Cost and Freight)", d: "An Incoterm where the seller pays transportation costs to the destination port, but risk transfers to the buyer once the goods are loaded onto the vessel.", g: "inco", vi: "CFR — Người bán trả cước đến cảng đích; rủi ro chuyển khi lên tàu" },
+  { t: "CIF (Cost, Insurance and Freight)", d: "An Incoterm where the seller pays for transportation and insurance to the destination port, while risk transfers when goods are loaded onto the vessel.", g: "inco", vi: "CIF — Người bán trả cước & bảo hiểm; rủi ro chuyển khi lên tàu" },
+  { t: "CIP (Carriage and Insurance Paid To)", d: "An Incoterm where the seller pays for carriage and insurance to a named destination, but risk transfers when the goods are handed to the first carrier.", g: "inco", vi: "CIP — Người bán trả cước & bảo hiểm; rủi ro chuyển ở người vận chuyển đầu" },
+  { t: "Compensation", d: "Money or benefits provided to offset a loss, damage, or inconvenience suffered by another party.", g: "neg", vi: "Bồi thường thiệt hại" },
+  { t: "CPT (Carriage Paid To)", d: "An Incoterm where the seller pays transportation costs to a named destination, but risk transfers when the goods are handed over to the first carrier.", g: "inco", vi: "CPT — Người bán trả cước tới đích; rủi ro chuyển ở người vận chuyển đầu" },
+  { t: "DAP (Delivered At Place)", d: "An Incoterm where the seller bears all costs and risks until the goods arrive at the agreed destination, ready for unloading.", g: "inco", vi: "DAP — Người bán chịu chi phí & rủi ro tới nơi đến (chưa dỡ hàng)" },
+  { t: "DDP (Delivered Duty Paid)", d: "An Incoterm where the seller bears all costs, risks, duties, and taxes until the goods reach the buyer’s location.", g: "inco", vi: "DDP — Người bán chịu mọi chi phí, rủi ro & thuế nhập khẩu" },
+  { t: "Dispute", d: "A disagreement or conflict between parties regarding rights, obligations, or interests.", g: "neg", vi: "Tranh chấp hợp đồng" },
+  { t: "DPU (Delivered at Place Unloaded)", d: "An Incoterm where the seller is responsible for delivering and unloading goods at the named destination.", g: "inco", vi: "DPU — Người bán chịu chi phí, rủi ro giao và dỡ hàng tại nơi đến" },
+  { t: "EXW (Ex Works)", d: "An Incoterm where the seller makes goods available at their premises, and the buyer bears all transport costs and risks from that point onward.", g: "inco", vi: "EXW — Người mua chịu mọi chi phí & rủi ro từ xưởng" },
+  { t: "FAS (Free Alongside Ship)", d: "An Incoterm where the seller delivers goods alongside a vessel at the port of shipment, and the buyer assumes costs and risks from that point.", g: "inco", vi: "FAS — Người bán giao dọc mạn tàu; người mua chịu từ đó" },
+  { t: "FCA (Free Carrier)", d: "An Incoterm where the seller delivers goods to a carrier nominated by the buyer at a specified location and clears them for export.", g: "inco", vi: "FCA — Người bán giao cho người vận chuyển & thông quan XK" },
+  { t: "FOB (Free On Board)", d: "An Incoterm where the seller loads goods onto the buyer’s chosen vessel, and risk transfers once the goods are on board.", g: "inco", vi: "FOB — Người bán bốc lên tàu; rủi ro chuyển khi lên tàu" },
+  { t: "Force Majeure", d: "A contract clause that excuses parties from fulfilling obligations due to extraordinary events beyond their control, such as natural disasters, wars, or pandemics.", g: "neg", vi: "Bất khả kháng" },
+  { t: "Incoterms", d: "International Commercial Terms published by the International Chamber of Commerce (ICC) that define responsibilities, costs, and risks between buyers and sellers in trade transactions.", g: "inco", vi: "Incoterms — Quy tắc chi phí & rủi ro thương mại quốc tế" },
+  { t: "Negotiate", d: "To discuss terms and conditions with another party in order to reach a mutually acceptable agreement.", g: "neg", vi: "Đàm phán" },
+  { t: "SOW (Scope of Work)", d: "A section of a contract that clearly defines the tasks, deliverables, responsibilities, and objectives of a project or service.", g: "neg", vi: "Phạm vi công việc" },
+  { t: "Terms and Conditions", d: "The rules, obligations, rights, and requirements that govern a contract or business agreement.", g: "neg", vi: "Điều khoản và điều kiện" },
+  { t: "Warranty", d: "A guarantee provided by a seller or manufacturer promising that a product or service will meet specified standards and be repaired or replaced if defects occur.", g: "neg", vi: "Bảo hành" },
+  { t: "Win-win", d: "A negotiation outcome in which all parties achieve benefits and feel satisfied with the agreement reached.", g: "neg", vi: "Đôi bên cùng có lợi" },
+  { t: "Light Load", d: "Lightweight but bulky cargo such as tissues or cereals, requiring large cubic-capacity vehicles.", g: "load", vi: "Hàng nhẹ, cồng kềnh" },
+  { t: "High Cube Factor", d: "A ratio showing large volume compared to weight; means the load needs a spacious vehicle body to maximize cubic utilization.", g: "load", vi: "Hệ số thể tích cao" },
+  { t: "Heavy Load", d: "Dense, high-weight cargo that needs strong chassis and compliance with gross and axle weight limits.", g: "load", vi: "Hàng nặng, tỷ trọng cao" },
+  { t: "Mixed Load", d: "Combination of heavy and light goods on one vehicle; may cause uneven axle weights during unloading.", g: "load", vi: "Hàng ghép (nặng và nhẹ)" },
+  { t: "Diminishing Load Scenario", d: "A situation where unloading changes axle weight distribution, risking overloading one axle.", g: "load", vi: "Tình huống giảm tải khi dỡ hàng" },
+  { t: "Platform / Flatbed Truck", d: "Open vehicle with a flat floor for oversized or weather-resistant cargo; often requires ropes or sheets.", g: "road", vi: "Xe tải sàn phẳng" },
+  { t: "Road Tanker", d: "Vehicle designed to carry liquid or powdered goods like fuel, milk, chemicals, or cement.", g: "road", vi: "Xe bồn chở chất lỏng / bột" },
+  { t: "Curtain-sided Truck", d: "Vehicle with sliding fabric sides for quick loading; combines weather protection and accessibility.", g: "road", vi: "Xe tải mui bạt kéo hông" },
+  { t: "Tilt Truck", d: "Covered by flexible fabric over a frame, often used for customs transit under TIR rules.", g: "road", vi: "Xe tải mui bạt khung (TIR)" },
+  { t: "Tipper Truck (Dump Truck)", d: "Vehicle that unloads by tipping its body, used for sand, gravel, or construction materials.", g: "road", vi: "Xe ben (xe tải tự đổ)" },
+  { t: "Low Loader", d: "Truck with a low deck for carrying heavy machinery or oversized equipment.", g: "road", vi: "Xe rơ-moóc sàn thấp" },
+  { t: "Refrigerated Truck (Reefer)", d: "Temperature-controlled vehicle for perishable goods like food, meat, or pharmaceuticals.", g: "road", vi: "Xe tải đông lạnh" },
+  { t: "Articulated Vehicle", d: "Tractor and semi-trailer combination; typical for long-distance freight transport.", g: "road", vi: "Xe đầu kéo sơ-mi rơ-moóc" },
+  { t: "Draw-bar Trailer", d: "Trailer that supports its own weight and is attached to a rigid truck by a draw-bar.", g: "road", vi: "Rơ-moóc thanh kéo" },
+  { t: "Semi-trailer", d: "Trailer partly supported by the tractor unit; standard configuration for most heavy trucks.", g: "road", vi: "Sơ-mi rơ-moóc" },
+  { t: "Demountable Body", d: "Detachable truck body that can be lifted off using jacks to improve fleet flexibility.", g: "road", vi: "Thùng xe tháo rời" },
+  { t: "Swap-body", d: "Intermodal detachable unit compatible with both road and rail systems.", g: "air_inter", vi: "Thùng hoán đổi đa phương thức" },
+  { t: "Container Truck", d: "Vehicle designed to carry standardized ISO containers for intermodal transport.", g: "road", vi: "Xe đầu kéo container" },
+  { t: "Flat-rack Container", d: "Container without side walls, ideal for oversized cargo like machinery or vehicles.", g: "air_inter", vi: "Container sàn phẳng không vách" },
+  { t: "Tanker Ship", d: "Vessel designed to transport bulk liquids such as crude oil, LNG, or chemicals.", g: "sea", vi: "Tàu chở dầu / chất lỏng" },
+  { t: "Bulk Carrier", d: "Ship carrying unpackaged bulk commodities such as coal, ore, or grain.", g: "sea", vi: "Tàu chở hàng rời" },
+  { t: "Container Ship", d: "Vessel carrying standardized ISO containers; the backbone of international shipping.", g: "sea", vi: "Tàu container" },
+  { t: "Ro-Ro Ship (Roll-on/Roll-off)", d: "Vessel that carries wheeled cargo like cars, trucks, or trailers via ramps.", g: "sea", vi: "Tàu chở hàng bánh lốp (Ro-Ro)" },
+  { t: "LNG Vessel", d: "Specialized ship that transports liquefied natural gas at very low temperatures.", g: "sea", vi: "Tàu chở khí tự nhiên hóa lỏng" },
+  { t: "Freight Train", d: "Rail transport consisting of wagons carrying goods across long distances cost-effectively.", g: "rail", vi: "Tàu hỏa chở hàng" },
+  { t: "Flat Wagon", d: "Open rail wagon designed to carry containers or heavy equipment.", g: "rail", vi: "Toa tàu sàn phẳng" },
+  { t: "Box Wagon", d: "Enclosed rail wagon used for general cargo and protection from weather.", g: "rail", vi: "Toa tàu mui kín" },
+  { t: "Tank Wagon", d: "Rail vehicle used to transport liquids or gases.", g: "rail", vi: "Toa tàu bồn" },
+  { t: "Hopper Wagon", d: "Railcar designed to discharge bulk cargo like coal or grain through bottom openings.", g: "rail", vi: "Toa tàu phễu (xả đáy)" },
+  { t: "Air Freighter", d: "Aircraft designed exclusively for carrying cargo instead of passengers.", g: "air_inter", vi: "Máy bay chở hàng" },
+  { t: "Unit Load Device (ULD)", d: "Standardized air cargo container or pallet used to load goods efficiently into aircraft.", g: "air_inter", vi: "Thiết bị chứa hàng hàng không" },
+  { t: "Hub-and-Spoke System", d: "Air transport model where cargo is consolidated at central hubs and distributed to smaller airports.", g: "air_inter", vi: "Mô hình trục và nan hoa" },
+  { t: "Intermodal Transport", d: "Movement of goods using multiple modes (road, rail, sea, air) without handling the cargo itself.", g: "air_inter", vi: "Vận tải đa phương thức" },
+  { t: "Freight Forwarder", d: "Company arranging transport, documentation, and customs for international shipments across different modes.", g: "air_inter", vi: "Công ty giao nhận vận tải" }
+];
+
+const STORAGE_KEY = "nganh_logistics_quiz_v1";
+const LETTERS = "ABCD";
+
+const $ = id => document.getElementById(id);
+
+const state = {
+  mode: "d2t",
+  countChoice: "20",
+  selectedGroups: new Set(GROUPS.map(g => g.id)),
+  store: { stats: {}, history: [] },
+  quiz: null,
+  lastRun: null,
+  progressFilter: "all",
+  progressTopic: "all",
+  charts: { donut: null, topics: null, history: null },
+  timerId: null
+};
+
+// Safe storage helpers
+function defaultStore() {
+  return { stats: {}, history: [] };
+}
+
+function loadStore() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultStore();
+    const parsed = JSON.parse(raw);
+    return {
+      stats: parsed && typeof parsed.stats === "object" && parsed.stats ? parsed.stats : {},
+      history: Array.isArray(parsed && parsed.history) ? parsed.history : []
+    };
+  } catch (e) {
+    return defaultStore();
+  }
+}
+
+function saveStore() {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.store));
+  } catch (e) {
+    // Graceful no-op when storage is unavailable
+  }
+}
+
+function getTermStat(term) {
+  const s = state.store.stats[term];
+  if (!s || typeof s !== "object") {
+    return { seen: 0, correct: 0, wrong: 0, streak: 0, lastMissed: 0 };
+  }
+  return {
+    seen: Number(s.seen) || 0,
+    correct: Number(s.correct) || 0,
+    wrong: Number(s.wrong) || 0,
+    streak: Number(s.streak) || 0,
+    lastMissed: Number(s.lastMissed) || 0
+  };
+}
+
+function recordTermResult(term, isCorrect) {
+  const cur = getTermStat(term);
+  cur.seen += 1;
+  if (isCorrect) {
+    cur.correct += 1;
+    cur.streak += 1;
+  } else {
+    cur.wrong += 1;
+    cur.streak = 0;
+    cur.lastMissed = Date.now();
+  }
+  state.store.stats[term] = cur;
+  saveStore();
+}
+
+function getMasteryStatus(term) {
+  const s = getTermStat(term);
+  if (s.streak >= 3) return "mastered";
+  if (s.seen > 0) return "learning";
+  return "new";
+}
+
+function countMastered() {
+  return TERMS.filter(item => getMasteryStatus(item.t) === "mastered").length;
+}
+
+function getWeakPool() {
+  return TERMS.filter(item => {
+    const s = getTermStat(item.t);
+    if (s.seen === 0) return true;
+    const acc = s.correct / s.seen;
+    return acc < 0.75 || s.streak < 2;
+  });
+}
+
+// Fisher-Yates shuffle
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function maskDefinition(term, def) {
+  let out = def;
+  const candidates = new Set();
+  candidates.add(term);
+
+  const parenMatch = term.match(/^([^(]+?)\s*\(([^)]+)\)$/);
+  if (parenMatch) {
+    candidates.add(parenMatch[1].trim());
+    candidates.add(parenMatch[2].trim());
+  }
+
+  if (term.includes("/")) {
+    term.split("/").forEach(part => candidates.add(part.trim()));
+  }
+
+  // Distinctive hyphenated tokens (e.g. "Draw-bar", "Roll-on/Roll-off")
+  const hyphenTokens = term.match(/[A-Za-z]+-[A-Za-z-]+/g) || [];
+  hyphenTokens.forEach(tok => {
+    if (tok.length >= 5) candidates.add(tok);
+  });
+
+  const sorted = Array.from(candidates)
+    .filter(c => c.length >= 3)
+    .sort((a, b) => b.length - a.length);
+
+  sorted.forEach(phrase => {
+    const re = new RegExp("\\b" + escapeRegExp(phrase) + "\\b", "gi");
+    out = out.replace(re, "_____");
+  });
+
+  return out;
+}
+
+function buildOptions(item) {
+  const sameGroup = shuffle(TERMS.filter(x => x.t !== item.t && x.g === item.g));
+  const otherGroups = shuffle(TERMS.filter(x => x.t !== item.t && x.g !== item.g));
+  const picked = [];
+  const usedTerms = new Set([item.t]);
+
+  for (const cand of [...sameGroup, ...otherGroups]) {
+    if (picked.length === 3) break;
+    if (!usedTerms.has(cand.t)) {
+      usedTerms.add(cand.t);
+      picked.push(cand);
+    }
+  }
+
+  return shuffle([item, ...picked]);
+}
+
+function formatMMSS(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+}
+
+function isReducedMotion() {
+  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function isDarkMode() {
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+function showView(viewId) {
+  if (viewId !== "view-results" && typeof window.confetti === "function" && typeof window.confetti.reset === "function") {
+    window.confetti.reset();
+  }
+  ["view-start", "view-quiz", "view-results", "view-progress"].forEach(id => {
+    $(id).classList.toggle("hidden", id !== viewId);
+  });
+  window.scrollTo({ top: 0, behavior: isReducedMotion() ? "auto" : "smooth" });
+}
+
+// Modal system (no alert/confirm)
+function openModal({ title, bodyNodes, actions }) {
+  $("modal-title").textContent = title;
+  const bodyEl = $("modal-body");
+  bodyEl.replaceChildren();
+  bodyNodes.forEach(node => bodyEl.appendChild(node));
+
+  const actEl = $("modal-actions");
+  actEl.replaceChildren();
+  actions.forEach(cfg => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = cfg.className || "btn btn-ghost btn-sm";
+    btn.textContent = cfg.label;
+    btn.onclick = () => {
+      closeModal();
+      if (cfg.onClick) cfg.onClick();
+    };
+    actEl.appendChild(btn);
+  });
+
+  $("modal-backdrop").classList.remove("hidden");
+  const firstBtn = actEl.querySelector("button");
+  if (firstBtn) firstBtn.focus();
+}
+
+function closeModal() {
+  $("modal-backdrop").classList.add("hidden");
+}
+
+function confirmModal({ title, message, confirmLabel, confirmClass, onConfirm }) {
+  const p = document.createElement("p");
+  p.style.margin = "0";
+  p.textContent = message;
+  openModal({
+    title,
+    bodyNodes: [p],
+    actions: [
+      { label: "Hủy", className: "btn btn-ghost btn-sm" },
+      { label: confirmLabel, className: confirmClass || "btn btn-danger btn-sm", onClick: onConfirm }
+    ]
+  });
+}
+
+// Start Screen Rendering & Controls
+function renderTopicChips() {
+  const wrap = $("topic-chips");
+  wrap.replaceChildren();
+
+  GROUPS.forEach(g => {
+    const count = TERMS.filter(item => item.g === g.id).length;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "topic-chip";
+    const selected = state.selectedGroups.has(g.id);
+    btn.setAttribute("aria-pressed", String(selected));
+
+    const nameSpan = document.createElement("span");
+    nameSpan.textContent = g.name;
+    const countSpan = document.createElement("span");
+    countSpan.className = "chip-count";
+    countSpan.textContent = String(count);
+
+    btn.appendChild(nameSpan);
+    btn.appendChild(countSpan);
+
+    btn.onclick = () => {
+      if (state.selectedGroups.has(g.id)) {
+        state.selectedGroups.delete(g.id);
+      } else {
+        state.selectedGroups.add(g.id);
+      }
+      renderTopicChips();
+      updateStartStats();
+    };
+
+    wrap.appendChild(btn);
+  });
+
+  const allSelected = state.selectedGroups.size === GROUPS.length;
+  $("btn-toggle-all-topics").textContent = allSelected ? "Bỏ chọn hết" : "Chọn tất cả";
+  $("topic-error").classList.toggle("hidden", state.selectedGroups.size > 0);
+}
+
+function updateStartStats() {
+  const mastered = countMastered();
+  $("start-mastery-text").textContent = "Đã thuộc " + mastered + "/56 từ";
+
+  const poolCount = TERMS.filter(item => state.selectedGroups.has(item.g)).length;
+  $("btn-count-all").textContent = "Tất cả (" + poolCount + ")";
+
+  const weakCount = getWeakPool().length;
+  $("weak-count-badge").textContent = String(weakCount > 0 ? weakCount : TERMS.length);
+}
+
+// Quiz Flow
+function stopQuestionTimer() {
+  if (state.timerId !== null) {
+    clearInterval(state.timerId);
+    state.timerId = null;
+  }
+}
+
+function startQuestionTimer() {
+  stopQuestionTimer();
+  const qStart = state.quiz.qStartedAt;
+  const updateDisplay = () => {
+    const elapsed = (Date.now() - qStart) / 1000;
+    $("quiz-timer").textContent = "⏱ " + formatMMSS(elapsed);
+  };
+  updateDisplay();
+  state.timerId = setInterval(updateDisplay, 250);
+}
+
+function startQuiz(items, options = {}) {
+  const deck = shuffle(items);
+  if (deck.length === 0) return;
+
+  state.quiz = {
+    deck,
+    index: 0,
+    correctCount: 0,
+    streak: 0,
+    answered: false,
+    qStartedAt: Date.now(),
+    currentQuestion: null,
+    results: [],
+    isWeakMode: Boolean(options.isWeakMode),
+    isRetryMode: Boolean(options.isRetryMode)
+  };
+
+  showView("view-quiz");
+  renderQuestion();
+}
+
+function startNormalQuiz() {
+  if (state.selectedGroups.size === 0) {
+    $("topic-error").classList.remove("hidden");
+    return;
+  }
+  const pool = shuffle(TERMS.filter(item => state.selectedGroups.has(item.g)));
+  const limit = state.countChoice === "all" ? pool.length : Math.min(Number(state.countChoice), pool.length);
+  startQuiz(pool.slice(0, limit));
+}
+
+function startWeakWordsQuiz() {
+  const scored = TERMS.map(item => {
+    const s = getTermStat(item.t);
+    const acc = s.seen === 0 ? -1 : s.correct / s.seen;
+    const priority = s.seen === 0 ? 100 : (1 - acc) * 100 + Math.min(s.wrong * 12, 40) - s.streak * 15;
+    return { item, s, priority, rand: Math.random() };
+  });
+
+  scored.sort((a, b) => b.priority - a.priority || a.rand - b.rand);
+  const weakFiltered = scored.filter(x => x.s.seen === 0 || (x.s.correct / x.s.seen) < 0.75 || x.s.streak < 2);
+  const chosenPool = (weakFiltered.length >= 4 ? weakFiltered : scored).map(x => x.item);
+  const limit = state.countChoice === "all" ? chosenPool.length : Math.min(Number(state.countChoice), chosenPool.length);
+
+  startQuiz(chosenPool.slice(0, limit), { isWeakMode: true });
+}
+
+function renderQuestion() {
+  const q = state.quiz;
+  const item = q.deck[q.index];
+  const kind = state.mode === "mix" ? (Math.random() < 0.5 ? "d2t" : "t2d") : state.mode;
+  const opts = buildOptions(item);
+
+  q.answered = false;
+  q.qStartedAt = Date.now();
+  q.currentQuestion = { item, kind, opts };
+
+  const pct = Math.round((q.index / q.deck.length) * 100);
+  $("quiz-pos").textContent = "Câu " + (q.index + 1) + "/" + q.deck.length;
+  $("quiz-correct").textContent = "Đúng: " + q.correctCount;
+  $("quiz-streak").textContent = "🔥 " + q.streak;
+  $("quiz-progress-fill").style.width = pct + "%";
+  $("quiz-progressbar").setAttribute("aria-valuenow", String(pct));
+
+  $("quiz-topic").textContent = GROUP_MAP[item.g].name;
+  $("quiz-mode-badge").textContent = q.isRetryMode
+    ? "Ôn lại câu sai"
+    : q.isWeakMode
+      ? "Ôn từ yếu"
+      : (kind === "d2t" ? "Định nghĩa → Từ" : "Từ → Định nghĩa");
+
+  $("quiz-label").textContent = kind === "d2t"
+    ? "Định nghĩa này là của từ nào?"
+    : "Định nghĩa nào đúng với từ sau?";
+
+  $("quiz-question").textContent = kind === "d2t"
+    ? maskDefinition(item.t, item.d)
+    : item.t;
+
+  const optsWrap = $("quiz-options");
+  optsWrap.replaceChildren();
+  opts.forEach((optItem, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt-btn";
+
+    const badge = document.createElement("span");
+    badge.className = "opt-letter";
+    badge.textContent = LETTERS[idx];
+
+    const label = document.createElement("span");
+    label.className = "opt-label";
+    label.textContent = kind === "d2t" ? optItem.t : optItem.d;
+
+    btn.appendChild(badge);
+    btn.appendChild(label);
+    btn.onclick = () => selectAnswer(idx);
+    optsWrap.appendChild(btn);
+  });
+
+  $("explain-panel").classList.add("hidden");
+  $("explain-panel").classList.remove("ok", "bad");
+  $("confused-box").classList.add("hidden");
+  $("btn-next").classList.add("hidden");
+
+  startQuestionTimer();
+}
+
+function selectAnswer(idx) {
+  const q = state.quiz;
+  if (!q || q.answered) return;
+  q.answered = true;
+  stopQuestionTimer();
+
+  const elapsedSec = Math.max(0.1, (Date.now() - q.qStartedAt) / 1000);
+  const { item, kind, opts } = q.currentQuestion;
+  const picked = opts[idx];
+  const rightIdx = opts.indexOf(item);
+  const isCorrect = idx === rightIdx;
+
+  const btns = Array.from($("quiz-options").children);
+  btns.forEach(b => { b.disabled = true; });
+  btns[rightIdx].classList.add("is-correct");
+
+  if (isCorrect) {
+    q.correctCount += 1;
+    q.streak += 1;
+  } else {
+    btns[idx].classList.add("is-wrong");
+    q.streak = 0;
+  }
+
+  recordTermResult(item.t, isCorrect);
+  q.results.push({ item, kind, picked, isCorrect, elapsedSec });
+
+  $("quiz-correct").textContent = "Đúng: " + q.correctCount;
+  $("quiz-streak").textContent = "🔥 " + q.streak;
+
+  const panel = $("explain-panel");
+  panel.classList.remove("hidden", "ok", "bad");
+  panel.classList.add(isCorrect ? "ok" : "bad");
+  $("explain-status").textContent = isCorrect ? "Chính xác! Tuyệt vời 👏" : "Chưa đúng rồi, xem giải thích nhé:";
+  $("explain-term").textContent = item.t;
+  $("explain-vi").textContent = item.vi;
+  $("explain-def").textContent = item.d;
+
+  if (!isCorrect && picked) {
+    $("confused-box").classList.remove("hidden");
+    $("confused-term").textContent = picked.t;
+    $("confused-vi").textContent = picked.vi;
+    $("confused-def").textContent = picked.d;
+  } else {
+    $("confused-box").classList.add("hidden");
+  }
+
+  const nextBtn = $("btn-next");
+  nextBtn.textContent = q.index + 1 >= q.deck.length ? "Xem kết quả →" : "Câu tiếp →";
+  nextBtn.classList.remove("hidden");
+  nextBtn.focus();
+}
+
+function advanceQuestion() {
+  const q = state.quiz;
+  if (!q || !q.answered) return;
+  q.index += 1;
+  if (q.index < q.deck.length) {
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  stopQuestionTimer();
+  const q = state.quiz;
+  const total = q.deck.length;
+  const correct = q.correctCount;
+  const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+  const totalSec = q.results.reduce((acc, r) => acc + r.elapsedSec, 0);
+  const avgSec = total > 0 ? totalSec / total : 0;
+
+  // Save attempt to history
+  state.store.history.push({
+    ts: Date.now(),
+    correct,
+    total,
+    pct
+  });
+  if (state.store.history.length > 30) {
+    state.store.history = state.store.history.slice(-30);
+  }
+  saveStore();
+
+  state.lastRun = {
+    total,
+    correct,
+    pct,
+    totalSec,
+    avgSec,
+    results: q.results
+  };
+
+  renderResults();
+  showView("view-results");
+
+  if (pct === 100 && typeof window.confetti === "function" && !isReducedMotion()) {
+    window.confetti({
+      particleCount: 85,
+      spread: 70,
+      origin: { y: 0.62 },
+      colors: ["#006cb5", "#f7aa23", "#112870", "#22c55e", "#6ec1e4"]
+    });
+  }
+}
+
+// Results & Charts
+function getScoreMessage(pct) {
+  if (pct === 100) {
+    return {
+      comment: "Hoàn hảo 100%! Nganh nhớ hết sạch luôn rồi!",
+      note: "Quá đỉnh luôn em ơi, cứ giữ phong độ này đi thi là ăn trọn điểm! — Anh Lực Vũ"
+    };
+  }
+  if (pct >= 90) {
+    return {
+      comment: "Xuất sắc, Nganh giỏi quá!",
+      note: "Gần như tuyệt đối rồi, xem lại nhẹ mấy từ vừa vấp là tự tin 100% nhé! — Anh Lực Vũ"
+    };
+  }
+  if (pct >= 75) {
+    return {
+      comment: "Rất tốt! Nganh nắm bài khá chắc rồi đấy.",
+      note: "Nền tảng vững rồi, ôn thêm nhóm chủ đề màu cam là bứt phá ngay! — Anh Lực Vũ"
+    };
+  }
+  if (pct >= 60) {
+    return {
+      comment: "Khá ổn rồi, cố gắng thêm chút nữa nhé!",
+      note: "Bấm nút 'Ôn lại câu sai' để ghi nhớ ngay những từ vừa nhầm nha! — Anh Lực Vũ"
+    };
+  }
+  return {
+    comment: "Không sao hết, sai bây giờ để đi thi làm đúng!",
+    note: "Mới làm quen thôi mà, Nganh cứ ôn lại các câu sai từng bước là nhớ hết liền! — Anh Lực Vũ"
+  };
+}
+
+function getThemeColors() {
+  const cs = getComputedStyle(document.documentElement);
+  return {
+    ink: cs.getPropertyValue("--ink").trim() || "#10203a",
+    muted: cs.getPropertyValue("--muted").trim() || "#4b5e7a",
+    line: cs.getPropertyValue("--line").trim() || "#d6e4f0",
+    primary: cs.getPropertyValue("--primary").trim() || "#006cb5",
+    accent: cs.getPropertyValue("--accent").trim() || "#f7aa23",
+    warn: cs.getPropertyValue("--warn").trim() || "#d94c08",
+    ok: cs.getPropertyValue("--ok").trim() || "#15803d",
+    bad: cs.getPropertyValue("--bad").trim() || "#c81e1e"
+  };
+}
+
+function destroyCharts() {
+  ["donut", "topics", "history"].forEach(k => {
+    if (state.charts[k]) {
+      state.charts[k].destroy();
+      state.charts[k] = null;
+    }
+  });
+}
+
+function renderResults() {
+  const run = state.lastRun;
+  if (!run) return;
+
+  const wrongRows = run.results.filter(r => !r.isCorrect);
+  const { comment, note } = getScoreMessage(run.pct);
+
+  $("res-score-big").textContent = run.correct + "/" + run.total + " câu đúng";
+  $("res-score-pct").textContent = "Tỷ lệ chính xác: " + run.pct + "%";
+  $("res-encourage").textContent = comment;
+  $("res-signed-note").textContent = note;
+  $("donut-center-text").textContent = run.pct + "%";
+
+  $("res-avg-time").textContent = run.avgSec.toFixed(1) + " giây/câu";
+  $("res-total-time").textContent = Math.round(run.totalSec) + " giây";
+
+  // Top 5 longest terms
+  const slowSorted = run.results.slice().sort((a, b) => b.elapsedSec - a.elapsedSec).slice(0, 5);
+  const slowList = $("res-slow-list");
+  slowList.replaceChildren();
+  slowSorted.forEach(r => {
+    const li = document.createElement("li");
+    li.className = "slow-item";
+
+    const left = document.createElement("span");
+    left.className = "slow-term";
+    left.textContent = (r.isCorrect ? "✓ " : "✗ ") + r.item.t;
+
+    const right = document.createElement("span");
+    right.className = "slow-time";
+    right.textContent = r.elapsedSec.toFixed(1) + "s";
+
+    li.appendChild(left);
+    li.appendChild(right);
+    slowList.appendChild(li);
+  });
+
+  // Wrong terms review list, sorted by repeat misses across sessions descending
+  wrongRows.sort((a, b) => getTermStat(b.item.t).wrong - getTermStat(a.item.t).wrong);
+
+  $("res-wrong-count").textContent = wrongRows.length > 0 ? wrongRows.length + " câu sai" : "0 câu sai";
+  $("res-no-wrong").classList.toggle("hidden", wrongRows.length > 0);
+  $("btn-retry-wrong").classList.toggle("hidden", wrongRows.length === 0);
+
+  const revList = $("res-review-list");
+  revList.replaceChildren();
+  wrongRows.forEach(r => {
+    const stat = getTermStat(r.item.t);
+    const li = document.createElement("li");
+    li.className = "review-item" + (stat.wrong >= 2 ? " repeat-miss" : "");
+
+    const head = document.createElement("div");
+    head.className = "review-head";
+
+    const termEl = document.createElement("span");
+    termEl.className = "explain-term";
+    termEl.textContent = r.item.t;
+    head.appendChild(termEl);
+
+    if (stat.wrong >= 2) {
+      const badge = document.createElement("span");
+      badge.className = "repeat-badge";
+      badge.textContent = "Hay nhầm (" + stat.wrong + " lần)";
+      head.appendChild(badge);
+    }
+
+    const viEl = document.createElement("p");
+    viEl.className = "explain-vi";
+    viEl.textContent = r.item.vi;
+
+    const defEl = document.createElement("p");
+    defEl.className = "explain-def";
+    defEl.textContent = r.item.d;
+
+    li.appendChild(head);
+    li.appendChild(viEl);
+    li.appendChild(defEl);
+
+    if (r.picked) {
+      const conf = document.createElement("div");
+      conf.className = "confused-box";
+      const ct = document.createElement("p");
+      ct.className = "confused-title";
+      ct.textContent = "Đã chọn nhầm với: " + r.picked.t;
+      const cv = document.createElement("p");
+      cv.className = "explain-vi";
+      cv.textContent = r.picked.vi;
+      const cd = document.createElement("p");
+      cd.className = "explain-def";
+      cd.textContent = r.picked.d;
+      conf.appendChild(ct);
+      conf.appendChild(cv);
+      conf.appendChild(cd);
+      li.appendChild(conf);
+    }
+
+    revList.appendChild(li);
+  });
+
+  renderCharts(run);
+}
+
+function renderCharts(run) {
+  destroyCharts();
+  if (typeof window.Chart !== "function") return;
+
+  const c = getThemeColors();
+  const fontFamily = "'Be Vietnam Pro', system-ui, sans-serif";
+  const wrongCount = run.total - run.correct;
+
+  // 1. Donut Chart
+  state.charts.donut = new window.Chart($("chart-donut").getContext("2d"), {
+    type: "doughnut",
+    data: {
+      labels: ["Trả lời đúng", "Trả lời sai"],
+      datasets: [{
+        data: [run.correct, wrongCount],
+        backgroundColor: [c.ok, c.bad],
+        borderWidth: 2,
+        borderColor: isDarkMode() ? "#131e3d" : "#ffffff"
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: "68%",
+      animation: isReducedMotion() ? false : undefined,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          titleFont: { family: fontFamily, weight: "700" },
+          bodyFont: { family: fontFamily },
+          callbacks: {
+            label: ctx => ctx.label + ": " + ctx.parsed + " câu"
+          }
+        }
+      }
+    }
+  });
+
+  // 2. Horizontal Bar Chart by Topic Group (weakest first, < 60% warning color)
+  const groupStats = new Map();
+  run.results.forEach(r => {
+    const gId = r.item.g;
+    if (!groupStats.has(gId)) {
+      groupStats.set(gId, { gId, total: 0, correct: 0 });
+    }
+    const entry = groupStats.get(gId);
+    entry.total += 1;
+    if (r.isCorrect) entry.correct += 1;
+  });
+
+  const topicRows = Array.from(groupStats.values())
+    .map(e => ({
+      ...e,
+      pct: Math.round((e.correct / e.total) * 100),
+      short: GROUP_MAP[e.gId].short,
+      name: GROUP_MAP[e.gId].name
+    }))
+    .sort((a, b) => a.pct - b.pct || b.total - a.total);
+
+  const barHeight = Math.max(190, topicRows.length * 46 + 44);
+  $("topic-chart-box").style.height = barHeight + "px";
+
+  state.charts.topics = new window.Chart($("chart-topics").getContext("2d"), {
+    type: "bar",
+    data: {
+      labels: topicRows.map(r => r.short),
+      datasets: [{
+        label: "% đúng",
+        data: topicRows.map(r => r.pct),
+        backgroundColor: topicRows.map(r => r.pct < 60 ? c.warn : (r.pct >= 85 ? c.ok : c.primary)),
+        borderRadius: 8,
+        barThickness: 22
+      }]
+    },
+    options: {
+      indexAxis: "y",
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: isReducedMotion() ? false : undefined,
+      scales: {
+        x: {
+          min: 0,
+          max: 100,
+          grid: { color: c.line },
+          ticks: {
+            color: c.muted,
+            font: { family: fontFamily, size: 11 },
+            stepSize: 25,
+            callback: v => v + "%"
+          }
+        },
+        y: {
+          grid: { display: false },
+          ticks: {
+            color: c.ink,
+            font: { family: fontFamily, size: 12, weight: "600" }
+          }
+        }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          titleFont: { family: fontFamily, weight: "700" },
+          bodyFont: { family: fontFamily },
+          callbacks: {
+            title: items => topicRows[items[0].dataIndex].name,
+            label: ctx => {
+              const row = topicRows[ctx.dataIndex];
+              return "Đúng " + row.correct + "/" + row.total + " câu (" + row.pct + "%)";
+            }
+          }
+        }
+      }
+    }
+  });
+
+  // 3. History Line Chart
+  const hist = state.store.history;
+  $("history-count-note").textContent = hist.length + " lượt";
+
+  if (hist.length <= 1) {
+    $("history-empty").classList.remove("hidden");
+    $("history-chart-box").classList.add("hidden");
+  } else {
+    $("history-empty").classList.add("hidden");
+    $("history-chart-box").classList.remove("hidden");
+
+    state.charts.history = new window.Chart($("chart-history").getContext("2d"), {
+      type: "line",
+      data: {
+        labels: hist.map((_, idx) => "Lần " + (idx + 1)),
+        datasets: [{
+          label: "Điểm (%)",
+          data: hist.map(h => h.pct),
+          borderColor: c.primary,
+          backgroundColor: isDarkMode() ? "rgba(77, 178, 245, 0.16)" : "rgba(0, 108, 181, 0.12)",
+          pointBackgroundColor: c.accent,
+          pointBorderColor: c.primary,
+          pointBorderWidth: 2,
+          pointRadius: 5,
+          pointHoverRadius: 7,
+          tension: 0.28,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: isReducedMotion() ? false : undefined,
+        scales: {
+          y: {
+            min: 0,
+            max: 100,
+            grid: { color: c.line },
+            ticks: {
+              color: c.muted,
+              font: { family: fontFamily, size: 11 },
+              stepSize: 25,
+              callback: v => v + "%"
+            }
+          },
+          x: {
+            grid: { display: false },
+            ticks: {
+              color: c.muted,
+              font: { family: fontFamily, size: 11 },
+              maxRotation: 0,
+              autoSkip: true
+            }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            titleFont: { family: fontFamily, weight: "700" },
+            bodyFont: { family: fontFamily },
+            callbacks: {
+              label: ctx => {
+                const h = hist[ctx.dataIndex];
+                return h.pct + "% (" + h.correct + "/" + h.total + " câu)";
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+}
+
+// Progress Screen
+function populateProgressTopicSelect() {
+  const sel = $("prog-topic-filter");
+  sel.replaceChildren();
+  const allOpt = document.createElement("option");
+  allOpt.value = "all";
+  allOpt.textContent = "Tất cả chủ đề";
+  sel.appendChild(allOpt);
+
+  GROUPS.forEach(g => {
+    const opt = document.createElement("option");
+    opt.value = g.id;
+    opt.textContent = g.name;
+    sel.appendChild(opt);
+  });
+  sel.value = state.progressTopic;
+}
+
+function renderProgress() {
+  let mastered = 0;
+  let learning = 0;
+  let unlearned = 0;
+
+  TERMS.forEach(item => {
+    const st = getMasteryStatus(item.t);
+    if (st === "mastered") mastered++;
+    else if (st === "learning") learning++;
+    else unlearned++;
+  });
+
+  $("prog-total-title").textContent = "Đã thuộc " + mastered + "/56 từ";
+  $("prog-mastered-count").textContent = String(mastered);
+  $("prog-learning-count").textContent = String(learning);
+  $("prog-new-count").textContent = String(unlearned);
+  $("prog-mastery-fill").style.width = Math.round((mastered / TERMS.length) * 100) + "%";
+
+  const statusLabel = {
+    new: "Chưa học",
+    learning: "Đang học",
+    mastered: "Đã thuộc"
+  };
+
+  const grid = $("prog-grid");
+  grid.replaceChildren();
+
+  const filtered = TERMS.filter(item => {
+    const st = getMasteryStatus(item.t);
+    const matchStatus = state.progressFilter === "all" || st === state.progressFilter;
+    const matchTopic = state.progressTopic === "all" || item.g === state.progressTopic;
+    return matchStatus && matchTopic;
+  });
+
+  filtered.forEach(item => {
+    const st = getMasteryStatus(item.t);
+    const stat = getTermStat(item.t);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "term-tile state-" + st;
+
+    const title = document.createElement("span");
+    title.className = "tile-name";
+    title.textContent = item.t;
+
+    const foot = document.createElement("div");
+    foot.className = "tile-foot";
+
+    const grp = document.createElement("span");
+    grp.textContent = GROUP_MAP[item.g].short;
+
+    const badge = document.createElement("span");
+    badge.textContent = st === "new" ? statusLabel.new : (Math.min(stat.streak, 3) + "/3");
+
+    foot.appendChild(grp);
+    foot.appendChild(badge);
+    btn.appendChild(title);
+    btn.appendChild(foot);
+
+    btn.onclick = () => showTermDetailModal(item);
+    grid.appendChild(btn);
+  });
+
+  if (filtered.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "muted-note";
+    empty.style.gridColumn = "1 / -1";
+    empty.textContent = "Không có từ nào phù hợp với bộ lọc hiện tại.";
+    grid.appendChild(empty);
+  }
+}
+
+function showTermDetailModal(item) {
+  const stat = getTermStat(item.t);
+  const st = getMasteryStatus(item.t);
+  const acc = stat.seen > 0 ? Math.round((stat.correct / stat.seen) * 100) + "%" : "—";
+  const stMap = { new: "Chưa học", learning: "Đang học", mastered: "Đã thuộc" };
+
+  const viP = document.createElement("p");
+  viP.className = "explain-vi";
+  viP.style.marginTop = "0";
+  viP.textContent = item.vi;
+
+  const defP = document.createElement("p");
+  defP.style.margin = "0 0 12px";
+  defP.textContent = item.d;
+
+  const metaP = document.createElement("p");
+  metaP.className = "muted-note";
+  metaP.style.margin = "0";
+  metaP.textContent =
+    "Chủ đề: " + GROUP_MAP[item.g].name +
+    " • Trạng thái: " + stMap[st] +
+    " • Đã gặp: " + stat.seen + " lần" +
+    " • Chính xác: " + acc +
+    " • Chuỗi đúng: " + stat.streak + "/3";
+
+  openModal({
+    title: item.t,
+    bodyNodes: [viP, defP, metaP],
+    actions: [{ label: "Đóng", className: "btn btn-primary btn-sm" }]
+  });
+}
+
+// Event Bindings
+function bindEvents() {
+  document.querySelectorAll(".mode-btn").forEach(btn => {
+    btn.onclick = () => {
+      state.mode = btn.dataset.mode;
+      document.querySelectorAll(".mode-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    };
+  });
+
+  document.querySelectorAll(".count-btn").forEach(btn => {
+    btn.onclick = () => {
+      state.countChoice = btn.dataset.count;
+      document.querySelectorAll(".count-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    };
+  });
+
+  $("btn-toggle-all-topics").onclick = () => {
+    if (state.selectedGroups.size === GROUPS.length) {
+      state.selectedGroups.clear();
+    } else {
+      state.selectedGroups = new Set(GROUPS.map(g => g.id));
+    }
+    renderTopicChips();
+    updateStartStats();
+  };
+
+  $("btn-start").onclick = startNormalQuiz;
+  $("btn-weak").onclick = startWeakWordsQuiz;
+  $("btn-prog-weak").onclick = startWeakWordsQuiz;
+
+  const openProgress = () => {
+    renderProgress();
+    showView("view-progress");
+  };
+  $("btn-start-progress").onclick = openProgress;
+  $("btn-open-progress").onclick = openProgress;
+  $("btn-res-progress").onclick = openProgress;
+
+  $("btn-prog-back").onclick = () => {
+    updateStartStats();
+    showView("view-start");
+  };
+
+  $("btn-next").onclick = advanceQuestion;
+
+  $("btn-quit").onclick = () => {
+    confirmModal({
+      title: "Thoát bài kiểm tra?",
+      message: "Nganh muốn dừng lượt này và quay lại màn hình chính không?",
+      confirmLabel: "Thoát",
+      confirmClass: "btn btn-danger btn-sm",
+      onConfirm: () => {
+        stopQuestionTimer();
+        state.quiz = null;
+        updateStartStats();
+        showView("view-start");
+      }
+    });
+  };
+
+  $("btn-retry-wrong").onclick = () => {
+    if (!state.lastRun) return;
+    const wrongItems = state.lastRun.results.filter(r => !r.isCorrect).map(r => r.item);
+    if (wrongItems.length > 0) {
+      startQuiz(wrongItems, { isRetryMode: true });
+    }
+  };
+
+  $("btn-new-quiz").onclick = () => {
+    updateStartStats();
+    showView("view-start");
+  };
+
+  document.querySelectorAll(".filter-pill").forEach(btn => {
+    btn.onclick = () => {
+      state.progressFilter = btn.dataset.filter;
+      document.querySelectorAll(".filter-pill").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      renderProgress();
+    };
+  });
+
+  $("prog-topic-filter").onchange = e => {
+    state.progressTopic = e.target.value;
+    renderProgress();
+  };
+
+  $("btn-reset-progress").onclick = () => {
+    confirmModal({
+      title: "Xóa toàn bộ tiến độ?",
+      message: "Tất cả lịch sử làm bài và thống kê ghi nhớ 56 từ sẽ được đặt lại về ban đầu.",
+      confirmLabel: "Xóa tiến độ",
+      confirmClass: "btn btn-danger btn-sm",
+      onConfirm: () => {
+        state.store = defaultStore();
+        saveStore();
+        renderProgress();
+        updateStartStats();
+      }
+    });
+  };
+
+  $("modal-backdrop").onclick = e => {
+    if (e.target === $("modal-backdrop")) closeModal();
+  };
+
+  document.addEventListener("keydown", e => {
+    if (!$("modal-backdrop").classList.contains("hidden")) {
+      if (e.key === "Escape") closeModal();
+      return;
+    }
+    if ($("view-quiz").classList.contains("hidden") || !state.quiz) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    if (e.key === "Escape") {
+      $("btn-quit").click();
+      return;
+    }
+
+    if (e.key === "Enter" && state.quiz.answered) {
+      e.preventDefault();
+      advanceQuestion();
+      return;
+    }
+
+    if (!state.quiz.answered && e.key.length === 1) {
+      const idx = "abcd1234".indexOf(e.key.toLowerCase());
+      if (idx >= 0) {
+        selectAnswer(idx % 4);
+      }
+    }
+  });
+
+  if (window.matchMedia) {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) {
+      mq.addEventListener("change", () => {
+        if (!$("view-results").classList.contains("hidden") && state.lastRun) {
+          renderCharts(state.lastRun);
+        }
+      });
+    }
+  }
+}
+
+function init() {
+  state.store = loadStore();
+  renderTopicChips();
+  updateStartStats();
+  populateProgressTopicSelect();
+  bindEvents();
+}
+
+init();
+</script>
+</body>
+</html>
