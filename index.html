@@ -485,6 +485,18 @@
   .exam-note { margin-top: 8px; padding: 6px 12px; border-radius: 99px; display: inline-block; font-weight: 700; font-size: 14px; background: var(--navy-soft); color: var(--navy-ink); }
   .skip-line { margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
 
+  .seg-grid.cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seg-grid.cols-5 > :last-child { grid-column: span 2; }
+  @media (min-width: 540px) { .seg-grid.cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .pair-tip { margin-top: 12px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--surface); border: 1.5px solid var(--navy); box-shadow: inset 4px 0 0 var(--red); font-size: 15px; }
+  .pair-tip-title { font-weight: 800; color: var(--navy-ink); margin-bottom: 4px; }
+  .pairs-list { display: grid; gap: 14px; }
+  .pair-title { margin: 0; font-size: 19px; font-weight: 800; color: var(--navy-ink); line-height: 1.3; }
+  .pair-card .pair-tip { margin-top: 10px; background: var(--surface-2); }
+  .pair-members { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+  .pair-members li { padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--line); }
+  .pair-practice { width: 100%; margin-top: 12px; }
+
   /* ---------- Results ---------- */
   .score-hero { display: grid; gap: 18px; align-items: center; grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 560px) { .score-hero { grid-template-columns: minmax(0, 1fr) 190px; } }
@@ -583,6 +595,7 @@
                 <span class="badge-pill" id="weak-count-badge">56</span>
               </button>
               <button type="button" id="btn-open-progress" class="btn btn-hero">Tiến độ 56 từ</button>
+              <button type="button" id="btn-open-pairs" class="btn btn-hero">Cặp dễ nhầm</button>
             </div>
           </div>
           <svg class="sheet" viewBox="0 0 190 230" aria-hidden="true">
@@ -619,10 +632,11 @@
         </div>
 
         <p class="set-label extra"><b>Bộ học thêm</b> Anh soạn dựa trên file gốc, để học kỹ hơn</p>
-        <div class="seg-grid cols-4" role="group" aria-label="Bộ học thêm">
+        <div class="seg-grid cols-5" role="group" aria-label="Bộ học thêm">
           <button type="button" class="choice-btn mode-btn" data-mode="vi2t" aria-pressed="false">Nghĩa Việt → Từ<small>Cho nghĩa tiếng Việt, chọn từ</small></button>
           <button type="button" class="choice-btn mode-btn" data-mode="cloze" aria-pressed="false">Điền vào câu<small>Chọn từ hợp với câu ví dụ</small></button>
           <button type="button" class="choice-btn mode-btn" data-mode="type" aria-pressed="false">Gõ từ<small>Tự gõ lại từ tiếng Anh</small></button>
+          <button type="button" class="choice-btn mode-btn" data-mode="pairs" aria-pressed="false">Cặp dễ nhầm<small>Phân biệt các từ giống nhau</small></button>
           <button type="button" class="choice-btn mode-btn" data-mode="all" aria-pressed="false">Thi thử<small>Trộn đủ 5 dạng như đi thi</small></button>
         </div>
 
@@ -635,6 +649,7 @@
               <li><b>Nghĩa Việt → Từ</b>: nhìn nghĩa tiếng Việt, nhớ ra từ tiếng Anh.</li>
               <li><b>Điền vào câu</b>: mỗi từ có một câu ví dụ trong tình huống Logistics, chọn từ điền vào chỗ trống để biết từ đó dùng thế nào.</li>
               <li><b>Gõ từ</b>: tự gõ lại từ, không có đáp án để chọn. Khó nhất nhưng nhớ lâu nhất. Gõ viết tắt (CIF, ULD) cũng được, sai một chữ cái vẫn tính đúng.</li>
+              <li><b>Cặp dễ nhầm</b>: những từ hay lẫn với nhau (CIF và CIP, FOB và FAS, Semi-trailer và Articulated Vehicle…) được hỏi chung, đáp án chỉ gồm các từ trong cặp, kèm mẹo phân biệt. Có trang riêng để đọc trước tất cả các cặp.</li>
               <li><b>Thi thử</b>: trộn cả 5 dạng, giống lúc đi thi.</li>
             </ul>
             <p><b>Gợi ý lộ trình:</b> Định nghĩa → Từ cho đến khi được trên 80% → Điền vào câu → Gõ từ → Thi thử. Mỗi ngày bấm <b>Ôn hôm nay</b> ở đầu trang: app tự chọn những từ đến hạn ôn, từ nào nhớ rồi thì giãn ra vài ngày mới hỏi lại.</p>
@@ -734,6 +749,10 @@
           <div class="term-row ex-row">
             <p class="explain-ex" id="explain-ex"></p>
             <button type="button" class="speak-btn" id="speak-ex" aria-label="Nghe câu ví dụ" title="Nghe câu ví dụ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.6 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          </div>
+          <div class="pair-tip hidden" id="pair-tip">
+            <p class="pair-tip-title" id="pair-tip-title"></p>
+            <p id="pair-tip-text"></p>
           </div>
           <div class="confused-box hidden" id="confused-box">
             <p class="confused-title">Từ Nganh vừa chọn nhầm:</p>
@@ -842,6 +861,22 @@
       </div>
     </section>
 
+    <!-- CONFUSABLE PAIRS SCREEN -->
+    <section id="view-pairs" class="view hidden">
+      <div class="card">
+        <div class="progress-header">
+          <div>
+            <p class="muted-note" style="margin:0 0 2px">Bộ học thêm</p>
+            <h2 class="modal-title" style="margin:0;font-size:1.35rem">Cặp từ dễ nhầm</h2>
+          </div>
+          <button type="button" id="btn-pairs-back" class="btn btn-ghost btn-sm">← Trang chủ</button>
+        </div>
+        <p>Những nhóm từ hay bị lẫn với nhau. Đọc mẹo phân biệt, bấm loa để nghe, rồi bấm <b>Luyện</b> để làm thử ngay cặp đó: đáp án chỉ gồm các từ trong cặp.</p>
+        <button type="button" id="btn-pairs-all" class="btn btn-accent" style="width:100%;margin-top:14px">Luyện tất cả các cặp</button>
+      </div>
+      <div class="pairs-list" id="pairs-list"></div>
+    </section>
+
     <!-- PROGRESS SCREEN -->
     <section id="view-progress" class="view hidden">
       <div class="card">
@@ -930,10 +965,10 @@ const TERMS = [
   { t: "Bargain", d: "The process of negotiating by making offers and counteroffers in order to reach an agreement.", g: "neg", vi: "Mặc cả / thương lượng giá", ex: "The buyer tried to {bargain} for a lower price by offering to pay in cash." },
   { t: "BATNA (Best Alternative to a Negotiated Agreement)", d: "The best course of action a party can take if negotiations fail and no agreement is reached.", g: "neg", vi: "Phương án thay thế tốt nhất", ex: "Before the meeting, she prepared her {BATNA}: if this supplier says no, she can buy from a supplier in Thailand." },
   { t: "CFR (Cost and Freight)", d: "An Incoterm where the seller pays transportation costs to the destination port, but risk transfers to the buyer once the goods are loaded onto the vessel.", g: "inco", vi: "CFR — Người bán trả cước đến cảng đích; rủi ro chuyển khi lên tàu", ex: "The price is {CFR} Hai Phong, so the seller pays the sea freight, but the buyer should buy insurance for the voyage." },
-  { t: "CIF (Cost, Insurance and Freight)", d: "An Incoterm where the seller pays for transportation and insurance to the destination port, while risk transfers when goods are loaded onto the vessel.", g: "inco", vi: "CIF — Người bán trả cước & bảo hiểm; rủi ro chuyển khi lên tàu", ex: "The price is quoted {CIF} Singapore, so the seller pays the sea freight and must also buy marine insurance." },
+  { t: "CIF (Cost, Insurance and Freight)", d: "An Incoterm where the seller pays for transportation and insurance to the destination port, while risk transfers when goods are loaded onto the vessel.", g: "inco", vi: "CIF — Người bán trả cước & bảo hiểm; rủi ro chuyển khi lên tàu", ex: "The price is quoted {CIF} Singapore: the seller pays the sea freight and marine insurance, and the risk passes once the goods are loaded on the vessel." },
   { t: "CIP (Carriage and Insurance Paid To)", d: "An Incoterm where the seller pays for carriage and insurance to a named destination, but risk transfers when the goods are handed to the first carrier.", g: "inco", vi: "CIP — Người bán trả cước & bảo hiểm; rủi ro chuyển ở người vận chuyển đầu", ex: "The laptops were sold {CIP} Hanoi Airport, so the seller paid the air freight and the cargo insurance." },
   { t: "Compensation", d: "Money or benefits provided to offset a loss, damage, or inconvenience suffered by another party.", g: "neg", vi: "Bồi thường thiệt hại", ex: "The carrier paid {compensation} to the shipper for the damaged cartons." },
-  { t: "CPT (Carriage Paid To)", d: "An Incoterm where the seller pays transportation costs to a named destination, but risk transfers when the goods are handed over to the first carrier.", g: "inco", vi: "CPT — Người bán trả cước tới đích; rủi ro chuyển ở người vận chuyển đầu", ex: "Under {CPT} Da Nang, the seller pays the trucking to Da Nang, but the buyer bears the risk from the first carrier onward." },
+  { t: "CPT (Carriage Paid To)", d: "An Incoterm where the seller pays transportation costs to a named destination, but risk transfers when the goods are handed over to the first carrier.", g: "inco", vi: "CPT — Người bán trả cước tới đích; rủi ro chuyển ở người vận chuyển đầu", ex: "Under {CPT} Da Nang, the seller pays the trucking to Da Nang but buys no insurance; the buyer bears the risk from the first carrier onward." },
   { t: "DAP (Delivered At Place)", d: "An Incoterm where the seller bears all costs and risks until the goods arrive at the agreed destination, ready for unloading.", g: "inco", vi: "DAP — Người bán chịu chi phí & rủi ro tới nơi đến (chưa dỡ hàng)", ex: "Under {DAP}, the truck arrives at the buyer's warehouse, and the buyer unloads the goods and clears them for import." },
   { t: "DDP (Delivered Duty Paid)", d: "An Incoterm where the seller bears all costs, risks, duties, and taxes until the goods reach the buyer’s location.", g: "inco", vi: "DDP — Người bán chịu mọi chi phí, rủi ro & thuế nhập khẩu", ex: "The customer wanted a {DDP} price, so the seller had to pay the import duties and taxes in Vietnam." },
   { t: "Dispute", d: "A disagreement or conflict between parties regarding rights, obligations, or interests.", g: "neg", vi: "Tranh chấp hợp đồng", ex: "The two companies settled the {dispute} about late delivery through arbitration." },
@@ -966,7 +1001,7 @@ const TERMS = [
   { t: "Semi-trailer", d: "Trailer partly supported by the tractor unit; standard configuration for most heavy trucks.", g: "road", vi: "Sơ-mi rơ-moóc", ex: "The tractor unit dropped one {semi-trailer} at the warehouse and picked up another." },
   { t: "Demountable Body", d: "Detachable truck body that can be lifted off using jacks to improve fleet flexibility.", g: "road", vi: "Thùng xe tháo rời", ex: "The store uses a {demountable body}, so the driver can leave the box on its legs and drive away." },
   { t: "Swap-body", d: "Intermodal detachable unit compatible with both road and rail systems.", g: "air_inter", vi: "Thùng hoán đổi đa phương thức", ex: "The {swap-body} was lifted from the truck onto a rail wagon for the long-distance leg." },
-  { t: "Container Truck", d: "Vehicle designed to carry standardized ISO containers for intermodal transport.", g: "road", vi: "Xe đầu kéo container", ex: "A {container truck} picked up the 40-foot box from the port." },
+  { t: "Container Truck", d: "Vehicle designed to carry standardized ISO containers for intermodal transport.", g: "road", vi: "Xe đầu kéo container", ex: "A {container truck} carried the 40-foot box by road from the port to the factory." },
   { t: "Flat-rack Container", d: "Container without side walls, ideal for oversized cargo like machinery or vehicles.", g: "air_inter", vi: "Container sàn phẳng không vách", ex: "The yacht was too wide for a normal box, so it was shipped on a {flat-rack container}." },
   { t: "Tanker Ship", d: "Vessel designed to transport bulk liquids such as crude oil, LNG, or chemicals.", g: "sea", vi: "Tàu chở dầu / chất lỏng", ex: "A {tanker ship} carried two million barrels of crude oil from the Middle East." },
   { t: "Bulk Carrier", d: "Ship carrying unpackaged bulk commodities such as coal, ore, or grain.", g: "sea", vi: "Tàu chở hàng rời", ex: "The {bulk carrier} loaded 60,000 tonnes of coal at the port." },
@@ -984,6 +1019,65 @@ const TERMS = [
   { t: "Intermodal Transport", d: "Movement of goods using multiple modes (road, rail, sea, air) without handling the cargo itself.", g: "air_inter", vi: "Vận tải đa phương thức", ex: "The container went by truck, rail and ship without the goods ever being unpacked; this is {intermodal transport}." },
   { t: "Freight Forwarder", d: "Company arranging transport, documentation, and customs for international shipments across different modes.", g: "air_inter", vi: "Công ty giao nhận vận tải", ex: "We hired a {freight forwarder} to book the ship, prepare the documents and clear customs." }
 ];
+
+// Groups of terms that are easy to mix up, with a plain-Vietnamese tip on how to tell them apart.
+// Tips only restate differences that are in the original definitions.
+const PAIRS = [
+  { terms: ["CFR (Cost and Freight)", "CIF (Cost, Insurance and Freight)"], tip: "Giống nhau: người bán trả cước tới cảng đích, rủi ro chuyển cho người mua khi hàng lên tàu. Khác nhau ở chữ I = Insurance: CIF thì người bán mua thêm bảo hiểm, CFR thì không." },
+  { terms: ["CPT (Carriage Paid To)", "CIP (Carriage and Insurance Paid To)"], tip: "Giống nhau: người bán trả cước tới nơi đến được chỉ định, rủi ro chuyển khi giao hàng cho người vận chuyển đầu tiên. Khác nhau ở chữ I = Insurance: CIP có thêm bảo hiểm, CPT thì không." },
+  { terms: ["CIF (Cost, Insurance and Freight)", "CIP (Carriage and Insurance Paid To)"], tip: "Cả hai đều có bảo hiểm. CIF nói về cảng đích (destination port), rủi ro chuyển khi hàng lên tàu (vessel). CIP nói về nơi đến được chỉ định (named destination), rủi ro chuyển khi giao cho người vận chuyển đầu tiên (first carrier)." },
+  { terms: ["FAS (Free Alongside Ship)", "FOB (Free On Board)"], tip: "FAS: người bán đặt hàng dọc mạn tàu (alongside), từ đó người mua chịu chi phí và rủi ro. FOB: người bán bốc hàng lên tàu (on board), rủi ro chuyển khi hàng đã nằm trên tàu." },
+  { terms: ["EXW (Ex Works)", "FCA (Free Carrier)"], tip: "EXW: người bán chỉ để hàng sẵn tại cơ sở của mình, người mua lo hết vận chuyển và rủi ro từ đó. FCA: người bán giao hàng cho người vận chuyển do người mua chỉ định và làm luôn thủ tục xuất khẩu." },
+  { terms: ["DAP (Delivered At Place)", "DPU (Delivered at Place Unloaded)", "DDP (Delivered Duty Paid)"], tip: "Cả ba đều giao tới nơi đến. DAP: hàng tới nơi, sẵn sàng để dỡ (người bán không dỡ). DPU: người bán dỡ hàng luôn (U = Unloaded). DDP: người bán chịu cả thuế và lệ phí (Duty Paid)." },
+  { terms: ["Incoterms", "Terms and Conditions"], tip: "Incoterms: bộ quy tắc chung do Phòng Thương mại Quốc tế (ICC) ban hành về trách nhiệm, chi phí, rủi ro giữa người mua và người bán. Terms and Conditions: các quy định, quyền và nghĩa vụ riêng của một hợp đồng cụ thể." },
+  { terms: ["Bargain", "Negotiate"], kinds: ["d2t", "t2d"], tip: "Bargain: mặc cả, đưa giá và trả giá qua lại (offers and counteroffers). Negotiate: bàn bạc các điều khoản và điều kiện để đi tới thỏa thuận mà hai bên cùng chấp nhận." },
+  { terms: ["BATNA (Best Alternative to a Negotiated Agreement)", "Win-win"], tip: "BATNA: phương án dự phòng tốt nhất khi đàm phán thất bại. Win-win: kết quả đàm phán mà tất cả các bên đều có lợi." },
+  { terms: ["Compensation", "Warranty"], tip: "Compensation: tiền hoặc lợi ích bù cho thiệt hại đã xảy ra. Warranty: lời cam kết sản phẩm đạt tiêu chuẩn, có lỗi thì sửa hoặc đổi." },
+  { terms: ["SOW (Scope of Work)", "Terms and Conditions"], tip: "SOW: một phần của hợp đồng, liệt kê cụ thể công việc, sản phẩm bàn giao, trách nhiệm và mục tiêu. Terms and Conditions: các quy tắc, quyền và nghĩa vụ chung điều chỉnh cả hợp đồng." },
+  { terms: ["Light Load", "High Cube Factor", "Heavy Load"], tip: "Light Load: loại hàng nhẹ mà cồng kềnh. High Cube Factor: là một tỷ lệ (thể tích lớn so với trọng lượng), cho biết cần thùng xe rộng. Heavy Load: hàng đặc và nặng, phải chú ý giới hạn tải trọng trục." },
+  { terms: ["Mixed Load", "Diminishing Load Scenario"], tip: "Mixed Load: hàng nặng và hàng nhẹ đi chung một xe. Diminishing Load Scenario: tình huống khi dỡ bớt hàng làm thay đổi phân bố tải, có thể làm quá tải một trục." },
+  { terms: ["Curtain-sided Truck", "Tilt Truck"], tip: "Curtain-sided Truck: hai bên là rèm bạt kéo trượt, bốc hàng từ hông rất nhanh. Tilt Truck: bạt phủ trên khung, hay dùng chở hàng quá cảnh hải quan theo TIR." },
+  { terms: ["Platform / Flatbed Truck", "Low Loader"], tip: "Flatbed Truck: sàn phẳng để hở, chở hàng quá khổ hoặc chịu được thời tiết, thường phải chằng dây, phủ bạt. Low Loader: sàn rất thấp, chở máy móc nặng hoặc thiết bị quá khổ." },
+  { terms: ["Articulated Vehicle", "Semi-trailer", "Draw-bar Trailer"], tip: "Semi-trailer: rơ-moóc tựa một phần lên đầu kéo. Articulated Vehicle: cả tổ hợp đầu kéo cộng sơ-mi rơ-moóc. Draw-bar Trailer: rơ-moóc tự đỡ trọng lượng của nó, nối với xe tải thùng bằng thanh kéo." },
+  { terms: ["Demountable Body", "Swap-body"], tip: "Demountable Body: thùng xe nhấc ra bằng chân chống, giúp đội xe linh hoạt. Swap-body: thùng tháo rời dùng được cả trên đường bộ lẫn đường sắt (đa phương thức)." },
+  { terms: ["Road Tanker", "Tank Wagon", "Tanker Ship"], tip: "Cùng chở chất lỏng, khác phương tiện: Road Tanker là xe bồn đường bộ, Tank Wagon là toa bồn đường sắt, Tanker Ship là tàu biển." },
+  { terms: ["Bulk Carrier", "Tanker Ship", "LNG Vessel"], tip: "Bulk Carrier: hàng rời khô không đóng gói như than, quặng, ngũ cốc. Tanker Ship: hàng lỏng như dầu thô, hóa chất. LNG Vessel: tàu chuyên dụng chở khí tự nhiên hóa lỏng ở nhiệt độ rất thấp." },
+  { terms: ["Flat Wagon", "Box Wagon", "Hopper Wagon"], tip: "Đều là toa xe lửa. Flat Wagon: sàn hở, chở container hoặc thiết bị nặng. Box Wagon: toa kín, che mưa cho hàng bách hóa. Hopper Wagon: xả hàng rời qua cửa ở đáy." },
+  { terms: ["Tipper Truck (Dump Truck)", "Hopper Wagon"], tip: "Cùng đổ hàng rời. Tipper Truck: xe tải nghiêng thùng để đổ (đường bộ). Hopper Wagon: toa tàu mở cửa đáy để xả (đường sắt)." },
+  { terms: ["Flat Wagon", "Flat-rack Container"], tip: "Flat Wagon: toa xe lửa sàn hở. Flat-rack Container: container không có vách hai bên, dùng cho hàng quá khổ như máy móc, xe cộ." },
+  { terms: ["Container Ship", "Ro-Ro Ship (Roll-on/Roll-off)"], tip: "Container Ship: chở container tiêu chuẩn ISO. Ro-Ro Ship: chở hàng có bánh (ô tô, xe tải, rơ-moóc) tự lăn lên tàu qua cầu dẫn." },
+  { terms: ["Container Ship", "Container Truck"], tip: "Cùng chở container ISO. Container Ship là tàu biển, xương sống của vận tải quốc tế. Container Truck là xe tải đường bộ." },
+  { terms: ["Air Freighter", "Unit Load Device (ULD)"], tip: "Air Freighter: máy bay chỉ chở hàng, không chở khách. ULD: container hoặc pallet tiêu chuẩn để xếp hàng vào máy bay." },
+  { terms: ["Intermodal Transport", "Freight Forwarder"], tip: "Intermodal Transport: cách vận chuyển dùng nhiều phương thức mà không dỡ hàng ra khỏi thùng. Freight Forwarder: công ty sắp xếp vận chuyển, chứng từ và hải quan cho lô hàng." }
+];
+const TERM_MAP = Object.fromEntries(TERMS.map(x => [x.t, x]));
+const PAIR_KINDS = ["d2t", "t2d", "cloze"];
+
+function shortName(term) {
+  return term.replace(/\s*\(.*\)$/, "");
+}
+
+function pairTitle(pair) {
+  return pair.terms.map(shortName).join(" vs ");
+}
+
+// Each question in a pair only offers that pair's terms, so she must tell them apart.
+function pairPlan(pairs, limit, kindsPerTerm) {
+  const plan = [];
+  for (const pair of shuffle(pairs)) {
+    if (limit && plan.length >= limit) break;
+    const qs = [];
+    pair.terms.forEach(t => {
+      const item = TERM_MAP[t];
+      // Some pairs are interchangeable inside a sentence, so they skip the fill-in-the-blank type
+      const kinds = pair.kinds || PAIR_KINDS;
+      if (kindsPerTerm) (pair.kinds || kindsPerTerm).forEach(kind => qs.push({ item, pair, kind }));
+      else qs.push({ item, pair, kind: kinds[Math.floor(Math.random() * kinds.length)] });
+    });
+    plan.push(...shuffle(qs));
+  }
+  return plan;
+}
 
 const STORAGE_KEY = "nganh_logistics_quiz_v1";
 const LETTERS = "ABCD";
@@ -1223,7 +1317,7 @@ function showView(viewId) {
   if (viewId !== "view-results" && typeof window.confetti === "function" && typeof window.confetti.reset === "function") {
     window.confetti.reset();
   }
-  ["view-start", "view-quiz", "view-results", "view-progress"].forEach(id => {
+  ["view-start", "view-quiz", "view-results", "view-progress", "view-pairs"].forEach(id => {
     $(id).classList.toggle("hidden", id !== viewId);
   });
   window.scrollTo({ top: 0, behavior: isReducedMotion() ? "auto" : "smooth" });
@@ -1348,7 +1442,8 @@ function startQuestionTimer() {
 }
 
 function startQuiz(items, options = {}) {
-  const deck = shuffle(items);
+  const plan = options.plan || null;
+  const deck = plan ? plan.map(x => x.item) : shuffle(items);
   if (deck.length === 0) return;
 
   state.quiz = {
@@ -1362,7 +1457,8 @@ function startQuiz(items, options = {}) {
     results: [],
     isWeakMode: Boolean(options.isWeakMode),
     isRetryMode: Boolean(options.isRetryMode),
-    exam: false
+    exam: false,
+    plan
   };
 
   // Exam room: one countdown for the whole run, no feedback until the end
@@ -1414,7 +1510,7 @@ function endExam(reason) {
   stopQuestionTimer();
   const from = q.answered ? q.index + 1 : q.index;
   for (let i = from; i < q.deck.length; i++) {
-    const kind = i === q.index && q.currentQuestion ? q.currentQuestion.kind : pickKind();
+    const kind = i === q.index && q.currentQuestion ? q.currentQuestion.kind : q.plan ? q.plan[i].kind : pickKind();
     q.results.push({ item: q.deck[i], kind, picked: null, isCorrect: false, elapsedSec: 0, skipped: true });
   }
   finishQuiz();
@@ -1423,6 +1519,12 @@ function endExam(reason) {
 function startNormalQuiz() {
   if (state.selectedGroups.size === 0) {
     $("topic-error").classList.remove("hidden");
+    return;
+  }
+  if (state.mode === "pairs") {
+    const pairs = PAIRS.filter(p => p.terms.some(t => state.selectedGroups.has(TERM_MAP[t].g)));
+    const plan = pairPlan(pairs, state.countChoice === "all" ? 0 : Number(state.countChoice));
+    startQuiz(null, { plan, allowExam: true });
     return;
   }
   const pool = shuffle(TERMS.filter(item => state.selectedGroups.has(item.g)));
@@ -1467,6 +1569,7 @@ const KIND_PROMPT = {
 function pickKind() {
   if (state.mode === "mix") return Math.random() < 0.5 ? "d2t" : "t2d";
   if (state.mode === "all") return KINDS_ALL[Math.floor(Math.random() * KINDS_ALL.length)];
+  if (state.mode === "pairs") return PAIR_KINDS[Math.floor(Math.random() * PAIR_KINDS.length)];
   return state.mode;
 }
 
@@ -1543,12 +1646,14 @@ function fillExample(el, item) {
 function renderQuestion() {
   const q = state.quiz;
   const item = q.deck[q.index];
-  const kind = pickKind();
-  const opts = kind === "type" ? [] : buildOptions(item);
+  const planned = q.plan ? q.plan[q.index] : null;
+  const pair = planned && planned.pair;
+  const kind = planned ? planned.kind : pickKind();
+  const opts = kind === "type" ? [] : pair ? shuffle(pair.terms.map(t => TERM_MAP[t])) : buildOptions(item);
 
   q.answered = false;
   q.qStartedAt = Date.now();
-  q.currentQuestion = { item, kind, opts };
+  q.currentQuestion = { item, kind, opts, pair };
 
   const pct = Math.round((q.index / q.deck.length) * 100);
   $("quiz-pos").textContent = "Câu " + (q.index + 1) + "/" + q.deck.length;
@@ -1562,7 +1667,7 @@ function renderQuestion() {
     ? "Ôn lại câu sai · " + KIND_LABEL[kind]
     : q.isWeakMode
       ? "Ôn hôm nay · " + KIND_LABEL[kind]
-      : KIND_LABEL[kind];
+      : pair ? "Cặp dễ nhầm · " + KIND_LABEL[kind] : KIND_LABEL[kind];
 
   $("quiz-label").textContent = KIND_PROMPT[kind];
   const qEl = $("quiz-question");
@@ -1615,7 +1720,7 @@ function renderQuestion() {
 
 function selectAnswer(idx) {
   const q = state.quiz;
-  if (!q || q.answered || q.currentQuestion.kind === "type") return;
+  if (!q || q.answered || q.currentQuestion.kind === "type" || idx >= q.currentQuestion.opts.length) return;
   q.answered = true;
   stopQuestionTimer();
 
@@ -1705,7 +1810,7 @@ function finishAnswer({ isCorrect, picked, typed, status, burstEl }) {
   }
 
   recordTermResult(item.t, isCorrect);
-  q.results.push({ item, kind, picked, typed, hinted: Boolean(q.hinted), isCorrect, elapsedSec });
+  q.results.push({ item, kind, picked, typed, hinted: Boolean(q.hinted), isCorrect, elapsedSec, pair: q.currentQuestion.pair || null });
 
   if (q.exam) {
     // No feedback in the exam room: move on after a short beat
@@ -1730,6 +1835,13 @@ function finishAnswer({ isCorrect, picked, typed, status, burstEl }) {
   $("explain-vi").textContent = item.vi;
   $("explain-def").textContent = item.d;
   fillExample($("explain-ex"), item);
+  const pairBox = $("pair-tip");
+  const curPair = q.currentQuestion.pair;
+  pairBox.classList.toggle("hidden", !curPair);
+  if (curPair) {
+    $("pair-tip-title").textContent = "Mẹo phân biệt: " + pairTitle(curPair);
+    $("pair-tip-text").textContent = curPair.tip;
+  }
 
   if (!isCorrect && picked) {
     $("confused-box").classList.remove("hidden");
@@ -2355,6 +2467,12 @@ function bindEvents() {
   };
   $("btn-start-progress").onclick = openProgress;
   $("btn-open-progress").onclick = openProgress;
+  $("btn-open-pairs").onclick = () => {
+    renderPairsView();
+    showView("view-pairs");
+  };
+  $("btn-pairs-back").onclick = () => showView("view-start");
+  $("btn-pairs-all").onclick = () => startQuiz(null, { plan: pairPlan(PAIRS, 0) });
   $("btn-res-progress").onclick = openProgress;
 
   $("btn-prog-back").onclick = () => {
@@ -2423,9 +2541,13 @@ function bindEvents() {
 
   $("btn-retry-wrong").onclick = () => {
     if (!state.lastRun) return;
-    const wrongItems = state.lastRun.results.filter(r => !r.isCorrect).map(r => r.item);
-    if (wrongItems.length > 0) {
-      startQuiz(wrongItems, { isRetryMode: true });
+    const wrong = state.lastRun.results.filter(r => !r.isCorrect);
+    if (wrong.length === 0) return;
+    if (wrong.some(r => r.pair)) {
+      const plan = shuffle(wrong.map(r => ({ item: r.item, pair: r.pair, kind: r.pair ? r.kind : pickKind() })));
+      startQuiz(null, { plan, isRetryMode: true });
+    } else {
+      startQuiz(wrong.map(r => r.item), { isRetryMode: true });
     }
   };
 
@@ -2530,6 +2652,55 @@ function updateExamTotal() {
   const poolCount = TERMS.filter(item => state.selectedGroups.has(item.g)).length;
   const n = state.countChoice === "all" ? poolCount : Math.min(Number(state.countChoice), poolCount);
   el.textContent = "Tổng thời gian: " + formatMMSS(n * Number(state.exam)) + " cho " + n + " câu.";
+}
+
+function renderPairsView() {
+  const list = $("pairs-list");
+  list.replaceChildren();
+  PAIRS.forEach(pair => {
+    const card = document.createElement("article");
+    card.className = "card pair-card";
+
+    const title = document.createElement("h3");
+    title.className = "pair-title";
+    title.textContent = pairTitle(pair);
+
+    const tip = document.createElement("div");
+    tip.className = "pair-tip";
+    const tipText = document.createElement("p");
+    tipText.textContent = pair.tip;
+    tip.appendChild(tipText);
+
+    const members = document.createElement("ul");
+    members.className = "pair-members";
+    pair.terms.forEach(t => {
+      const item = TERM_MAP[t];
+      const li = document.createElement("li");
+      const row = document.createElement("div");
+      row.className = "term-row";
+      const name = document.createElement("p");
+      name.className = "explain-term";
+      name.textContent = item.t;
+      row.append(name, speakButton(item.t));
+      const vi = document.createElement("p");
+      vi.className = "explain-vi";
+      vi.textContent = item.vi;
+      const def = document.createElement("p");
+      def.className = "explain-def";
+      def.textContent = item.d;
+      li.append(row, vi, def);
+      members.appendChild(li);
+    });
+
+    const practice = document.createElement("button");
+    practice.type = "button";
+    practice.className = "btn btn-ghost btn-sm pair-practice";
+    practice.textContent = "Luyện cặp này (" + pair.terms.length * 2 + " câu)";
+    practice.onclick = () => startQuiz(null, { plan: pairPlan([pair], 0, ["d2t", "cloze"]) });
+
+    card.append(title, tip, members, practice);
+    list.appendChild(card);
+  });
 }
 
 function init() {

@@ -11,6 +11,7 @@
 - **Lọc linh hoạt:** Chọn 10 / 20 / 30 / Tất cả câu hỏi và chọn theo 7 nhóm chủ đề (*Đàm phán & Hợp đồng*, *Incoterms*, *Loại hàng & Tải trọng*, *Phương tiện đường bộ*, *Vận tải đường biển*, *Vận tải đường sắt*, *Hàng không & Đa phương thức*).
 - **Trộn thông minh:** Trộn thứ tự câu hỏi và vị trí đáp án A/B/C/D bằng thuật toán Fisher–Yates; ưu tiên lấy đáp án nhiễu cùng chủ đề để luyện phân biệt chính xác.
 - **Giải thích chi tiết sau khi chọn:** Hiện nghĩa tiếng Việt (chỉ hiện sau khi trả lời), định nghĩa đầy đủ, và đối chiếu với từ vừa chọn nhầm.
+- **Cặp dễ nhầm:** 26 nhóm từ hay lẫn với nhau (CFR/CIF, CPT/CIP, FAS/FOB, DAP/DPU/DDP, Semi-trailer/Articulated Vehicle/Draw-bar Trailer…). Khi luyện, đáp án chỉ gồm các từ trong nhóm, sau mỗi câu có mẹo phân biệt bằng tiếng Việt. Có trang riêng để đọc trước từng nhóm và luyện riêng từng cặp. Mẹo phân biệt chỉ nhắc lại điểm khác nhau đã có trong định nghĩa gốc.
 - **Phòng thi:** đồng hồ đếm ngược cho cả bài (45 / 30 / 20 giây mỗi câu), làm xong mới biết đúng sai, có nút Nộp bài sớm; hết giờ thì các câu chưa làm tính là sai và được liệt kê để ôn.
 - **Hiệu ứng:** trả lời đúng có pháo giấy nhỏ bắn ra từ đáp án (tắt khi máy bật giảm chuyển động). Tab trình duyệt dùng logo SFL.
 - **Phát âm:** nút loa đọc thuật ngữ và câu ví dụ bằng giọng tiếng Anh có sẵn trong trình duyệt (phím tắt P trên laptop).
