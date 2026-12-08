@@ -1,7 +1,7 @@
 // Offline cache for Nganh's Logistics Quiz.
 // The page itself is fetched from the network first so new versions show up;
 // everything else (icons, Chart.js, confetti, fonts) is served from cache when possible.
-const CACHE = "nganh-quiz-v1";
+const CACHE = "nganh-quiz-v2";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./sfl-logo.png", "./sfl-logo-64.png", "./apple-touch-icon.png", "./icon-192.png"];
 
 self.addEventListener("install", event => {
